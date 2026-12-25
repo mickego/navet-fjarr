@@ -1,0 +1,18 @@
+# Push a tag like v1.3.0 and a GitHub Release is created (no Actions artifacts used).
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches manifest.json
+        run: test "v$(jq -r .version custom_components/navet_fjarr/manifest.json)" = "$GITHUB_REF_NAME"
+      - name: Create release
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
