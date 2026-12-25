@@ -1,0 +1,164 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sæt fjernbetjeningen i parringstilstand",
+        "description": "Hold **Tilbage** og **Hjem** til lampen blinker. Tryk Send og vent ca. 15 sekunder."
+      },
+      "pick": {
+        "title": "Vælg fjernbetjening",
+        "description": "Vælg din fjernbetjening. Parringen kan tage op til et minut.",
+        "data": {
+          "address": "Fjernbetjening",
+          "reset": "Fjern gammel parring og par igen"
+        }
+      }
+    },
+    "error": {
+      "no_dbus": "Kan ikke nå Bluetooth (D-Bus).",
+      "no_adapter": "Ingen fungerende Bluetooth-adapter fundet.",
+      "nothing_found": "Ingen fjernbetjening fundet. Sæt den i parringstilstand igen.",
+      "pair_failed": "Parringen mislykkedes. Prøv igen eller fjern gammel parring.",
+      "pair_timeout": "Timeout. Sæt i parringstilstand og prøv igen.",
+      "no_input": "Parret, men ingen knapper ses. Tryk en piletast og prøv igen."
+    },
+    "abort": {
+      "already_configured": "Allerede tilføjet"
+    }
+  },
+  "entity": {
+    "event": {
+      "button": {
+        "name": "Knap"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Forbundet"
+      }
+    },
+    "sensor": {
+      "battery": {
+        "name": "Batteri"
+      }
+    },
+    "select": {
+      "layer": {
+        "name": "Tilstand"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Indstillinger for fjernbetjeningen",
+        "menu_options": {
+          "settings": "Dobbeltklik og tilstande",
+          "learn": "Lær en knap"
+        }
+      },
+      "settings": {
+        "title": "Dobbeltklik og tilstande",
+        "description": "Valgte knapper venter 0,35 s for at registrere dobbeltklik.",
+        "data": {
+          "double_buttons": "Knapper med dobbeltklik",
+          "layers": "Tilstande",
+          "forget": "Glem indlærte knapper"
+        },
+        "data_description": {
+          "layers": "Et navn pr. linje, f.eks. Stue, Soveværelse. Tomt = ingen tilstande."
+        }
+      },
+      "learn": {
+        "title": "Lær en knap",
+        "description": "Tryk én gang på den ukendte knap og tryk derefter Send."
+      },
+      "name": {
+        "title": "Navngiv knappen",
+        "description": "Knappen har tastekode {code}.",
+        "data": {
+          "name": "Navn"
+        }
+      }
+    },
+    "error": {
+      "nothing_pressed": "Ingen ukendt knap blev trykket. Kendte knapper skal ikke læres."
+    },
+    "abort": {
+      "not_loaded": "Integrationen kører ikke."
+    }
+  },
+  "services": {
+    "start_code": {
+      "name": "Start kodeindtastning",
+      "description": "Venter på en række tryk afsluttet med OK.",
+      "fields": {
+        "timeout": {
+          "name": "Tidsgrænse",
+          "description": "Afbryd efter så lang pause."
+        }
+      }
+    },
+    "press": {
+      "name": "Tryk på knap",
+      "description": "Simulerer et knaptryk.",
+      "fields": {
+        "button": {
+          "name": "Knap",
+          "description": "Knap"
+        },
+        "press": {
+          "name": "Tryktype",
+          "description": "Tryktype"
+        }
+      }
+    }
+  },
+  "selector": {
+    "button": {
+      "options": {
+        "up": "Op",
+        "down": "Ned",
+        "left": "Venstre",
+        "right": "Højre",
+        "ok": "OK",
+        "back": "Tilbage",
+        "home": "Hjem",
+        "volume_up": "Lydstyrke +",
+        "volume_down": "Lydstyrke −",
+        "mute": "Lydløs",
+        "youtube": "YouTube",
+        "netflix": "Netflix",
+        "input": "Indgang",
+        "power": "Tænd/sluk",
+        "assistant": "Assistent",
+        "channel_up": "Kanal +",
+        "channel_down": "Kanal −",
+        "digit_1": "Tal 1",
+        "digit_2": "Tal 2",
+        "digit_3": "Tal 3",
+        "digit_4": "Tal 4",
+        "digit_5": "Tal 5",
+        "digit_6": "Tal 6",
+        "digit_7": "Tal 7",
+        "digit_8": "Tal 8",
+        "digit_9": "Tal 9",
+        "digit_0": "Tal 0",
+        "red": "Rød",
+        "green": "Grøn",
+        "yellow": "Gul",
+        "blue": "Blå",
+        "play_pause": "Afspil/pause",
+        "play": "Afspil",
+        "stop": "Stop",
+        "rewind": "Spol tilbage",
+        "forward": "Spol frem",
+        "record": "Optag",
+        "info": "Info",
+        "guide": "TV-guide",
+        "menu": "Menu",
+        "text": "Tekst-TV"
+      }
+    }
+  }
+}

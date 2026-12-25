@@ -1,0 +1,164 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Put the remote in pairing mode",
+        "description": "Hold **Back** and **Home** until the light blinks. Then press Submit and wait about 15 seconds. Keep the remote close to Home Assistant."
+      },
+      "pick": {
+        "title": "Choose remote",
+        "description": "Choose your remote. Pairing can take up to a minute.",
+        "data": {
+          "address": "Remote",
+          "reset": "Remove old pairing and pair again"
+        }
+      }
+    },
+    "error": {
+      "no_dbus": "Cannot reach Bluetooth (D-Bus) on the host.",
+      "no_adapter": "No working Bluetooth adapter found. Check the dongle.",
+      "nothing_found": "No remote found. Put it in pairing mode again and press Submit.",
+      "pair_failed": "Pairing failed. Enter pairing mode again, or tick the box to remove the old pairing.",
+      "pair_timeout": "The remote did not answer in time. Enter pairing mode and retry.",
+      "no_input": "Paired, but no input device appeared. Press an arrow key and retry. If that does not help, the model is probably unsupported."
+    },
+    "abort": {
+      "already_configured": "Already configured"
+    }
+  },
+  "entity": {
+    "event": {
+      "button": {
+        "name": "Button"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Connected"
+      }
+    },
+    "sensor": {
+      "battery": {
+        "name": "Battery"
+      }
+    },
+    "select": {
+      "layer": {
+        "name": "Layer"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Remote settings",
+        "menu_options": {
+          "settings": "Double click and layers",
+          "learn": "Learn a button"
+        }
+      },
+      "settings": {
+        "title": "Double click and layers",
+        "description": "Selected buttons wait 0.35 s on a short press to detect double clicks.",
+        "data": {
+          "double_buttons": "Buttons with double click",
+          "layers": "Layers",
+          "forget": "Forget learned buttons"
+        },
+        "data_description": {
+          "layers": "One name per row, e.g. Living room, Bedroom. Empty = no layers."
+        }
+      },
+      "learn": {
+        "title": "Learn a button",
+        "description": "Press the unknown button on the remote once, then press Submit."
+      },
+      "name": {
+        "title": "Name the button",
+        "description": "The button has key code {code}.",
+        "data": {
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "nothing_pressed": "No unknown button was pressed. Known buttons need no learning."
+    },
+    "abort": {
+      "not_loaded": "The integration is not running."
+    }
+  },
+  "services": {
+    "start_code": {
+      "name": "Start code entry",
+      "description": "Waits for a series of presses ended with OK.",
+      "fields": {
+        "timeout": {
+          "name": "Timeout",
+          "description": "Cancel after this long pause."
+        }
+      }
+    },
+    "press": {
+      "name": "Press button",
+      "description": "Simulates a button press.",
+      "fields": {
+        "button": {
+          "name": "Button",
+          "description": "Button"
+        },
+        "press": {
+          "name": "Press type",
+          "description": "Press type"
+        }
+      }
+    }
+  },
+  "selector": {
+    "button": {
+      "options": {
+        "up": "Up",
+        "down": "Down",
+        "left": "Left",
+        "right": "Right",
+        "ok": "OK",
+        "back": "Back",
+        "home": "Home",
+        "volume_up": "Volume +",
+        "volume_down": "Volume −",
+        "mute": "Mute",
+        "youtube": "YouTube",
+        "netflix": "Netflix",
+        "input": "Input",
+        "power": "Power",
+        "assistant": "Assistant",
+        "channel_up": "Channel +",
+        "channel_down": "Channel −",
+        "digit_1": "Digit 1",
+        "digit_2": "Digit 2",
+        "digit_3": "Digit 3",
+        "digit_4": "Digit 4",
+        "digit_5": "Digit 5",
+        "digit_6": "Digit 6",
+        "digit_7": "Digit 7",
+        "digit_8": "Digit 8",
+        "digit_9": "Digit 9",
+        "digit_0": "Digit 0",
+        "red": "Red",
+        "green": "Green",
+        "yellow": "Yellow",
+        "blue": "Blue",
+        "play_pause": "Play/pause",
+        "play": "Play",
+        "stop": "Stop",
+        "rewind": "Rewind",
+        "forward": "Forward",
+        "record": "Record",
+        "info": "Info",
+        "guide": "TV guide",
+        "menu": "Menu",
+        "text": "Teletext"
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sätt fjärrkontrollen i parningsläge",
+        "description": "Håll in **Bakåt** och **Hem** tills lampan blinkar. Tryck sedan på Skicka och vänta ungefär 15 sekunder. Håll fjärrkontrollen nära Home Assistant."
+      },
+      "pick": {
+        "title": "Välj fjärrkontroll",
+        "description": "Välj din fjärrkontroll. Parningen kan ta upp till en minut.",
+        "data": {
+          "address": "Fjärrkontroll",
+          "reset": "Ta bort gammal parning och para om"
+        }
+      }
+    },
+    "error": {
+      "no_dbus": "Når inte Bluetooth (D-Bus) på värddatorn.",
+      "no_adapter": "Ingen fungerande Bluetooth-adapter hittades. Kontrollera dongeln.",
+      "nothing_found": "Ingen fjärrkontroll hittades. Sätt den i parningsläge igen och tryck Skicka.",
+      "pair_failed": "Parningen misslyckades. Sätt i parningsläge igen, eller kryssa i att ta bort gammal parning.",
+      "pair_timeout": "Fjärrkontrollen svarade inte i tid. Sätt i parningsläge igen och försök på nytt.",
+      "no_input": "Parad, men inga knappar syns i Linux. Tryck på en pilknapp och försök igen. Hjälper det inte stöds modellen troligen inte."
+    },
+    "abort": {
+      "already_configured": "Redan tillagd"
+    }
+  },
+  "entity": {
+    "event": {
+      "button": {
+        "name": "Knapp"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Ansluten"
+      }
+    },
+    "sensor": {
+      "battery": {
+        "name": "Batteri"
+      }
+    },
+    "select": {
+      "layer": {
+        "name": "Läge"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Inställningar för fjärrkontrollen",
+        "menu_options": {
+          "settings": "Dubbelklick och lägen",
+          "learn": "Lär in en knapp"
+        }
+      },
+      "settings": {
+        "title": "Dubbelklick och lägen",
+        "description": "Valda knappar väntar 0,35 s vid kort tryck för att kunna känna igen dubbelklick.",
+        "data": {
+          "double_buttons": "Knappar med dubbelklick",
+          "layers": "Lägen",
+          "forget": "Glöm inlärda knappar"
+        },
+        "data_description": {
+          "layers": "Ett namn per rad, t.ex. Vardagsrum, Sovrum. Tomt = inga lägen."
+        }
+      },
+      "learn": {
+        "title": "Lär in en knapp",
+        "description": "Tryck en gång på den okända knappen på fjärrkontrollen och tryck sedan på Skicka."
+      },
+      "name": {
+        "title": "Namnge knappen",
+        "description": "Knappen har tangentkod {code}.",
+        "data": {
+          "name": "Namn"
+        }
+      }
+    },
+    "error": {
+      "nothing_pressed": "Ingen okänd knapp har tryckts. Kända knappar behöver inte läras in."
+    },
+    "abort": {
+      "not_loaded": "Integrationen är inte igång."
+    }
+  },
+  "services": {
+    "start_code": {
+      "name": "Starta kodinmatning",
+      "description": "Väntar på en serie knapptryck som avslutas med OK.",
+      "fields": {
+        "timeout": {
+          "name": "Tidsgräns",
+          "description": "Avbryt efter så här lång paus."
+        }
+      }
+    },
+    "press": {
+      "name": "Tryck på knapp",
+      "description": "Simulerar ett knapptryck.",
+      "fields": {
+        "button": {
+          "name": "Knapp",
+          "description": "Knapp"
+        },
+        "press": {
+          "name": "Typ av tryck",
+          "description": "Typ av tryck"
+        }
+      }
+    }
+  },
+  "selector": {
+    "button": {
+      "options": {
+        "up": "Upp",
+        "down": "Ner",
+        "left": "Vänster",
+        "right": "Höger",
+        "ok": "OK",
+        "back": "Bakåt",
+        "home": "Hem",
+        "volume_up": "Volym +",
+        "volume_down": "Volym −",
+        "mute": "Tyst",
+        "youtube": "YouTube",
+        "netflix": "Netflix",
+        "input": "Ingång",
+        "power": "Av/på",
+        "assistant": "Assistent",
+        "channel_up": "Kanal +",
+        "channel_down": "Kanal −",
+        "digit_1": "Siffra 1",
+        "digit_2": "Siffra 2",
+        "digit_3": "Siffra 3",
+        "digit_4": "Siffra 4",
+        "digit_5": "Siffra 5",
+        "digit_6": "Siffra 6",
+        "digit_7": "Siffra 7",
+        "digit_8": "Siffra 8",
+        "digit_9": "Siffra 9",
+        "digit_0": "Siffra 0",
+        "red": "Röd",
+        "green": "Grön",
+        "yellow": "Gul",
+        "blue": "Blå",
+        "play_pause": "Spela/pausa",
+        "play": "Spela",
+        "stop": "Stopp",
+        "rewind": "Spola bakåt",
+        "forward": "Spola framåt",
+        "record": "Spela in",
+        "info": "Info",
+        "guide": "TV-guide",
+        "menu": "Meny",
+        "text": "Text-TV"
+      }
+    }
+  }
+}

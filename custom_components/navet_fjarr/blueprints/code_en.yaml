@@ -1,0 +1,31 @@
+blueprint:
+  name: Navet Remote - button code
+  description: Runs an action when a button series is entered and ended with OK. Start entry by putting the action "Start code entry" on a button in "Navet Remote - buttons". One automation per code.
+  domain: automation
+  input:
+    remote:
+      name: Remote
+      selector:
+        entity:
+          filter:
+          - integration: navet_fjarr
+            domain: event
+    code:
+      name: Code
+      description: E.g. "1234" or "up up left".
+      selector:
+        text: null
+    actions_to_run:
+      name: Action
+      selector:
+        action: {}
+mode: single
+triggers:
+- trigger: state
+  entity_id: !input 'remote'
+variables:
+  wanted: !input 'code'
+conditions:
+- condition: template
+  value_template: "{%- set alias = {'0': 'digit_0', '1': 'digit_1', '2': 'digit_2', '3': 'digit_3', '4': 'digit_4', '5': 'digit_5', '6': 'digit_6', '7': 'digit_7', '8': 'digit_8', '9': 'digit_9', 'afspil': 'play', 'afspil/pause': 'play_pause', 'alas': 'down', 'assistant': 'assistant', 'assistent': 'assistant', 'aufnahme': 'record', 'av/på': 'power', 'avustaja': 'assistant', 'back': 'back', 'bakåt': 'back', 'blau': 'blue', 'blue': 'blue', 'blå': 'blue', 'channel+': 'channel_up', 'channel-': 'channel_down', 'demp': 'mute', 'down': 'down', 'ein/aus': 'power', 'eingang': 'input', 'forward': 'forward', 'gelb': 'yellow', 'green': 'green', 'grön': 'green', 'grøn': 'green', 'grønn': 'green', 'grün': 'green', 'gul': 'yellow', 'hem': 'home', 'hjem': 'home', 'hoch': 'up', 'home': 'home', 'höger': 'right', 'højre': 'right', 'høyre': 'right', 'indgang': 'input', 'info': 'info', 'ingång': 'input', 'inngang': 'input', 'input': 'input', 'kanal+': 'channel_up', 'kanal-': 'channel_down', 'kanava+': 'channel_up', 'kanava-': 'channel_down', 'kelaaeteen': 'forward', 'kelaataakse': 'rewind', 'keltainen': 'yellow', 'koti': 'home', 'lauter': 'volume_up', 'left': 'left', 'leiser': 'volume_down', 'links': 'left', 'lydløs': 'mute', 'lydstyrke+': 'volume_up', 'lydstyrke-': 'volume_down', 'menu': 'menu', 'meny': 'menu', 'menü': 'menu', 'mute': 'mute', 'mykistys': 'mute', 'ned': 'down', 'ner': 'down', 'netflix': 'netflix', 'ohjelmaopas': 'guide', 'oikea': 'right', 'ok': 'ok', 'op': 'up', 'opp': 'up', 'optag': 'record', 'play': 'play', 'play/pause': 'play_pause', 'power': 'power', 'programmführer': 'guide', 'punainen': 'red', 'pysäytä': 'stop', 'rechts': 'right', 'record': 'record', 'red': 'red', 'rewind': 'rewind', 'right': 'right', 'rot': 'red', 'runter': 'down', 'röd': 'red', 'rød': 'red', 'sininen': 'blue', 'spela': 'play', 'spela/pausa': 'play_pause', 'spelain': 'record', 'spill': 'play', 'spill/pause': 'play_pause', 'spolabakåt': 'rewind', 'spolaframåt': 'forward', 'spolfrem': 'forward', 'spoltilbage': 'rewind', 'spoltilbake': 'rewind', 'start': 'home', 'stop': 'stop', 'stopp': 'stop', 'stumm': 'mute', 'takaisin': 'back', 'tallenna': 'record', 'taopp': 'record', 'tekst-tv': 'text', 'teksti-tv': 'text', 'teletext': 'text', 'text-tv': 'text', 'tilbage': 'back', 'tilbake': 'back', 'toista': 'play', 'toista/tauko': 'play_pause', 'tulo': 'input', 'tv-guide': 'guide', 'tvguide': 'guide', 'tyst': 'mute', 'tænd/sluk': 'power', 'up': 'up', 'upp': 'up', 'valikko': 'menu', 'vasen': 'left', 'venstre': 'left', 'videotext': 'text', 'vihreä': 'green', 'virta': 'power', 'volum+': 'volume_up', 'volum-': 'volume_down', 'volume+': 'volume_up', 'volume-': 'volume_down', 'volym+': 'volume_up', 'volym-': 'volume_down', 'vorspulen': 'forward', 'vänster': 'left', 'wiedergabe': 'play', 'yellow': 'yellow', 'ylös': 'up', 'youtube': 'youtube', 'zurück': 'back', 'zurückspulen': 'rewind', 'äänenvoimakkuus+': 'volume_up', 'äänenvoimakkuus-': 'volume_down'} -%} {%- set text = wanted | string | lower | replace(',', ' ') | replace('−', '-') -%} {%- set joined = text | replace(' ', '') -%} {%- set words = (joined | list) if joined.isdigit() else text.split() -%} {%- set ns = namespace(keys=[]) -%} {%- for w in words -%}\n  {%- set ns.keys = ns.keys + [alias.get(w, w)] -%}\n{%- endfor -%} {{ trigger.from_state is not none\n   and trigger.from_state.state != 'unavailable'\n   and trigger.from_state.state != trigger.to_state.state\n   and trigger.to_state.attributes.event_type == 'code_entered'\n   and trigger.to_state.attributes.buttons | list == ns.keys }}"
+actions: !input 'actions_to_run'

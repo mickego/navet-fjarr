@@ -1,0 +1,3 @@
+# New dashboard > three dots > Raw configuration editor
+strategy:
+  type: custom:navet-fjarr

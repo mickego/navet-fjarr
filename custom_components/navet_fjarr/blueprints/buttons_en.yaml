@@ -1,0 +1,1370 @@
+blueprint:
+  name: Navet Remote - buttons
+  description: Choose what each button does on short press, double click and long press. Leave empty to do nothing. Overwritten on update.
+  domain: automation
+  input:
+    remote:
+      name: Remote
+      selector:
+        entity:
+          filter:
+          - integration: navet_fjarr
+            domain: event
+    layer:
+      name: Layer (optional)
+      description: Only run in this layer, spelled as in the integration. Empty = runs in every layer.
+      default: ""
+      selector:
+        text:
+    player:
+      name: Media player for the volume buttons (optional)
+      description: Volume +/- and Mute control this player. Do not also set own volume actions.
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+          - domain: media_player
+    section_up:
+      name: Up
+      collapsed: true
+      input:
+        up_short:
+          name: Up - short press
+          default: []
+          selector:
+            action: {}
+        up_double:
+          name: Up - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        up_long:
+          name: Up - long press
+          default: []
+          selector:
+            action: {}
+        up_repeat:
+          name: Up - repeats while held
+          default: []
+          selector:
+            action: {}
+    section_down:
+      name: Down
+      collapsed: true
+      input:
+        down_short:
+          name: Down - short press
+          default: []
+          selector:
+            action: {}
+        down_double:
+          name: Down - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        down_long:
+          name: Down - long press
+          default: []
+          selector:
+            action: {}
+        down_repeat:
+          name: Down - repeats while held
+          default: []
+          selector:
+            action: {}
+    section_left:
+      name: Left
+      collapsed: true
+      input:
+        left_short:
+          name: Left - short press
+          default: []
+          selector:
+            action: {}
+        left_double:
+          name: Left - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        left_long:
+          name: Left - long press
+          default: []
+          selector:
+            action: {}
+        left_repeat:
+          name: Left - repeats while held
+          default: []
+          selector:
+            action: {}
+    section_right:
+      name: Right
+      collapsed: true
+      input:
+        right_short:
+          name: Right - short press
+          default: []
+          selector:
+            action: {}
+        right_double:
+          name: Right - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        right_long:
+          name: Right - long press
+          default: []
+          selector:
+            action: {}
+        right_repeat:
+          name: Right - repeats while held
+          default: []
+          selector:
+            action: {}
+    section_ok:
+      name: OK
+      collapsed: true
+      input:
+        ok_short:
+          name: OK - short press
+          default: []
+          selector:
+            action: {}
+        ok_double:
+          name: OK - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        ok_long:
+          name: OK - long press
+          default: []
+          selector:
+            action: {}
+    section_back:
+      name: Back
+      collapsed: true
+      input:
+        back_short:
+          name: Back - short press
+          default: []
+          selector:
+            action: {}
+        back_double:
+          name: Back - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        back_long:
+          name: Back - long press
+          default: []
+          selector:
+            action: {}
+    section_home:
+      name: Home
+      collapsed: true
+      input:
+        home_short:
+          name: Home - short press
+          default: []
+          selector:
+            action: {}
+        home_double:
+          name: Home - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        home_long:
+          name: Home - long press
+          default: []
+          selector:
+            action: {}
+    section_youtube:
+      name: YouTube
+      collapsed: true
+      input:
+        youtube_short:
+          name: YouTube - short press
+          default: []
+          selector:
+            action: {}
+        youtube_double:
+          name: YouTube - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        youtube_long:
+          name: YouTube - long press
+          default: []
+          selector:
+            action: {}
+    section_netflix:
+      name: Netflix
+      collapsed: true
+      input:
+        netflix_short:
+          name: Netflix - short press
+          default: []
+          selector:
+            action: {}
+        netflix_double:
+          name: Netflix - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        netflix_long:
+          name: Netflix - long press
+          default: []
+          selector:
+            action: {}
+    section_input:
+      name: Input
+      collapsed: true
+      input:
+        input_short:
+          name: Input - short press
+          default: []
+          selector:
+            action: {}
+        input_double:
+          name: Input - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        input_long:
+          name: Input - long press
+          default: []
+          selector:
+            action: {}
+    section_power:
+      name: Power
+      collapsed: true
+      input:
+        power_short:
+          name: Power - short press
+          default: []
+          selector:
+            action: {}
+        power_double:
+          name: Power - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        power_long:
+          name: Power - long press
+          default: []
+          selector:
+            action: {}
+    section_assistant:
+      name: Assistant
+      collapsed: true
+      input:
+        assistant_short:
+          name: Assistant - short press
+          default: []
+          selector:
+            action: {}
+        assistant_double:
+          name: Assistant - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        assistant_long:
+          name: Assistant - long press
+          default: []
+          selector:
+            action: {}
+    section_volume_up:
+      name: Volume +
+      collapsed: true
+      input:
+        volume_up_short:
+          name: Volume + - short press
+          default: []
+          selector:
+            action: {}
+        volume_up_double:
+          name: Volume + - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        volume_up_long:
+          name: Volume + - long press
+          default: []
+          selector:
+            action: {}
+        volume_up_repeat:
+          name: Volume + - repeats while held
+          default: []
+          selector:
+            action: {}
+    section_volume_down:
+      name: Volume −
+      collapsed: true
+      input:
+        volume_down_short:
+          name: Volume − - short press
+          default: []
+          selector:
+            action: {}
+        volume_down_double:
+          name: Volume − - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        volume_down_long:
+          name: Volume − - long press
+          default: []
+          selector:
+            action: {}
+        volume_down_repeat:
+          name: Volume − - repeats while held
+          default: []
+          selector:
+            action: {}
+    section_mute:
+      name: Mute
+      collapsed: true
+      input:
+        mute_short:
+          name: Mute - short press
+          default: []
+          selector:
+            action: {}
+        mute_double:
+          name: Mute - double click
+          description: Enable the button under Configure in the integration (OK and Home are on by default).
+          default: []
+          selector:
+            action: {}
+        mute_long:
+          name: Mute - long press
+          default: []
+          selector:
+            action: {}
+    section_digit_1:
+      name: Digit 1
+      collapsed: true
+      input:
+        digit_1_short:
+          name: Digit 1 - short press
+          default: []
+          selector:
+            action: {}
+        digit_1_double:
+          name: Digit 1 - double click
+          default: []
+          selector:
+            action: {}
+        digit_1_long:
+          name: Digit 1 - long press
+          default: []
+          selector:
+            action: {}
+    section_digit_2:
+      name: Digit 2
+      collapsed: true
+      input:
+        digit_2_short:
+          name: Digit 2 - short press
+          default: []
+          selector:
+            action: {}
+        digit_2_double:
+          name: Digit 2 - double click
+          default: []
+          selector:
+            action: {}
+        digit_2_long:
+          name: Digit 2 - long press
+          default: []
+          selector:
+            action: {}
+    section_digit_3:
+      name: Digit 3
+      collapsed: true
+      input:
+        digit_3_short:
+          name: Digit 3 - short press
+          default: []
+          selector:
+            action: {}
+        digit_3_double:
+          name: Digit 3 - double click
+          default: []
+          selector:
+            action: {}
+        digit_3_long:
+          name: Digit 3 - long press
+          default: []
+          selector:
+            action: {}
+    section_digit_4:
+      name: Digit 4
+      collapsed: true
+      input:
+        digit_4_short:
+          name: Digit 4 - short press
+          default: []
+          selector:
+            action: {}
+        digit_4_double:
+          name: Digit 4 - double click
+          default: []
+          selector:
+            action: {}
+        digit_4_long:
+          name: Digit 4 - long press
+          default: []
+          selector:
+            action: {}
+    section_digit_5:
+      name: Digit 5
+      collapsed: true
+      input:
+        digit_5_short:
+          name: Digit 5 - short press
+          default: []
+          selector:
+            action: {}
+        digit_5_double:
+          name: Digit 5 - double click
+          default: []
+          selector:
+            action: {}
+        digit_5_long:
+          name: Digit 5 - long press
+          default: []
+          selector:
+            action: {}
+    section_digit_6:
+      name: Digit 6
+      collapsed: true
+      input:
+        digit_6_short:
+          name: Digit 6 - short press
+          default: []
+          selector:
+            action: {}
+        digit_6_double:
+          name: Digit 6 - double click
+          default: []
+          selector:
+            action: {}
+        digit_6_long:
+          name: Digit 6 - long press
+          default: []
+          selector:
+            action: {}
+    section_digit_7:
+      name: Digit 7
+      collapsed: true
+      input:
+        digit_7_short:
+          name: Digit 7 - short press
+          default: []
+          selector:
+            action: {}
+        digit_7_double:
+          name: Digit 7 - double click
+          default: []
+          selector:
+            action: {}
+        digit_7_long:
+          name: Digit 7 - long press
+          default: []
+          selector:
+            action: {}
+    section_digit_8:
+      name: Digit 8
+      collapsed: true
+      input:
+        digit_8_short:
+          name: Digit 8 - short press
+          default: []
+          selector:
+            action: {}
+        digit_8_double:
+          name: Digit 8 - double click
+          default: []
+          selector:
+            action: {}
+        digit_8_long:
+          name: Digit 8 - long press
+          default: []
+          selector:
+            action: {}
+    section_digit_9:
+      name: Digit 9
+      collapsed: true
+      input:
+        digit_9_short:
+          name: Digit 9 - short press
+          default: []
+          selector:
+            action: {}
+        digit_9_double:
+          name: Digit 9 - double click
+          default: []
+          selector:
+            action: {}
+        digit_9_long:
+          name: Digit 9 - long press
+          default: []
+          selector:
+            action: {}
+    section_digit_0:
+      name: Digit 0
+      collapsed: true
+      input:
+        digit_0_short:
+          name: Digit 0 - short press
+          default: []
+          selector:
+            action: {}
+        digit_0_double:
+          name: Digit 0 - double click
+          default: []
+          selector:
+            action: {}
+        digit_0_long:
+          name: Digit 0 - long press
+          default: []
+          selector:
+            action: {}
+    section_red:
+      name: Red
+      collapsed: true
+      input:
+        red_short:
+          name: Red - short press
+          default: []
+          selector:
+            action: {}
+        red_double:
+          name: Red - double click
+          default: []
+          selector:
+            action: {}
+        red_long:
+          name: Red - long press
+          default: []
+          selector:
+            action: {}
+    section_green:
+      name: Green
+      collapsed: true
+      input:
+        green_short:
+          name: Green - short press
+          default: []
+          selector:
+            action: {}
+        green_double:
+          name: Green - double click
+          default: []
+          selector:
+            action: {}
+        green_long:
+          name: Green - long press
+          default: []
+          selector:
+            action: {}
+    section_yellow:
+      name: Yellow
+      collapsed: true
+      input:
+        yellow_short:
+          name: Yellow - short press
+          default: []
+          selector:
+            action: {}
+        yellow_double:
+          name: Yellow - double click
+          default: []
+          selector:
+            action: {}
+        yellow_long:
+          name: Yellow - long press
+          default: []
+          selector:
+            action: {}
+    section_blue:
+      name: Blue
+      collapsed: true
+      input:
+        blue_short:
+          name: Blue - short press
+          default: []
+          selector:
+            action: {}
+        blue_double:
+          name: Blue - double click
+          default: []
+          selector:
+            action: {}
+        blue_long:
+          name: Blue - long press
+          default: []
+          selector:
+            action: {}
+    section_play_pause:
+      name: Play/pause
+      collapsed: true
+      input:
+        play_pause_short:
+          name: Play/pause - short press
+          default: []
+          selector:
+            action: {}
+        play_pause_double:
+          name: Play/pause - double click
+          default: []
+          selector:
+            action: {}
+        play_pause_long:
+          name: Play/pause - long press
+          default: []
+          selector:
+            action: {}
+    section_play:
+      name: Play
+      collapsed: true
+      input:
+        play_short:
+          name: Play - short press
+          default: []
+          selector:
+            action: {}
+        play_double:
+          name: Play - double click
+          default: []
+          selector:
+            action: {}
+        play_long:
+          name: Play - long press
+          default: []
+          selector:
+            action: {}
+    section_stop:
+      name: Stop
+      collapsed: true
+      input:
+        stop_short:
+          name: Stop - short press
+          default: []
+          selector:
+            action: {}
+        stop_double:
+          name: Stop - double click
+          default: []
+          selector:
+            action: {}
+        stop_long:
+          name: Stop - long press
+          default: []
+          selector:
+            action: {}
+    section_rewind:
+      name: Rewind
+      collapsed: true
+      input:
+        rewind_short:
+          name: Rewind - short press
+          default: []
+          selector:
+            action: {}
+        rewind_double:
+          name: Rewind - double click
+          default: []
+          selector:
+            action: {}
+        rewind_long:
+          name: Rewind - long press
+          default: []
+          selector:
+            action: {}
+    section_forward:
+      name: Forward
+      collapsed: true
+      input:
+        forward_short:
+          name: Forward - short press
+          default: []
+          selector:
+            action: {}
+        forward_double:
+          name: Forward - double click
+          default: []
+          selector:
+            action: {}
+        forward_long:
+          name: Forward - long press
+          default: []
+          selector:
+            action: {}
+    section_record:
+      name: Record
+      collapsed: true
+      input:
+        record_short:
+          name: Record - short press
+          default: []
+          selector:
+            action: {}
+        record_double:
+          name: Record - double click
+          default: []
+          selector:
+            action: {}
+        record_long:
+          name: Record - long press
+          default: []
+          selector:
+            action: {}
+    section_info:
+      name: Info
+      collapsed: true
+      input:
+        info_short:
+          name: Info - short press
+          default: []
+          selector:
+            action: {}
+        info_double:
+          name: Info - double click
+          default: []
+          selector:
+            action: {}
+        info_long:
+          name: Info - long press
+          default: []
+          selector:
+            action: {}
+    section_guide:
+      name: TV guide
+      collapsed: true
+      input:
+        guide_short:
+          name: TV guide - short press
+          default: []
+          selector:
+            action: {}
+        guide_double:
+          name: TV guide - double click
+          default: []
+          selector:
+            action: {}
+        guide_long:
+          name: TV guide - long press
+          default: []
+          selector:
+            action: {}
+    section_menu:
+      name: Menu
+      collapsed: true
+      input:
+        menu_short:
+          name: Menu - short press
+          default: []
+          selector:
+            action: {}
+        menu_double:
+          name: Menu - double click
+          default: []
+          selector:
+            action: {}
+        menu_long:
+          name: Menu - long press
+          default: []
+          selector:
+            action: {}
+    section_text:
+      name: Teletext
+      collapsed: true
+      input:
+        text_short:
+          name: Teletext - short press
+          default: []
+          selector:
+            action: {}
+        text_double:
+          name: Teletext - double click
+          default: []
+          selector:
+            action: {}
+        text_long:
+          name: Teletext - long press
+          default: []
+          selector:
+            action: {}
+    section_channel_up:
+      name: Channel +
+      collapsed: true
+      input:
+        channel_up_short:
+          name: Channel + - short press
+          default: []
+          selector:
+            action: {}
+        channel_up_double:
+          name: Channel + - double click
+          default: []
+          selector:
+            action: {}
+        channel_up_long:
+          name: Channel + - long press
+          default: []
+          selector:
+            action: {}
+    section_channel_down:
+      name: Channel −
+      collapsed: true
+      input:
+        channel_down_short:
+          name: Channel − - short press
+          default: []
+          selector:
+            action: {}
+        channel_down_double:
+          name: Channel − - double click
+          default: []
+          selector:
+            action: {}
+        channel_down_long:
+          name: Channel − - long press
+          default: []
+          selector:
+            action: {}
+    section_custom_1:
+      name: Custom button 1
+      collapsed: true
+      input:
+        custom_1_event:
+          name: Custom button 1 - event
+          description: Name shown as last press, e.g. key_240_short.
+          default: ''
+          selector:
+            text: null
+        custom_1_action:
+          name: Custom button 1 - action
+          default: []
+          selector:
+            action: {}
+    section_custom_2:
+      name: Custom button 2
+      collapsed: true
+      input:
+        custom_2_event:
+          name: Custom button 2 - event
+          description: Name shown as last press, e.g. key_240_short.
+          default: ''
+          selector:
+            text: null
+        custom_2_action:
+          name: Custom button 2 - action
+          default: []
+          selector:
+            action: {}
+    section_custom_3:
+      name: Custom button 3
+      collapsed: true
+      input:
+        custom_3_event:
+          name: Custom button 3 - event
+          description: Name shown as last press, e.g. key_240_short.
+          default: ''
+          selector:
+            text: null
+        custom_3_action:
+          name: Custom button 3 - action
+          default: []
+          selector:
+            action: {}
+    section_custom_4:
+      name: Custom button 4
+      collapsed: true
+      input:
+        custom_4_event:
+          name: Custom button 4 - event
+          description: Name shown as last press, e.g. key_240_short.
+          default: ''
+          selector:
+            text: null
+        custom_4_action:
+          name: Custom button 4 - action
+          default: []
+          selector:
+            action: {}
+    section_custom_5:
+      name: Custom button 5
+      collapsed: true
+      input:
+        custom_5_event:
+          name: Custom button 5 - event
+          description: Name shown as last press, e.g. key_240_short.
+          default: ''
+          selector:
+            text: null
+        custom_5_action:
+          name: Custom button 5 - action
+          default: []
+          selector:
+            action: {}
+mode: queued
+max: 10
+triggers:
+- trigger: state
+  entity_id: !input 'remote'
+conditions:
+- condition: template
+  value_template: "{{ trigger.from_state is not none and trigger.from_state.state != 'unavailable'\n   and trigger.to_state.state not in ['unknown', 'unavailable']\n   and trigger.from_state.state != trigger.to_state.state
+         and (not (layer | string | trim)
+              or trigger.to_state.attributes.layer | default('') | lower
+                 == layer | string | trim | lower) }}"
+variables:
+  player: !input 'player'
+  layer: !input layer
+  pressed: '{{ trigger.to_state.attributes.event_type }}'
+  custom_1: !input 'custom_1_event'
+  custom_2: !input 'custom_2_event'
+  custom_3: !input 'custom_3_event'
+  custom_4: !input 'custom_4_event'
+  custom_5: !input 'custom_5_event'
+actions:
+- choose:
+  - conditions:
+    - '{{ pressed == ''up_short'' }}'
+    sequence: !input 'up_short'
+  - conditions:
+    - '{{ pressed == ''up_double'' }}'
+    sequence: !input 'up_double'
+  - conditions:
+    - '{{ pressed == ''up_long'' }}'
+    sequence: !input 'up_long'
+  - conditions:
+    - '{{ pressed == ''up_repeat'' }}'
+    sequence: !input 'up_repeat'
+  - conditions:
+    - '{{ pressed == ''down_short'' }}'
+    sequence: !input 'down_short'
+  - conditions:
+    - '{{ pressed == ''down_double'' }}'
+    sequence: !input 'down_double'
+  - conditions:
+    - '{{ pressed == ''down_long'' }}'
+    sequence: !input 'down_long'
+  - conditions:
+    - '{{ pressed == ''down_repeat'' }}'
+    sequence: !input 'down_repeat'
+  - conditions:
+    - '{{ pressed == ''left_short'' }}'
+    sequence: !input 'left_short'
+  - conditions:
+    - '{{ pressed == ''left_double'' }}'
+    sequence: !input 'left_double'
+  - conditions:
+    - '{{ pressed == ''left_long'' }}'
+    sequence: !input 'left_long'
+  - conditions:
+    - '{{ pressed == ''left_repeat'' }}'
+    sequence: !input 'left_repeat'
+  - conditions:
+    - '{{ pressed == ''right_short'' }}'
+    sequence: !input 'right_short'
+  - conditions:
+    - '{{ pressed == ''right_double'' }}'
+    sequence: !input 'right_double'
+  - conditions:
+    - '{{ pressed == ''right_long'' }}'
+    sequence: !input 'right_long'
+  - conditions:
+    - '{{ pressed == ''right_repeat'' }}'
+    sequence: !input 'right_repeat'
+  - conditions:
+    - '{{ pressed == ''ok_short'' }}'
+    sequence: !input 'ok_short'
+  - conditions:
+    - '{{ pressed == ''ok_double'' }}'
+    sequence: !input 'ok_double'
+  - conditions:
+    - '{{ pressed == ''ok_long'' }}'
+    sequence: !input 'ok_long'
+  - conditions:
+    - '{{ pressed == ''back_short'' }}'
+    sequence: !input 'back_short'
+  - conditions:
+    - '{{ pressed == ''back_double'' }}'
+    sequence: !input 'back_double'
+  - conditions:
+    - '{{ pressed == ''back_long'' }}'
+    sequence: !input 'back_long'
+  - conditions:
+    - '{{ pressed == ''home_short'' }}'
+    sequence: !input 'home_short'
+  - conditions:
+    - '{{ pressed == ''home_double'' }}'
+    sequence: !input 'home_double'
+  - conditions:
+    - '{{ pressed == ''home_long'' }}'
+    sequence: !input 'home_long'
+  - conditions:
+    - '{{ pressed == ''youtube_short'' }}'
+    sequence: !input 'youtube_short'
+  - conditions:
+    - '{{ pressed == ''youtube_double'' }}'
+    sequence: !input 'youtube_double'
+  - conditions:
+    - '{{ pressed == ''youtube_long'' }}'
+    sequence: !input 'youtube_long'
+  - conditions:
+    - '{{ pressed == ''netflix_short'' }}'
+    sequence: !input 'netflix_short'
+  - conditions:
+    - '{{ pressed == ''netflix_double'' }}'
+    sequence: !input 'netflix_double'
+  - conditions:
+    - '{{ pressed == ''netflix_long'' }}'
+    sequence: !input 'netflix_long'
+  - conditions:
+    - '{{ pressed == ''input_short'' }}'
+    sequence: !input 'input_short'
+  - conditions:
+    - '{{ pressed == ''input_double'' }}'
+    sequence: !input 'input_double'
+  - conditions:
+    - '{{ pressed == ''input_long'' }}'
+    sequence: !input 'input_long'
+  - conditions:
+    - '{{ pressed == ''power_short'' }}'
+    sequence: !input 'power_short'
+  - conditions:
+    - '{{ pressed == ''power_double'' }}'
+    sequence: !input 'power_double'
+  - conditions:
+    - '{{ pressed == ''power_long'' }}'
+    sequence: !input 'power_long'
+  - conditions:
+    - '{{ pressed == ''assistant_short'' }}'
+    sequence: !input 'assistant_short'
+  - conditions:
+    - '{{ pressed == ''assistant_double'' }}'
+    sequence: !input 'assistant_double'
+  - conditions:
+    - '{{ pressed == ''assistant_long'' }}'
+    sequence: !input 'assistant_long'
+  - conditions:
+    - '{{ pressed == ''volume_up_short'' }}'
+    sequence: !input 'volume_up_short'
+  - conditions:
+    - '{{ pressed == ''volume_up_double'' }}'
+    sequence: !input 'volume_up_double'
+  - conditions:
+    - '{{ pressed == ''volume_up_long'' }}'
+    sequence: !input 'volume_up_long'
+  - conditions:
+    - '{{ pressed == ''volume_up_repeat'' }}'
+    sequence: !input 'volume_up_repeat'
+  - conditions:
+    - '{{ pressed == ''volume_down_short'' }}'
+    sequence: !input 'volume_down_short'
+  - conditions:
+    - '{{ pressed == ''volume_down_double'' }}'
+    sequence: !input 'volume_down_double'
+  - conditions:
+    - '{{ pressed == ''volume_down_long'' }}'
+    sequence: !input 'volume_down_long'
+  - conditions:
+    - '{{ pressed == ''volume_down_repeat'' }}'
+    sequence: !input 'volume_down_repeat'
+  - conditions:
+    - '{{ pressed == ''mute_short'' }}'
+    sequence: !input 'mute_short'
+  - conditions:
+    - '{{ pressed == ''mute_double'' }}'
+    sequence: !input 'mute_double'
+  - conditions:
+    - '{{ pressed == ''mute_long'' }}'
+    sequence: !input 'mute_long'
+  - conditions:
+    - '{{ pressed == ''digit_1_short'' }}'
+    sequence: !input 'digit_1_short'
+  - conditions:
+    - '{{ pressed == ''digit_1_double'' }}'
+    sequence: !input 'digit_1_double'
+  - conditions:
+    - '{{ pressed == ''digit_1_long'' }}'
+    sequence: !input 'digit_1_long'
+  - conditions:
+    - '{{ pressed == ''digit_2_short'' }}'
+    sequence: !input 'digit_2_short'
+  - conditions:
+    - '{{ pressed == ''digit_2_double'' }}'
+    sequence: !input 'digit_2_double'
+  - conditions:
+    - '{{ pressed == ''digit_2_long'' }}'
+    sequence: !input 'digit_2_long'
+  - conditions:
+    - '{{ pressed == ''digit_3_short'' }}'
+    sequence: !input 'digit_3_short'
+  - conditions:
+    - '{{ pressed == ''digit_3_double'' }}'
+    sequence: !input 'digit_3_double'
+  - conditions:
+    - '{{ pressed == ''digit_3_long'' }}'
+    sequence: !input 'digit_3_long'
+  - conditions:
+    - '{{ pressed == ''digit_4_short'' }}'
+    sequence: !input 'digit_4_short'
+  - conditions:
+    - '{{ pressed == ''digit_4_double'' }}'
+    sequence: !input 'digit_4_double'
+  - conditions:
+    - '{{ pressed == ''digit_4_long'' }}'
+    sequence: !input 'digit_4_long'
+  - conditions:
+    - '{{ pressed == ''digit_5_short'' }}'
+    sequence: !input 'digit_5_short'
+  - conditions:
+    - '{{ pressed == ''digit_5_double'' }}'
+    sequence: !input 'digit_5_double'
+  - conditions:
+    - '{{ pressed == ''digit_5_long'' }}'
+    sequence: !input 'digit_5_long'
+  - conditions:
+    - '{{ pressed == ''digit_6_short'' }}'
+    sequence: !input 'digit_6_short'
+  - conditions:
+    - '{{ pressed == ''digit_6_double'' }}'
+    sequence: !input 'digit_6_double'
+  - conditions:
+    - '{{ pressed == ''digit_6_long'' }}'
+    sequence: !input 'digit_6_long'
+  - conditions:
+    - '{{ pressed == ''digit_7_short'' }}'
+    sequence: !input 'digit_7_short'
+  - conditions:
+    - '{{ pressed == ''digit_7_double'' }}'
+    sequence: !input 'digit_7_double'
+  - conditions:
+    - '{{ pressed == ''digit_7_long'' }}'
+    sequence: !input 'digit_7_long'
+  - conditions:
+    - '{{ pressed == ''digit_8_short'' }}'
+    sequence: !input 'digit_8_short'
+  - conditions:
+    - '{{ pressed == ''digit_8_double'' }}'
+    sequence: !input 'digit_8_double'
+  - conditions:
+    - '{{ pressed == ''digit_8_long'' }}'
+    sequence: !input 'digit_8_long'
+  - conditions:
+    - '{{ pressed == ''digit_9_short'' }}'
+    sequence: !input 'digit_9_short'
+  - conditions:
+    - '{{ pressed == ''digit_9_double'' }}'
+    sequence: !input 'digit_9_double'
+  - conditions:
+    - '{{ pressed == ''digit_9_long'' }}'
+    sequence: !input 'digit_9_long'
+  - conditions:
+    - '{{ pressed == ''digit_0_short'' }}'
+    sequence: !input 'digit_0_short'
+  - conditions:
+    - '{{ pressed == ''digit_0_double'' }}'
+    sequence: !input 'digit_0_double'
+  - conditions:
+    - '{{ pressed == ''digit_0_long'' }}'
+    sequence: !input 'digit_0_long'
+  - conditions:
+    - '{{ pressed == ''red_short'' }}'
+    sequence: !input 'red_short'
+  - conditions:
+    - '{{ pressed == ''red_double'' }}'
+    sequence: !input 'red_double'
+  - conditions:
+    - '{{ pressed == ''red_long'' }}'
+    sequence: !input 'red_long'
+  - conditions:
+    - '{{ pressed == ''green_short'' }}'
+    sequence: !input 'green_short'
+  - conditions:
+    - '{{ pressed == ''green_double'' }}'
+    sequence: !input 'green_double'
+  - conditions:
+    - '{{ pressed == ''green_long'' }}'
+    sequence: !input 'green_long'
+  - conditions:
+    - '{{ pressed == ''yellow_short'' }}'
+    sequence: !input 'yellow_short'
+  - conditions:
+    - '{{ pressed == ''yellow_double'' }}'
+    sequence: !input 'yellow_double'
+  - conditions:
+    - '{{ pressed == ''yellow_long'' }}'
+    sequence: !input 'yellow_long'
+  - conditions:
+    - '{{ pressed == ''blue_short'' }}'
+    sequence: !input 'blue_short'
+  - conditions:
+    - '{{ pressed == ''blue_double'' }}'
+    sequence: !input 'blue_double'
+  - conditions:
+    - '{{ pressed == ''blue_long'' }}'
+    sequence: !input 'blue_long'
+  - conditions:
+    - '{{ pressed == ''play_pause_short'' }}'
+    sequence: !input 'play_pause_short'
+  - conditions:
+    - '{{ pressed == ''play_pause_double'' }}'
+    sequence: !input 'play_pause_double'
+  - conditions:
+    - '{{ pressed == ''play_pause_long'' }}'
+    sequence: !input 'play_pause_long'
+  - conditions:
+    - '{{ pressed == ''play_short'' }}'
+    sequence: !input 'play_short'
+  - conditions:
+    - '{{ pressed == ''play_double'' }}'
+    sequence: !input 'play_double'
+  - conditions:
+    - '{{ pressed == ''play_long'' }}'
+    sequence: !input 'play_long'
+  - conditions:
+    - '{{ pressed == ''stop_short'' }}'
+    sequence: !input 'stop_short'
+  - conditions:
+    - '{{ pressed == ''stop_double'' }}'
+    sequence: !input 'stop_double'
+  - conditions:
+    - '{{ pressed == ''stop_long'' }}'
+    sequence: !input 'stop_long'
+  - conditions:
+    - '{{ pressed == ''rewind_short'' }}'
+    sequence: !input 'rewind_short'
+  - conditions:
+    - '{{ pressed == ''rewind_double'' }}'
+    sequence: !input 'rewind_double'
+  - conditions:
+    - '{{ pressed == ''rewind_long'' }}'
+    sequence: !input 'rewind_long'
+  - conditions:
+    - '{{ pressed == ''forward_short'' }}'
+    sequence: !input 'forward_short'
+  - conditions:
+    - '{{ pressed == ''forward_double'' }}'
+    sequence: !input 'forward_double'
+  - conditions:
+    - '{{ pressed == ''forward_long'' }}'
+    sequence: !input 'forward_long'
+  - conditions:
+    - '{{ pressed == ''record_short'' }}'
+    sequence: !input 'record_short'
+  - conditions:
+    - '{{ pressed == ''record_double'' }}'
+    sequence: !input 'record_double'
+  - conditions:
+    - '{{ pressed == ''record_long'' }}'
+    sequence: !input 'record_long'
+  - conditions:
+    - '{{ pressed == ''info_short'' }}'
+    sequence: !input 'info_short'
+  - conditions:
+    - '{{ pressed == ''info_double'' }}'
+    sequence: !input 'info_double'
+  - conditions:
+    - '{{ pressed == ''info_long'' }}'
+    sequence: !input 'info_long'
+  - conditions:
+    - '{{ pressed == ''guide_short'' }}'
+    sequence: !input 'guide_short'
+  - conditions:
+    - '{{ pressed == ''guide_double'' }}'
+    sequence: !input 'guide_double'
+  - conditions:
+    - '{{ pressed == ''guide_long'' }}'
+    sequence: !input 'guide_long'
+  - conditions:
+    - '{{ pressed == ''menu_short'' }}'
+    sequence: !input 'menu_short'
+  - conditions:
+    - '{{ pressed == ''menu_double'' }}'
+    sequence: !input 'menu_double'
+  - conditions:
+    - '{{ pressed == ''menu_long'' }}'
+    sequence: !input 'menu_long'
+  - conditions:
+    - '{{ pressed == ''text_short'' }}'
+    sequence: !input 'text_short'
+  - conditions:
+    - '{{ pressed == ''text_double'' }}'
+    sequence: !input 'text_double'
+  - conditions:
+    - '{{ pressed == ''text_long'' }}'
+    sequence: !input 'text_long'
+  - conditions:
+    - '{{ pressed == ''channel_up_short'' }}'
+    sequence: !input 'channel_up_short'
+  - conditions:
+    - '{{ pressed == ''channel_up_double'' }}'
+    sequence: !input 'channel_up_double'
+  - conditions:
+    - '{{ pressed == ''channel_up_long'' }}'
+    sequence: !input 'channel_up_long'
+  - conditions:
+    - '{{ pressed == ''channel_down_short'' }}'
+    sequence: !input 'channel_down_short'
+  - conditions:
+    - '{{ pressed == ''channel_down_double'' }}'
+    sequence: !input 'channel_down_double'
+  - conditions:
+    - '{{ pressed == ''channel_down_long'' }}'
+    sequence: !input 'channel_down_long'
+  - conditions:
+    - '{{ pressed == (custom_1 | trim) }}'
+    sequence: !input 'custom_1_action'
+  - conditions:
+    - '{{ pressed == (custom_2 | trim) }}'
+    sequence: !input 'custom_2_action'
+  - conditions:
+    - '{{ pressed == (custom_3 | trim) }}'
+    sequence: !input 'custom_3_action'
+  - conditions:
+    - '{{ pressed == (custom_4 | trim) }}'
+    sequence: !input 'custom_4_action'
+  - conditions:
+    - '{{ pressed == (custom_5 | trim) }}'
+    sequence: !input 'custom_5_action'
+- if:
+  - '{{ player | length > 0 and pressed in [''volume_up_short'', ''volume_up_long'', ''volume_up_repeat''] }}'
+  then:
+  - action: media_player.volume_up
+    target:
+      entity_id: '{{ player }}'
+- if:
+  - '{{ player | length > 0 and pressed in [''volume_down_short'', ''volume_down_long'', ''volume_down_repeat''] }}'
+  then:
+  - action: media_player.volume_down
+    target:
+      entity_id: '{{ player }}'
+- if:
+  - '{{ player | length > 0 and pressed == ''mute_short'' }}'
+  then:
+  - action: media_player.volume_mute
+    target:
+      entity_id: '{{ player }}'
+    data:
+      is_volume_muted: '{{ not state_attr(player[0], ''is_volume_muted'') }}'

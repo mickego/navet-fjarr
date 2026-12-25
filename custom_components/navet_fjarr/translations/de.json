@@ -1,0 +1,164 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Fernbedienung in den Kopplungsmodus setzen",
+        "description": "**Zurück** und **Start** halten, bis die LED blinkt. Dann auf Senden tippen und etwa 15 Sekunden warten."
+      },
+      "pick": {
+        "title": "Fernbedienung wählen",
+        "description": "Wähle deine Fernbedienung. Das Koppeln kann bis zu einer Minute dauern.",
+        "data": {
+          "address": "Fernbedienung",
+          "reset": "Alte Kopplung entfernen und neu koppeln"
+        }
+      }
+    },
+    "error": {
+      "no_dbus": "Bluetooth (D-Bus) ist nicht erreichbar.",
+      "no_adapter": "Kein funktionierender Bluetooth-Adapter gefunden.",
+      "nothing_found": "Keine Fernbedienung gefunden. Erneut in den Kopplungsmodus setzen.",
+      "pair_failed": "Koppeln fehlgeschlagen. Erneut versuchen oder alte Kopplung entfernen.",
+      "pair_timeout": "Zeitüberschreitung. Erneut in den Kopplungsmodus setzen.",
+      "no_input": "Gekoppelt, aber keine Tasten erkannt. Pfeiltaste drücken und erneut versuchen."
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet"
+    }
+  },
+  "entity": {
+    "event": {
+      "button": {
+        "name": "Taste"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Verbunden"
+      }
+    },
+    "sensor": {
+      "battery": {
+        "name": "Batterie"
+      }
+    },
+    "select": {
+      "layer": {
+        "name": "Ebene"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen der Fernbedienung",
+        "menu_options": {
+          "settings": "Doppelklick und Ebenen",
+          "learn": "Taste anlernen"
+        }
+      },
+      "settings": {
+        "title": "Doppelklick und Ebenen",
+        "description": "Ausgewählte Tasten warten 0,35 s, um Doppelklicks zu erkennen.",
+        "data": {
+          "double_buttons": "Tasten mit Doppelklick",
+          "layers": "Ebenen",
+          "forget": "Angelernte Tasten vergessen"
+        },
+        "data_description": {
+          "layers": "Ein Name pro Zeile, z. B. Wohnzimmer, Schlafzimmer. Leer = keine Ebenen."
+        }
+      },
+      "learn": {
+        "title": "Taste anlernen",
+        "description": "Die unbekannte Taste einmal drücken und dann auf Senden tippen."
+      },
+      "name": {
+        "title": "Taste benennen",
+        "description": "Die Taste hat den Tastencode {code}.",
+        "data": {
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "nothing_pressed": "Keine unbekannte Taste gedrückt. Bekannte Tasten müssen nicht angelernt werden."
+    },
+    "abort": {
+      "not_loaded": "Die Integration läuft nicht."
+    }
+  },
+  "services": {
+    "start_code": {
+      "name": "Codeeingabe starten",
+      "description": "Wartet auf eine Tastenfolge, die mit OK endet.",
+      "fields": {
+        "timeout": {
+          "name": "Zeitlimit",
+          "description": "Abbruch nach dieser Pause."
+        }
+      }
+    },
+    "press": {
+      "name": "Taste drücken",
+      "description": "Simuliert einen Tastendruck.",
+      "fields": {
+        "button": {
+          "name": "Taste",
+          "description": "Taste"
+        },
+        "press": {
+          "name": "Art des Drucks",
+          "description": "Art des Drucks"
+        }
+      }
+    }
+  },
+  "selector": {
+    "button": {
+      "options": {
+        "up": "Hoch",
+        "down": "Runter",
+        "left": "Links",
+        "right": "Rechts",
+        "ok": "OK",
+        "back": "Zurück",
+        "home": "Start",
+        "volume_up": "Lauter",
+        "volume_down": "Leiser",
+        "mute": "Stumm",
+        "youtube": "YouTube",
+        "netflix": "Netflix",
+        "input": "Eingang",
+        "power": "Ein/Aus",
+        "assistant": "Assistent",
+        "channel_up": "Kanal +",
+        "channel_down": "Kanal −",
+        "digit_1": "Ziffer 1",
+        "digit_2": "Ziffer 2",
+        "digit_3": "Ziffer 3",
+        "digit_4": "Ziffer 4",
+        "digit_5": "Ziffer 5",
+        "digit_6": "Ziffer 6",
+        "digit_7": "Ziffer 7",
+        "digit_8": "Ziffer 8",
+        "digit_9": "Ziffer 9",
+        "digit_0": "Ziffer 0",
+        "red": "Rot",
+        "green": "Grün",
+        "yellow": "Gelb",
+        "blue": "Blau",
+        "play_pause": "Play/Pause",
+        "play": "Wiedergabe",
+        "stop": "Stopp",
+        "rewind": "Zurückspulen",
+        "forward": "Vorspulen",
+        "record": "Aufnahme",
+        "info": "Info",
+        "guide": "Programmführer",
+        "menu": "Menü",
+        "text": "Videotext"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# Example only. The easiest way is: Settings > Automations > Blueprints > "Navet Remote - buttons".
+# Replace the entity ids with your own.
+alias: Living room remote
+use_blueprint:
+  path: navet_fjarr/buttons_en.yaml
+  input:
+    remote: event.chromecast_remote_button
+    player: media_player.living_room
+    ok_short:
+      - action: light.toggle
+        target:
+          entity_id: light.living_room
+    home_long:
+      - action: navet_fjarr.start_code
+        target:
+          entity_id: event.chromecast_remote_button

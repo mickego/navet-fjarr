@@ -1,0 +1,164 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aseta kaukosäädin pariliitostilaan",
+        "description": "Pidä **Takaisin** ja **Koti** painettuina, kunnes valo vilkkuu. Paina Lähetä ja odota noin 15 sekuntia."
+      },
+      "pick": {
+        "title": "Valitse kaukosäädin",
+        "description": "Valitse kaukosäädin. Pariliitos voi kestää minuutin.",
+        "data": {
+          "address": "Kaukosäädin",
+          "reset": "Poista vanha pariliitos ja yhdistä uudelleen"
+        }
+      }
+    },
+    "error": {
+      "no_dbus": "Bluetoothiin (D-Bus) ei saada yhteyttä.",
+      "no_adapter": "Toimivaa Bluetooth-sovitinta ei löytynyt.",
+      "nothing_found": "Kaukosäädintä ei löytynyt. Aseta se uudelleen pariliitostilaan.",
+      "pair_failed": "Pariliitos epäonnistui. Yritä uudelleen tai poista vanha pariliitos.",
+      "pair_timeout": "Aikakatkaisu. Yritä uudelleen.",
+      "no_input": "Liitetty, mutta painikkeita ei näy. Paina nuolinäppäintä ja yritä uudelleen."
+    },
+    "abort": {
+      "already_configured": "Jo lisätty"
+    }
+  },
+  "entity": {
+    "event": {
+      "button": {
+        "name": "Painike"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Yhdistetty"
+      }
+    },
+    "sensor": {
+      "battery": {
+        "name": "Akku"
+      }
+    },
+    "select": {
+      "layer": {
+        "name": "Tila"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kaukosäätimen asetukset",
+        "menu_options": {
+          "settings": "Kaksoisnapsautus ja tilat",
+          "learn": "Opeta painike"
+        }
+      },
+      "settings": {
+        "title": "Kaksoisnapsautus ja tilat",
+        "description": "Valitut painikkeet odottavat 0,35 s kaksoisnapsautuksen tunnistamiseksi.",
+        "data": {
+          "double_buttons": "Kaksoisnapsautuspainikkeet",
+          "layers": "Tilat",
+          "forget": "Unohda opetetut painikkeet"
+        },
+        "data_description": {
+          "layers": "Yksi nimi riviä kohden, esim. Olohuone, Makuuhuone. Tyhjä = ei tiloja."
+        }
+      },
+      "learn": {
+        "title": "Opeta painike",
+        "description": "Paina tuntematonta painiketta kerran ja paina sitten Lähetä."
+      },
+      "name": {
+        "title": "Nimeä painike",
+        "description": "Painikkeen näppäinkoodi on {code}.",
+        "data": {
+          "name": "Nimi"
+        }
+      }
+    },
+    "error": {
+      "nothing_pressed": "Tuntematonta painiketta ei painettu. Tunnettuja ei tarvitse opettaa."
+    },
+    "abort": {
+      "not_loaded": "Integraatio ei ole käynnissä."
+    }
+  },
+  "services": {
+    "start_code": {
+      "name": "Aloita koodin syöttö",
+      "description": "Odottaa painallussarjaa, joka päättyy OK:hon.",
+      "fields": {
+        "timeout": {
+          "name": "Aikaraja",
+          "description": "Peruuta näin pitkän tauon jälkeen."
+        }
+      }
+    },
+    "press": {
+      "name": "Paina painiketta",
+      "description": "Simuloi painalluksen.",
+      "fields": {
+        "button": {
+          "name": "Painike",
+          "description": "Painike"
+        },
+        "press": {
+          "name": "Painallustyyppi",
+          "description": "Painallustyyppi"
+        }
+      }
+    }
+  },
+  "selector": {
+    "button": {
+      "options": {
+        "up": "Ylös",
+        "down": "Alas",
+        "left": "Vasen",
+        "right": "Oikea",
+        "ok": "OK",
+        "back": "Takaisin",
+        "home": "Koti",
+        "volume_up": "Äänenvoimakkuus +",
+        "volume_down": "Äänenvoimakkuus −",
+        "mute": "Mykistys",
+        "youtube": "YouTube",
+        "netflix": "Netflix",
+        "input": "Tulo",
+        "power": "Virta",
+        "assistant": "Avustaja",
+        "channel_up": "Kanava +",
+        "channel_down": "Kanava −",
+        "digit_1": "Numero 1",
+        "digit_2": "Numero 2",
+        "digit_3": "Numero 3",
+        "digit_4": "Numero 4",
+        "digit_5": "Numero 5",
+        "digit_6": "Numero 6",
+        "digit_7": "Numero 7",
+        "digit_8": "Numero 8",
+        "digit_9": "Numero 9",
+        "digit_0": "Numero 0",
+        "red": "Punainen",
+        "green": "Vihreä",
+        "yellow": "Keltainen",
+        "blue": "Sininen",
+        "play_pause": "Toista/tauko",
+        "play": "Toista",
+        "stop": "Pysäytä",
+        "rewind": "Kelaa taakse",
+        "forward": "Kelaa eteen",
+        "record": "Tallenna",
+        "info": "Info",
+        "guide": "Ohjelmaopas",
+        "menu": "Valikko",
+        "text": "Teksti-TV"
+      }
+    }
+  }
+}

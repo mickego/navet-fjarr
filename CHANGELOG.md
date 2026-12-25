@@ -1,0 +1,20 @@
+# Changelog
+
+## 1.4.0
+- Three small cards: mini, D-pad and keypad
+- Layers: one button can do different things per room, with a layer selector entity and a `layer` blueprint field
+- Learn a button: name an unknown button and it appears on the card and in the blueprints
+
+## 1.3.0
+- Lovelace card "Navet Fjärr Remote" that reads your blueprint assignments
+- Actions `navet_fjarr.press` and `navet_fjarr.start_code`
+- Translations: sv, en, de, nb, da, fi. English blueprints
+
+## 1.2.0
+- Number, colour, media and channel keys, plus five custom keys
+
+## 1.1.0
+- Double click and code entry
+
+## 1.0.0
+- First version: pairing from the UI, button events, blueprint and dashboard

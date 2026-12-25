@@ -1,0 +1,1380 @@
+blueprint:
+  name: Navet Fjärr – knappar
+  description: >-
+    Välj vad varje knapp ska göra, vid kort tryck, dubbelklick och lång tryckning. Lämna tomt för att
+    inte göra något. Filen skrivs över vid uppdatering, ändra den inte för hand.
+  domain: automation
+  input:
+    remote:
+      name: Fjärrkontroll
+      selector:
+        entity:
+          filter:
+            - integration: navet_fjarr
+              domain: event
+    layer:
+      name: Läge (valfritt)
+      description: Kör bara i detta läge, stavat som i integrationen. Tomt = körs i alla lägen.
+      default: ""
+      selector:
+        text:
+    player:
+      name: Mediaspelare för volymknapparna (valfritt)
+      description: Volym +/− och Tyst styr denna. Lägg då ingen egen volymåtgärd nedan.
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: media_player
+    section_up:
+      name: Upp
+      collapsed: true
+      input:
+        up_short:
+          name: "Upp – kort tryck"
+          default: []
+          selector:
+            action: {}
+        up_double:
+          name: "Upp – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        up_long:
+          name: "Upp – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        up_repeat:
+          name: "Upp – upprepas medan knappen hålls in"
+          default: []
+          selector:
+            action: {}
+    section_down:
+      name: Ner
+      collapsed: true
+      input:
+        down_short:
+          name: "Ner – kort tryck"
+          default: []
+          selector:
+            action: {}
+        down_double:
+          name: "Ner – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        down_long:
+          name: "Ner – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        down_repeat:
+          name: "Ner – upprepas medan knappen hålls in"
+          default: []
+          selector:
+            action: {}
+    section_left:
+      name: Vänster
+      collapsed: true
+      input:
+        left_short:
+          name: "Vänster – kort tryck"
+          default: []
+          selector:
+            action: {}
+        left_double:
+          name: "Vänster – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        left_long:
+          name: "Vänster – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        left_repeat:
+          name: "Vänster – upprepas medan knappen hålls in"
+          default: []
+          selector:
+            action: {}
+    section_right:
+      name: Höger
+      collapsed: true
+      input:
+        right_short:
+          name: "Höger – kort tryck"
+          default: []
+          selector:
+            action: {}
+        right_double:
+          name: "Höger – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        right_long:
+          name: "Höger – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        right_repeat:
+          name: "Höger – upprepas medan knappen hålls in"
+          default: []
+          selector:
+            action: {}
+    section_ok:
+      name: OK
+      collapsed: true
+      input:
+        ok_short:
+          name: "OK – kort tryck"
+          default: []
+          selector:
+            action: {}
+        ok_double:
+          name: "OK – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        ok_long:
+          name: "OK – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_back:
+      name: Bakåt
+      collapsed: true
+      input:
+        back_short:
+          name: "Bakåt – kort tryck"
+          default: []
+          selector:
+            action: {}
+        back_double:
+          name: "Bakåt – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        back_long:
+          name: "Bakåt – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_home:
+      name: Hem
+      collapsed: true
+      input:
+        home_short:
+          name: "Hem – kort tryck"
+          default: []
+          selector:
+            action: {}
+        home_double:
+          name: "Hem – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        home_long:
+          name: "Hem – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_youtube:
+      name: YouTube
+      collapsed: true
+      input:
+        youtube_short:
+          name: "YouTube – kort tryck"
+          default: []
+          selector:
+            action: {}
+        youtube_double:
+          name: "YouTube – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        youtube_long:
+          name: "YouTube – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_netflix:
+      name: Netflix
+      collapsed: true
+      input:
+        netflix_short:
+          name: "Netflix – kort tryck"
+          default: []
+          selector:
+            action: {}
+        netflix_double:
+          name: "Netflix – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        netflix_long:
+          name: "Netflix – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_input:
+      name: Ingång
+      collapsed: true
+      input:
+        input_short:
+          name: "Ingång – kort tryck"
+          default: []
+          selector:
+            action: {}
+        input_double:
+          name: "Ingång – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        input_long:
+          name: "Ingång – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_power:
+      name: Av/på
+      collapsed: true
+      input:
+        power_short:
+          name: "Av/på – kort tryck"
+          default: []
+          selector:
+            action: {}
+        power_double:
+          name: "Av/på – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        power_long:
+          name: "Av/på – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_assistant:
+      name: Assistent
+      collapsed: true
+      input:
+        assistant_short:
+          name: "Assistent – kort tryck"
+          default: []
+          selector:
+            action: {}
+        assistant_double:
+          name: "Assistent – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        assistant_long:
+          name: "Assistent – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_volume_up:
+      name: Volym +
+      collapsed: true
+      input:
+        volume_up_short:
+          name: "Volym + – kort tryck"
+          default: []
+          selector:
+            action: {}
+        volume_up_double:
+          name: "Volym + – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        volume_up_long:
+          name: "Volym + – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        volume_up_repeat:
+          name: "Volym + – upprepas medan knappen hålls in"
+          default: []
+          selector:
+            action: {}
+    section_volume_down:
+      name: Volym −
+      collapsed: true
+      input:
+        volume_down_short:
+          name: "Volym − – kort tryck"
+          default: []
+          selector:
+            action: {}
+        volume_down_double:
+          name: "Volym − – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        volume_down_long:
+          name: "Volym − – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        volume_down_repeat:
+          name: "Volym − – upprepas medan knappen hålls in"
+          default: []
+          selector:
+            action: {}
+    section_mute:
+      name: Tyst
+      collapsed: true
+      input:
+        mute_short:
+          name: "Tyst – kort tryck"
+          default: []
+          selector:
+            action: {}
+        mute_double:
+          name: "Tyst – dubbelklick"
+          description: Aktivera knappen under Konfigurera i integrationen (OK och Hem är på från start).
+          default: []
+          selector:
+            action: {}
+        mute_long:
+          name: "Tyst – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_digit_1:
+      name: Siffra 1
+      collapsed: true
+      input:
+        digit_1_short:
+          name: "Siffra 1 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        digit_1_double:
+          name: "Siffra 1 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        digit_1_long:
+          name: "Siffra 1 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_digit_2:
+      name: Siffra 2
+      collapsed: true
+      input:
+        digit_2_short:
+          name: "Siffra 2 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        digit_2_double:
+          name: "Siffra 2 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        digit_2_long:
+          name: "Siffra 2 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_digit_3:
+      name: Siffra 3
+      collapsed: true
+      input:
+        digit_3_short:
+          name: "Siffra 3 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        digit_3_double:
+          name: "Siffra 3 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        digit_3_long:
+          name: "Siffra 3 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_digit_4:
+      name: Siffra 4
+      collapsed: true
+      input:
+        digit_4_short:
+          name: "Siffra 4 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        digit_4_double:
+          name: "Siffra 4 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        digit_4_long:
+          name: "Siffra 4 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_digit_5:
+      name: Siffra 5
+      collapsed: true
+      input:
+        digit_5_short:
+          name: "Siffra 5 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        digit_5_double:
+          name: "Siffra 5 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        digit_5_long:
+          name: "Siffra 5 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_digit_6:
+      name: Siffra 6
+      collapsed: true
+      input:
+        digit_6_short:
+          name: "Siffra 6 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        digit_6_double:
+          name: "Siffra 6 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        digit_6_long:
+          name: "Siffra 6 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_digit_7:
+      name: Siffra 7
+      collapsed: true
+      input:
+        digit_7_short:
+          name: "Siffra 7 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        digit_7_double:
+          name: "Siffra 7 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        digit_7_long:
+          name: "Siffra 7 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_digit_8:
+      name: Siffra 8
+      collapsed: true
+      input:
+        digit_8_short:
+          name: "Siffra 8 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        digit_8_double:
+          name: "Siffra 8 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        digit_8_long:
+          name: "Siffra 8 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_digit_9:
+      name: Siffra 9
+      collapsed: true
+      input:
+        digit_9_short:
+          name: "Siffra 9 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        digit_9_double:
+          name: "Siffra 9 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        digit_9_long:
+          name: "Siffra 9 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_digit_0:
+      name: Siffra 0
+      collapsed: true
+      input:
+        digit_0_short:
+          name: "Siffra 0 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        digit_0_double:
+          name: "Siffra 0 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        digit_0_long:
+          name: "Siffra 0 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_red:
+      name: Röd
+      collapsed: true
+      input:
+        red_short:
+          name: "Röd – kort tryck"
+          default: []
+          selector:
+            action: {}
+        red_double:
+          name: "Röd – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        red_long:
+          name: "Röd – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_green:
+      name: Grön
+      collapsed: true
+      input:
+        green_short:
+          name: "Grön – kort tryck"
+          default: []
+          selector:
+            action: {}
+        green_double:
+          name: "Grön – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        green_long:
+          name: "Grön – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_yellow:
+      name: Gul
+      collapsed: true
+      input:
+        yellow_short:
+          name: "Gul – kort tryck"
+          default: []
+          selector:
+            action: {}
+        yellow_double:
+          name: "Gul – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        yellow_long:
+          name: "Gul – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_blue:
+      name: Blå
+      collapsed: true
+      input:
+        blue_short:
+          name: "Blå – kort tryck"
+          default: []
+          selector:
+            action: {}
+        blue_double:
+          name: "Blå – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        blue_long:
+          name: "Blå – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_play_pause:
+      name: Spela/pausa
+      collapsed: true
+      input:
+        play_pause_short:
+          name: "Spela/pausa – kort tryck"
+          default: []
+          selector:
+            action: {}
+        play_pause_double:
+          name: "Spela/pausa – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        play_pause_long:
+          name: "Spela/pausa – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_play:
+      name: Spela
+      collapsed: true
+      input:
+        play_short:
+          name: "Spela – kort tryck"
+          default: []
+          selector:
+            action: {}
+        play_double:
+          name: "Spela – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        play_long:
+          name: "Spela – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_stop:
+      name: Stopp
+      collapsed: true
+      input:
+        stop_short:
+          name: "Stopp – kort tryck"
+          default: []
+          selector:
+            action: {}
+        stop_double:
+          name: "Stopp – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        stop_long:
+          name: "Stopp – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_rewind:
+      name: Spola bakåt
+      collapsed: true
+      input:
+        rewind_short:
+          name: "Spola bakåt – kort tryck"
+          default: []
+          selector:
+            action: {}
+        rewind_double:
+          name: "Spola bakåt – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        rewind_long:
+          name: "Spola bakåt – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_forward:
+      name: Spola framåt
+      collapsed: true
+      input:
+        forward_short:
+          name: "Spola framåt – kort tryck"
+          default: []
+          selector:
+            action: {}
+        forward_double:
+          name: "Spola framåt – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        forward_long:
+          name: "Spola framåt – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_record:
+      name: Spela in
+      collapsed: true
+      input:
+        record_short:
+          name: "Spela in – kort tryck"
+          default: []
+          selector:
+            action: {}
+        record_double:
+          name: "Spela in – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        record_long:
+          name: "Spela in – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_info:
+      name: Info
+      collapsed: true
+      input:
+        info_short:
+          name: "Info – kort tryck"
+          default: []
+          selector:
+            action: {}
+        info_double:
+          name: "Info – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        info_long:
+          name: "Info – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_guide:
+      name: TV-guide
+      collapsed: true
+      input:
+        guide_short:
+          name: "TV-guide – kort tryck"
+          default: []
+          selector:
+            action: {}
+        guide_double:
+          name: "TV-guide – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        guide_long:
+          name: "TV-guide – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_menu:
+      name: Meny
+      collapsed: true
+      input:
+        menu_short:
+          name: "Meny – kort tryck"
+          default: []
+          selector:
+            action: {}
+        menu_double:
+          name: "Meny – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        menu_long:
+          name: "Meny – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_text:
+      name: Text-TV
+      collapsed: true
+      input:
+        text_short:
+          name: "Text-TV – kort tryck"
+          default: []
+          selector:
+            action: {}
+        text_double:
+          name: "Text-TV – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        text_long:
+          name: "Text-TV – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_channel_up:
+      name: Kanal +
+      collapsed: true
+      input:
+        channel_up_short:
+          name: "Kanal + – kort tryck"
+          default: []
+          selector:
+            action: {}
+        channel_up_double:
+          name: "Kanal + – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        channel_up_long:
+          name: "Kanal + – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_channel_down:
+      name: Kanal −
+      collapsed: true
+      input:
+        channel_down_short:
+          name: "Kanal − – kort tryck"
+          default: []
+          selector:
+            action: {}
+        channel_down_double:
+          name: "Kanal − – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        channel_down_long:
+          name: "Kanal − – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_custom_1:
+      name: Egen knapp 1
+      collapsed: true
+      input:
+        custom_1_event:
+          name: Egen knapp 1 – händelse
+          description: Namnet som visas i "Senaste tryck", t.ex. key_240_short.
+          default: ""
+          selector:
+            text:
+        custom_1_action:
+          name: Egen knapp 1 – åtgärd
+          default: []
+          selector:
+            action: {}
+    section_custom_2:
+      name: Egen knapp 2
+      collapsed: true
+      input:
+        custom_2_event:
+          name: Egen knapp 2 – händelse
+          description: Namnet som visas i "Senaste tryck", t.ex. key_240_short.
+          default: ""
+          selector:
+            text:
+        custom_2_action:
+          name: Egen knapp 2 – åtgärd
+          default: []
+          selector:
+            action: {}
+    section_custom_3:
+      name: Egen knapp 3
+      collapsed: true
+      input:
+        custom_3_event:
+          name: Egen knapp 3 – händelse
+          description: Namnet som visas i "Senaste tryck", t.ex. key_240_short.
+          default: ""
+          selector:
+            text:
+        custom_3_action:
+          name: Egen knapp 3 – åtgärd
+          default: []
+          selector:
+            action: {}
+    section_custom_4:
+      name: Egen knapp 4
+      collapsed: true
+      input:
+        custom_4_event:
+          name: Egen knapp 4 – händelse
+          description: Namnet som visas i "Senaste tryck", t.ex. key_240_short.
+          default: ""
+          selector:
+            text:
+        custom_4_action:
+          name: Egen knapp 4 – åtgärd
+          default: []
+          selector:
+            action: {}
+    section_custom_5:
+      name: Egen knapp 5
+      collapsed: true
+      input:
+        custom_5_event:
+          name: Egen knapp 5 – händelse
+          description: Namnet som visas i "Senaste tryck", t.ex. key_240_short.
+          default: ""
+          selector:
+            text:
+        custom_5_action:
+          name: Egen knapp 5 – åtgärd
+          default: []
+          selector:
+            action: {}
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: state
+    entity_id: !input remote
+
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.from_state is not none and trigger.from_state.state != 'unavailable'
+         and trigger.to_state.state not in ['unknown', 'unavailable']
+         and trigger.from_state.state != trigger.to_state.state
+         and (not (layer | string | trim)
+              or trigger.to_state.attributes.layer | default('') | lower
+                 == layer | string | trim | lower) }}
+
+variables:
+  player: !input player
+  layer: !input layer
+  pressed: "{{ trigger.to_state.attributes.event_type }}"
+  custom_1: !input custom_1_event
+  custom_2: !input custom_2_event
+  custom_3: !input custom_3_event
+  custom_4: !input custom_4_event
+  custom_5: !input custom_5_event
+
+actions:
+  - choose:
+      - conditions:
+          - "{{ pressed == 'up_short' }}"
+        sequence: !input up_short
+      - conditions:
+          - "{{ pressed == 'up_double' }}"
+        sequence: !input up_double
+      - conditions:
+          - "{{ pressed == 'up_long' }}"
+        sequence: !input up_long
+      - conditions:
+          - "{{ pressed == 'up_repeat' }}"
+        sequence: !input up_repeat
+      - conditions:
+          - "{{ pressed == 'down_short' }}"
+        sequence: !input down_short
+      - conditions:
+          - "{{ pressed == 'down_double' }}"
+        sequence: !input down_double
+      - conditions:
+          - "{{ pressed == 'down_long' }}"
+        sequence: !input down_long
+      - conditions:
+          - "{{ pressed == 'down_repeat' }}"
+        sequence: !input down_repeat
+      - conditions:
+          - "{{ pressed == 'left_short' }}"
+        sequence: !input left_short
+      - conditions:
+          - "{{ pressed == 'left_double' }}"
+        sequence: !input left_double
+      - conditions:
+          - "{{ pressed == 'left_long' }}"
+        sequence: !input left_long
+      - conditions:
+          - "{{ pressed == 'left_repeat' }}"
+        sequence: !input left_repeat
+      - conditions:
+          - "{{ pressed == 'right_short' }}"
+        sequence: !input right_short
+      - conditions:
+          - "{{ pressed == 'right_double' }}"
+        sequence: !input right_double
+      - conditions:
+          - "{{ pressed == 'right_long' }}"
+        sequence: !input right_long
+      - conditions:
+          - "{{ pressed == 'right_repeat' }}"
+        sequence: !input right_repeat
+      - conditions:
+          - "{{ pressed == 'ok_short' }}"
+        sequence: !input ok_short
+      - conditions:
+          - "{{ pressed == 'ok_double' }}"
+        sequence: !input ok_double
+      - conditions:
+          - "{{ pressed == 'ok_long' }}"
+        sequence: !input ok_long
+      - conditions:
+          - "{{ pressed == 'back_short' }}"
+        sequence: !input back_short
+      - conditions:
+          - "{{ pressed == 'back_double' }}"
+        sequence: !input back_double
+      - conditions:
+          - "{{ pressed == 'back_long' }}"
+        sequence: !input back_long
+      - conditions:
+          - "{{ pressed == 'home_short' }}"
+        sequence: !input home_short
+      - conditions:
+          - "{{ pressed == 'home_double' }}"
+        sequence: !input home_double
+      - conditions:
+          - "{{ pressed == 'home_long' }}"
+        sequence: !input home_long
+      - conditions:
+          - "{{ pressed == 'youtube_short' }}"
+        sequence: !input youtube_short
+      - conditions:
+          - "{{ pressed == 'youtube_double' }}"
+        sequence: !input youtube_double
+      - conditions:
+          - "{{ pressed == 'youtube_long' }}"
+        sequence: !input youtube_long
+      - conditions:
+          - "{{ pressed == 'netflix_short' }}"
+        sequence: !input netflix_short
+      - conditions:
+          - "{{ pressed == 'netflix_double' }}"
+        sequence: !input netflix_double
+      - conditions:
+          - "{{ pressed == 'netflix_long' }}"
+        sequence: !input netflix_long
+      - conditions:
+          - "{{ pressed == 'input_short' }}"
+        sequence: !input input_short
+      - conditions:
+          - "{{ pressed == 'input_double' }}"
+        sequence: !input input_double
+      - conditions:
+          - "{{ pressed == 'input_long' }}"
+        sequence: !input input_long
+      - conditions:
+          - "{{ pressed == 'power_short' }}"
+        sequence: !input power_short
+      - conditions:
+          - "{{ pressed == 'power_double' }}"
+        sequence: !input power_double
+      - conditions:
+          - "{{ pressed == 'power_long' }}"
+        sequence: !input power_long
+      - conditions:
+          - "{{ pressed == 'assistant_short' }}"
+        sequence: !input assistant_short
+      - conditions:
+          - "{{ pressed == 'assistant_double' }}"
+        sequence: !input assistant_double
+      - conditions:
+          - "{{ pressed == 'assistant_long' }}"
+        sequence: !input assistant_long
+      - conditions:
+          - "{{ pressed == 'volume_up_short' }}"
+        sequence: !input volume_up_short
+      - conditions:
+          - "{{ pressed == 'volume_up_double' }}"
+        sequence: !input volume_up_double
+      - conditions:
+          - "{{ pressed == 'volume_up_long' }}"
+        sequence: !input volume_up_long
+      - conditions:
+          - "{{ pressed == 'volume_up_repeat' }}"
+        sequence: !input volume_up_repeat
+      - conditions:
+          - "{{ pressed == 'volume_down_short' }}"
+        sequence: !input volume_down_short
+      - conditions:
+          - "{{ pressed == 'volume_down_double' }}"
+        sequence: !input volume_down_double
+      - conditions:
+          - "{{ pressed == 'volume_down_long' }}"
+        sequence: !input volume_down_long
+      - conditions:
+          - "{{ pressed == 'volume_down_repeat' }}"
+        sequence: !input volume_down_repeat
+      - conditions:
+          - "{{ pressed == 'mute_short' }}"
+        sequence: !input mute_short
+      - conditions:
+          - "{{ pressed == 'mute_double' }}"
+        sequence: !input mute_double
+      - conditions:
+          - "{{ pressed == 'mute_long' }}"
+        sequence: !input mute_long
+      - conditions:
+          - "{{ pressed == 'digit_1_short' }}"
+        sequence: !input digit_1_short
+      - conditions:
+          - "{{ pressed == 'digit_1_double' }}"
+        sequence: !input digit_1_double
+      - conditions:
+          - "{{ pressed == 'digit_1_long' }}"
+        sequence: !input digit_1_long
+      - conditions:
+          - "{{ pressed == 'digit_2_short' }}"
+        sequence: !input digit_2_short
+      - conditions:
+          - "{{ pressed == 'digit_2_double' }}"
+        sequence: !input digit_2_double
+      - conditions:
+          - "{{ pressed == 'digit_2_long' }}"
+        sequence: !input digit_2_long
+      - conditions:
+          - "{{ pressed == 'digit_3_short' }}"
+        sequence: !input digit_3_short
+      - conditions:
+          - "{{ pressed == 'digit_3_double' }}"
+        sequence: !input digit_3_double
+      - conditions:
+          - "{{ pressed == 'digit_3_long' }}"
+        sequence: !input digit_3_long
+      - conditions:
+          - "{{ pressed == 'digit_4_short' }}"
+        sequence: !input digit_4_short
+      - conditions:
+          - "{{ pressed == 'digit_4_double' }}"
+        sequence: !input digit_4_double
+      - conditions:
+          - "{{ pressed == 'digit_4_long' }}"
+        sequence: !input digit_4_long
+      - conditions:
+          - "{{ pressed == 'digit_5_short' }}"
+        sequence: !input digit_5_short
+      - conditions:
+          - "{{ pressed == 'digit_5_double' }}"
+        sequence: !input digit_5_double
+      - conditions:
+          - "{{ pressed == 'digit_5_long' }}"
+        sequence: !input digit_5_long
+      - conditions:
+          - "{{ pressed == 'digit_6_short' }}"
+        sequence: !input digit_6_short
+      - conditions:
+          - "{{ pressed == 'digit_6_double' }}"
+        sequence: !input digit_6_double
+      - conditions:
+          - "{{ pressed == 'digit_6_long' }}"
+        sequence: !input digit_6_long
+      - conditions:
+          - "{{ pressed == 'digit_7_short' }}"
+        sequence: !input digit_7_short
+      - conditions:
+          - "{{ pressed == 'digit_7_double' }}"
+        sequence: !input digit_7_double
+      - conditions:
+          - "{{ pressed == 'digit_7_long' }}"
+        sequence: !input digit_7_long
+      - conditions:
+          - "{{ pressed == 'digit_8_short' }}"
+        sequence: !input digit_8_short
+      - conditions:
+          - "{{ pressed == 'digit_8_double' }}"
+        sequence: !input digit_8_double
+      - conditions:
+          - "{{ pressed == 'digit_8_long' }}"
+        sequence: !input digit_8_long
+      - conditions:
+          - "{{ pressed == 'digit_9_short' }}"
+        sequence: !input digit_9_short
+      - conditions:
+          - "{{ pressed == 'digit_9_double' }}"
+        sequence: !input digit_9_double
+      - conditions:
+          - "{{ pressed == 'digit_9_long' }}"
+        sequence: !input digit_9_long
+      - conditions:
+          - "{{ pressed == 'digit_0_short' }}"
+        sequence: !input digit_0_short
+      - conditions:
+          - "{{ pressed == 'digit_0_double' }}"
+        sequence: !input digit_0_double
+      - conditions:
+          - "{{ pressed == 'digit_0_long' }}"
+        sequence: !input digit_0_long
+      - conditions:
+          - "{{ pressed == 'red_short' }}"
+        sequence: !input red_short
+      - conditions:
+          - "{{ pressed == 'red_double' }}"
+        sequence: !input red_double
+      - conditions:
+          - "{{ pressed == 'red_long' }}"
+        sequence: !input red_long
+      - conditions:
+          - "{{ pressed == 'green_short' }}"
+        sequence: !input green_short
+      - conditions:
+          - "{{ pressed == 'green_double' }}"
+        sequence: !input green_double
+      - conditions:
+          - "{{ pressed == 'green_long' }}"
+        sequence: !input green_long
+      - conditions:
+          - "{{ pressed == 'yellow_short' }}"
+        sequence: !input yellow_short
+      - conditions:
+          - "{{ pressed == 'yellow_double' }}"
+        sequence: !input yellow_double
+      - conditions:
+          - "{{ pressed == 'yellow_long' }}"
+        sequence: !input yellow_long
+      - conditions:
+          - "{{ pressed == 'blue_short' }}"
+        sequence: !input blue_short
+      - conditions:
+          - "{{ pressed == 'blue_double' }}"
+        sequence: !input blue_double
+      - conditions:
+          - "{{ pressed == 'blue_long' }}"
+        sequence: !input blue_long
+      - conditions:
+          - "{{ pressed == 'play_pause_short' }}"
+        sequence: !input play_pause_short
+      - conditions:
+          - "{{ pressed == 'play_pause_double' }}"
+        sequence: !input play_pause_double
+      - conditions:
+          - "{{ pressed == 'play_pause_long' }}"
+        sequence: !input play_pause_long
+      - conditions:
+          - "{{ pressed == 'play_short' }}"
+        sequence: !input play_short
+      - conditions:
+          - "{{ pressed == 'play_double' }}"
+        sequence: !input play_double
+      - conditions:
+          - "{{ pressed == 'play_long' }}"
+        sequence: !input play_long
+      - conditions:
+          - "{{ pressed == 'stop_short' }}"
+        sequence: !input stop_short
+      - conditions:
+          - "{{ pressed == 'stop_double' }}"
+        sequence: !input stop_double
+      - conditions:
+          - "{{ pressed == 'stop_long' }}"
+        sequence: !input stop_long
+      - conditions:
+          - "{{ pressed == 'rewind_short' }}"
+        sequence: !input rewind_short
+      - conditions:
+          - "{{ pressed == 'rewind_double' }}"
+        sequence: !input rewind_double
+      - conditions:
+          - "{{ pressed == 'rewind_long' }}"
+        sequence: !input rewind_long
+      - conditions:
+          - "{{ pressed == 'forward_short' }}"
+        sequence: !input forward_short
+      - conditions:
+          - "{{ pressed == 'forward_double' }}"
+        sequence: !input forward_double
+      - conditions:
+          - "{{ pressed == 'forward_long' }}"
+        sequence: !input forward_long
+      - conditions:
+          - "{{ pressed == 'record_short' }}"
+        sequence: !input record_short
+      - conditions:
+          - "{{ pressed == 'record_double' }}"
+        sequence: !input record_double
+      - conditions:
+          - "{{ pressed == 'record_long' }}"
+        sequence: !input record_long
+      - conditions:
+          - "{{ pressed == 'info_short' }}"
+        sequence: !input info_short
+      - conditions:
+          - "{{ pressed == 'info_double' }}"
+        sequence: !input info_double
+      - conditions:
+          - "{{ pressed == 'info_long' }}"
+        sequence: !input info_long
+      - conditions:
+          - "{{ pressed == 'guide_short' }}"
+        sequence: !input guide_short
+      - conditions:
+          - "{{ pressed == 'guide_double' }}"
+        sequence: !input guide_double
+      - conditions:
+          - "{{ pressed == 'guide_long' }}"
+        sequence: !input guide_long
+      - conditions:
+          - "{{ pressed == 'menu_short' }}"
+        sequence: !input menu_short
+      - conditions:
+          - "{{ pressed == 'menu_double' }}"
+        sequence: !input menu_double
+      - conditions:
+          - "{{ pressed == 'menu_long' }}"
+        sequence: !input menu_long
+      - conditions:
+          - "{{ pressed == 'text_short' }}"
+        sequence: !input text_short
+      - conditions:
+          - "{{ pressed == 'text_double' }}"
+        sequence: !input text_double
+      - conditions:
+          - "{{ pressed == 'text_long' }}"
+        sequence: !input text_long
+      - conditions:
+          - "{{ pressed == 'channel_up_short' }}"
+        sequence: !input channel_up_short
+      - conditions:
+          - "{{ pressed == 'channel_up_double' }}"
+        sequence: !input channel_up_double
+      - conditions:
+          - "{{ pressed == 'channel_up_long' }}"
+        sequence: !input channel_up_long
+      - conditions:
+          - "{{ pressed == 'channel_down_short' }}"
+        sequence: !input channel_down_short
+      - conditions:
+          - "{{ pressed == 'channel_down_double' }}"
+        sequence: !input channel_down_double
+      - conditions:
+          - "{{ pressed == 'channel_down_long' }}"
+        sequence: !input channel_down_long
+      - conditions:
+          - "{{ pressed == (custom_1 | trim) }}"
+        sequence: !input custom_1_action
+      - conditions:
+          - "{{ pressed == (custom_2 | trim) }}"
+        sequence: !input custom_2_action
+      - conditions:
+          - "{{ pressed == (custom_3 | trim) }}"
+        sequence: !input custom_3_action
+      - conditions:
+          - "{{ pressed == (custom_4 | trim) }}"
+        sequence: !input custom_4_action
+      - conditions:
+          - "{{ pressed == (custom_5 | trim) }}"
+        sequence: !input custom_5_action
+  - if:
+      - "{{ player | length > 0 and pressed in ['volume_up_short', 'volume_up_long', 'volume_up_repeat'] }}"
+    then:
+      - action: media_player.volume_up
+        target:
+          entity_id: "{{ player }}"
+  - if:
+      - "{{ player | length > 0 and pressed in ['volume_down_short', 'volume_down_long', 'volume_down_repeat'] }}"
+    then:
+      - action: media_player.volume_down
+        target:
+          entity_id: "{{ player }}"
+  - if:
+      - "{{ player | length > 0 and pressed == 'mute_short' }}"
+    then:
+      - action: media_player.volume_mute
+        target:
+          entity_id: "{{ player }}"
+        data:
+          is_volume_muted: "{{ not state_attr(player[0], 'is_volume_muted') }}"

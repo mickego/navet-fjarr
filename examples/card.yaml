@@ -1,0 +1,11 @@
+type: custom:navet-fjarr-card
+entity: event.chromecast_remote_button
+title: Living room
+theme: dark        # dark or light
+show_numbers: false
+show_list: true
+
+# The small cards use the same "entity" option:
+#   type: custom:navet-fjarr-mini-card
+#   type: custom:navet-fjarr-dpad-card
+#   type: custom:navet-fjarr-keypad-card

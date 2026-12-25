@@ -1,0 +1,29 @@
+start_code:
+  target:
+    entity:
+      integration: navet_fjarr
+      domain: event
+  fields:
+    timeout:
+      default: 10
+      selector:
+        number:
+          min: 2
+          max: 60
+          unit_of_measurement: s
+press:
+  target:
+    entity:
+      integration: navet_fjarr
+      domain: event
+  fields:
+    button:
+      required: true
+      example: ok
+      selector:
+        text:
+    press:
+      default: short
+      selector:
+        select:
+          options: [short, double, long, repeat]
