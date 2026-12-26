@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+- User guide (PDF), opened from **Configure** or from the remote card
+- Tests: pin `habluetooth` to the version Home Assistant uses
+
 ## 1.4.0
 - Three small cards: mini, D-pad and keypad
 - Layers: one button can do different things per room, with a layer selector entity and a `layer` blueprint field

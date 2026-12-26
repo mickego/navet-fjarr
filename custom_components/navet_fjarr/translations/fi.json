@@ -54,7 +54,8 @@
         "title": "Kaukosäätimen asetukset",
         "menu_options": {
           "settings": "Kaksoisnapsautus ja tilat",
-          "learn": "Opeta painike"
+          "learn": "Opeta painike",
+          "guide": "Käyttöohje (PDF)"
         }
       },
       "settings": {
@@ -79,6 +80,10 @@
         "data": {
           "name": "Nimi"
         }
+      },
+      "guide": {
+        "title": "Käyttöohje (PDF)",
+        "description": "{link}\n\nOhje on englanninkielinen."
       }
     },
     "error": {

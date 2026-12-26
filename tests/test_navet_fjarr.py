@@ -298,6 +298,10 @@ async def test_layers_learning_and_blueprints(hass, socket_enabled, hass_ws_clie
         async def flow(step):
             r = await hass.config_entries.options.async_init(entry.entry_id)
             return await hass.config_entries.options.async_configure(r["flow_id"], {"next_step_id": step})
+        r = await flow("guide")
+        assert "guide.pdf" in r["description_placeholders"]["link"]
+        r = await hass.config_entries.options.async_configure(r["flow_id"], {})
+        assert r["type"] == "menu"
         r = await flow("learn")
         r = await hass.config_entries.options.async_configure(r["flow_id"], {})
         assert r["errors"] == {"base": "nothing_pressed"}

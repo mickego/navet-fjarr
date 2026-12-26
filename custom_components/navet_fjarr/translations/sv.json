@@ -54,7 +54,8 @@
         "title": "Inställningar för fjärrkontrollen",
         "menu_options": {
           "settings": "Dubbelklick och lägen",
-          "learn": "Lär in en knapp"
+          "learn": "Lär in en knapp",
+          "guide": "Användarguide (PDF)"
         }
       },
       "settings": {
@@ -79,6 +80,10 @@
         "data": {
           "name": "Namn"
         }
+      },
+      "guide": {
+        "title": "Användarguide (PDF)",
+        "description": "{link}\n\nGuiden är på engelska."
       }
     },
     "error": {

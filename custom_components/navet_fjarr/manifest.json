@@ -12,12 +12,12 @@
     "http",
     "websocket_api"
   ],
-  "documentation": "https://github.com/mickego/navet-fjarr",
+  "documentation": "https://github.com/YOUR_GITHUB_USERNAME/navet-fjarr",
   "integration_type": "device",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/mickego/navet-fjarr/issues",
+  "issue_tracker": "https://github.com/YOUR_GITHUB_USERNAME/navet-fjarr/issues",
   "requirements": [
     "evdev==2.0.0"
   ],
-  "version": "1.4.0"
+  "version": "1.4.1"
 }

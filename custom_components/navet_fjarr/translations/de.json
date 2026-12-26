@@ -54,7 +54,8 @@
         "title": "Einstellungen der Fernbedienung",
         "menu_options": {
           "settings": "Doppelklick und Ebenen",
-          "learn": "Taste anlernen"
+          "learn": "Taste anlernen",
+          "guide": "Anleitung (PDF)"
         }
       },
       "settings": {
@@ -79,6 +80,10 @@
         "data": {
           "name": "Name"
         }
+      },
+      "guide": {
+        "title": "Anleitung (PDF)",
+        "description": "{link}\n\nDie Anleitung ist auf Englisch."
       }
     },
     "error": {

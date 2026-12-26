@@ -54,7 +54,8 @@
         "title": "Remote settings",
         "menu_options": {
           "settings": "Double click and layers",
-          "learn": "Learn a button"
+          "learn": "Learn a button",
+          "guide": "User guide (PDF)"
         }
       },
       "settings": {
@@ -79,6 +80,10 @@
         "data": {
           "name": "Name"
         }
+      },
+      "guide": {
+        "title": "User guide (PDF)",
+        "description": "{link}\n\nThe guide covers all features."
       }
     },
     "error": {

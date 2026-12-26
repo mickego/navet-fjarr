@@ -7,6 +7,8 @@ Pairing is done in the UI: no terminal and no `configuration.yaml`.
 
 *Preview rendered with test data.*
 
+**[User guide (PDF)](custom_components/navet_fjarr/frontend/guide.pdf)**
+
 ## Features
 - Scan, pair and add the remote from **Add integration**
 - Short press, double click, long press and hold-to-repeat

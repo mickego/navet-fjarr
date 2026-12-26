@@ -104,7 +104,15 @@ class OptionsFlow(OptionsFlowWithReload):
     _code: int | None = None
 
     async def async_step_init(self, user_input=None):
-        return self.async_show_menu(step_id="init", menu_options=["settings", "learn"])
+        return self.async_show_menu(step_id="init", menu_options=["settings", "learn", "guide"])
+
+    async def async_step_guide(self, user_input=None):
+        if user_input is not None:
+            return await self.async_step_init()
+        link = '<a href="/navet_fjarr_static/guide.pdf" target="_blank">📖 Navet Fjärr user guide (PDF)</a>'
+        return self.async_show_form(
+            step_id="guide", data_schema=vol.Schema({}), description_placeholders={"link": link}
+        )
 
     async def async_step_settings(self, user_input=None):
         options = dict(self.config_entry.options)

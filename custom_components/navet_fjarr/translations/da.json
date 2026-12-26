@@ -54,7 +54,8 @@
         "title": "Indstillinger for fjernbetjeningen",
         "menu_options": {
           "settings": "Dobbeltklik og tilstande",
-          "learn": "Lær en knap"
+          "learn": "Lær en knap",
+          "guide": "Brugervejledning (PDF)"
         }
       },
       "settings": {
@@ -79,6 +80,10 @@
         "data": {
           "name": "Navn"
         }
+      },
+      "guide": {
+        "title": "Brugervejledning (PDF)",
+        "description": "{link}\n\nVejledningen er på engelsk."
       }
     },
     "error": {

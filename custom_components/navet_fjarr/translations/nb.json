@@ -54,7 +54,8 @@
         "title": "Innstillinger for fjernkontrollen",
         "menu_options": {
           "settings": "Dobbeltklikk og moduser",
-          "learn": "Lær inn en knapp"
+          "learn": "Lær inn en knapp",
+          "guide": "Brukerveiledning (PDF)"
         }
       },
       "settings": {
@@ -79,6 +80,10 @@
         "data": {
           "name": "Navn"
         }
+      },
+      "guide": {
+        "title": "Brukerveiledning (PDF)",
+        "description": "{link}\n\nVeiledningen er på engelsk."
       }
     },
     "error": {
