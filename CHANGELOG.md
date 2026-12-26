@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.3
+- Fix: assignments and blue dots were missing on Home Assistant 2026.12
+
 ## 1.4.2
 - The card explains why no assignments are shown
 - The user guide opens inside the card, also in the mobile app

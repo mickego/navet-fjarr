@@ -30,6 +30,15 @@ def _list(value) -> list:
     return value if isinstance(value, list) else [value]
 
 
+def _raw_inputs(automation) -> dict:
+    """The automation as written. No public accessor; renamed in HA 2026.12."""
+    return (
+        getattr(automation, "raw_blueprint_inputs", None)
+        or getattr(automation, "_blueprint_inputs", None)
+        or {}
+    )
+
+
 def summarize(hass: HomeAssistant, actions) -> list[dict]:
     """Flatten an action list into {service, entities, names} for display."""
     registry = er.async_get(hass)
@@ -93,8 +102,7 @@ def build_mapping(hass: HomeAssistant, event_entity: str, layer: str = "") -> di
     for automation in component.entities if component else []:
         if automation.referenced_blueprint not in BUTTON_BLUEPRINTS:
             continue
-        # Home Assistant has no public accessor for the blueprint inputs
-        raw = getattr(automation, "_blueprint_inputs", None) or {}
+        raw = _raw_inputs(automation)
         inputs = raw.get("use_blueprint", {}).get("input", {})
         if inputs.get("remote") != event_entity:
             continue
@@ -134,7 +142,7 @@ def diagnose(hass: HomeAssistant, event_entity: str, layer: str) -> list[dict]:
     found = []
     component = hass.data.get(DATA_COMPONENT)
     for automation in component.entities if component else []:
-        raw = getattr(automation, "_blueprint_inputs", None) or {}
+        raw = _raw_inputs(automation)
         inputs = raw.get("use_blueprint", {}).get("input", {})
         uses = event_entity in automation.referenced_entities
         if automation.referenced_blueprint not in BUTTON_BLUEPRINTS:
