@@ -125,7 +125,42 @@ def build_mapping(hass: HomeAssistant, event_entity: str, layer: str = "") -> di
                     {"service": f"media_player.{service}", "entities": player,
                      "names": [], "alias": None}
                 )
-    return {"slots": slots, "automations": automations}
+    return {"slots": slots, "automations": automations,
+            "checked": diagnose(hass, event_entity, layer)}
+
+
+def diagnose(hass: HomeAssistant, event_entity: str, layer: str) -> list[dict]:
+    """Every automation that concerns a remote, and why it shows or does not."""
+    found = []
+    component = hass.data.get(DATA_COMPONENT)
+    for automation in component.entities if component else []:
+        raw = getattr(automation, "_blueprint_inputs", None) or {}
+        inputs = raw.get("use_blueprint", {}).get("input", {})
+        uses = event_entity in automation.referenced_entities
+        if automation.referenced_blueprint not in BUTTON_BLUEPRINTS:
+            if not uses or str(automation.referenced_blueprint).startswith("navet_fjarr/"):
+                continue
+            reason, detail = "other_blueprint", ""
+        elif inputs.get("remote") != event_entity:
+            reason, detail = "other_remote", str(inputs.get("remote"))
+        else:
+            state = hass.states.get(automation.entity_id)
+            wanted = str(inputs.get("layer") or "").strip()
+            filled = [k for k, v in inputs.items() if v and (_SLOT.match(k) or k.endswith("_action"))]
+            if state is None or state.state != "on":
+                reason, detail = "off", ""
+            elif wanted and wanted.lower() != layer.lower():
+                reason, detail = "layer", wanted
+            elif not filled:
+                reason, detail = "no_actions", ""
+            elif not any(summarize(hass, inputs[k]) for k in filled):
+                reason, detail = "unreadable", ", ".join(filled)
+            else:
+                reason, detail = "ok", ""
+        state = hass.states.get(automation.entity_id)
+        name = state.name if state else automation.entity_id
+        found.append({"name": name, "reason": reason, "detail": detail})
+    return found
 
 
 @callback

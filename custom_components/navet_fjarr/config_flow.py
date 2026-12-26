@@ -109,7 +109,7 @@ class OptionsFlow(OptionsFlowWithReload):
     async def async_step_guide(self, user_input=None):
         if user_input is not None:
             return await self.async_step_init()
-        link = '<a href="/navet_fjarr_static/guide.pdf" target="_blank">📖 Navet Fjärr user guide (PDF)</a>'
+        link = '<a href="/navet_fjarr_static/guide/index.html" target="_blank">📖 Navet Fjärr user guide</a>'
         return self.async_show_form(
             step_id="guide", data_schema=vol.Schema({}), description_placeholders={"link": link}
         )

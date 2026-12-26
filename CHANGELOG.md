@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2
+- The card explains why no assignments are shown
+- The user guide opens inside the card, also in the mobile app
+
 ## 1.4.1
 - User guide (PDF), opened from **Configure** or from the remote card
 - Tests: pin `habluetooth` to the version Home Assistant uses

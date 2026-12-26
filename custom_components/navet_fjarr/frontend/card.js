@@ -2,6 +2,8 @@
 const NF_LANGS = ["sv", "en", "de", "nb", "da", "fi"];
 const NF_NAMES = {"up": ["Upp", "Up", "Hoch", "Opp", "Op", "Ylös"], "down": ["Ner", "Down", "Runter", "Ned", "Ned", "Alas"], "left": ["Vänster", "Left", "Links", "Venstre", "Venstre", "Vasen"], "right": ["Höger", "Right", "Rechts", "Høyre", "Højre", "Oikea"], "ok": ["OK", "OK", "OK", "OK", "OK", "OK"], "back": ["Bakåt", "Back", "Zurück", "Tilbake", "Tilbage", "Takaisin"], "home": ["Hem", "Home", "Start", "Hjem", "Hjem", "Koti"], "volume_up": ["Volym +", "Volume +", "Lauter", "Volum +", "Lydstyrke +", "Äänenvoimakkuus +"], "volume_down": ["Volym −", "Volume −", "Leiser", "Volum −", "Lydstyrke −", "Äänenvoimakkuus −"], "mute": ["Tyst", "Mute", "Stumm", "Demp", "Lydløs", "Mykistys"], "youtube": ["YouTube", "YouTube", "YouTube", "YouTube", "YouTube", "YouTube"], "netflix": ["Netflix", "Netflix", "Netflix", "Netflix", "Netflix", "Netflix"], "input": ["Ingång", "Input", "Eingang", "Inngang", "Indgang", "Tulo"], "power": ["Av/på", "Power", "Ein/Aus", "Av/på", "Tænd/sluk", "Virta"], "assistant": ["Assistent", "Assistant", "Assistent", "Assistent", "Assistent", "Avustaja"], "channel_up": ["Kanal +", "Channel +", "Kanal +", "Kanal +", "Kanal +", "Kanava +"], "channel_down": ["Kanal −", "Channel −", "Kanal −", "Kanal −", "Kanal −", "Kanava −"], "red": ["Röd", "Red", "Rot", "Rød", "Rød", "Punainen"], "green": ["Grön", "Green", "Grün", "Grønn", "Grøn", "Vihreä"], "yellow": ["Gul", "Yellow", "Gelb", "Gul", "Gul", "Keltainen"], "blue": ["Blå", "Blue", "Blau", "Blå", "Blå", "Sininen"], "play_pause": ["Spela/pausa", "Play/pause", "Play/Pause", "Spill/pause", "Afspil/pause", "Toista/tauko"], "play": ["Spela", "Play", "Wiedergabe", "Spill", "Afspil", "Toista"], "stop": ["Stopp", "Stop", "Stopp", "Stopp", "Stop", "Pysäytä"], "rewind": ["Spola bakåt", "Rewind", "Zurückspulen", "Spol tilbake", "Spol tilbage", "Kelaa taakse"], "forward": ["Spola framåt", "Forward", "Vorspulen", "Spol frem", "Spol frem", "Kelaa eteen"], "record": ["Spela in", "Record", "Aufnahme", "Ta opp", "Optag", "Tallenna"], "info": ["Info", "Info", "Info", "Info", "Info", "Info"], "guide": ["TV-guide", "TV guide", "Programmführer", "TV-guide", "TV-guide", "Ohjelmaopas"], "menu": ["Meny", "Menu", "Menü", "Meny", "Menu", "Valikko"], "text": ["Text-TV", "Teletext", "Videotext", "Tekst-TV", "Tekst-TV", "Teksti-TV"], "digit_0": ["Siffra 0", "Digit 0", "Ziffer 0", "Siffer 0", "Tal 0", "Numero 0"], "digit_1": ["Siffra 1", "Digit 1", "Ziffer 1", "Siffer 1", "Tal 1", "Numero 1"], "digit_2": ["Siffra 2", "Digit 2", "Ziffer 2", "Siffer 2", "Tal 2", "Numero 2"], "digit_3": ["Siffra 3", "Digit 3", "Ziffer 3", "Siffer 3", "Tal 3", "Numero 3"], "digit_4": ["Siffra 4", "Digit 4", "Ziffer 4", "Siffer 4", "Tal 4", "Numero 4"], "digit_5": ["Siffra 5", "Digit 5", "Ziffer 5", "Siffer 5", "Tal 5", "Numero 5"], "digit_6": ["Siffra 6", "Digit 6", "Ziffer 6", "Siffer 6", "Tal 6", "Numero 6"], "digit_7": ["Siffra 7", "Digit 7", "Ziffer 7", "Siffer 7", "Tal 7", "Numero 7"], "digit_8": ["Siffra 8", "Digit 8", "Ziffer 8", "Siffer 8", "Tal 8", "Numero 8"], "digit_9": ["Siffra 9", "Digit 9", "Ziffer 9", "Siffer 9", "Tal 9", "Numero 9"]};
 const NF_UI = {"sv": {"more": "Fler knappar", "less": "Färre knappar", "links": "Kopplingar", "none": "Inga kopplingar ännu", "unset": "Ingen funktion", "code": "Kodinmatning – avsluta med OK", "long": "Lång", "double": "Dubbel", "short": "Kort", "on": "Slå på", "off": "Stäng av", "toggle": "Växla", "run": "Kör", "automation_missing": "Skapa en automation från blueprinten för att koppla knapparna", "choose": "Välj en fjärrkontroll i kortets inställningar", "conn": "Ansluten", "sleep": "Vilar", "hint": "Tryck på en knapp för att se och köra dess funktion", "up_": "Höj volym", "down_": "Sänk volym", "mute_": "Tysta", "title": "Rubrik", "show_numbers": "Visa sifferknappar direkt", "show_list": "Visa listan direkt", "theme": "Utseende", "entity": "Fjärrkontroll"}, "en": {"more": "More buttons", "less": "Fewer buttons", "links": "Assignments", "none": "No assignments yet", "unset": "No function", "code": "Code entry – finish with OK", "long": "Long", "double": "Double", "short": "Short", "on": "Turn on", "off": "Turn off", "toggle": "Toggle", "run": "Run", "automation_missing": "Create an automation from the blueprint to assign buttons", "choose": "Choose a remote in the card settings", "conn": "Connected", "sleep": "Asleep", "hint": "Tap a button to see and run its function", "up_": "Volume up", "down_": "Volume down", "mute_": "Mute", "title": "Title", "show_numbers": "Show number keys", "show_list": "Show the list", "theme": "Appearance", "entity": "Remote"}, "de": {"more": "Mehr Tasten", "less": "Weniger Tasten", "links": "Belegung", "none": "Noch nichts belegt", "unset": "Keine Funktion", "code": "Codeeingabe – mit OK beenden", "long": "Lang", "double": "Doppelt", "short": "Kurz", "on": "Einschalten", "off": "Ausschalten", "toggle": "Umschalten", "run": "Ausführen", "automation_missing": "Erstelle eine Automation aus dem Blueprint, um Tasten zu belegen", "choose": "Fernbedienung in den Karteneinstellungen wählen", "conn": "Verbunden", "sleep": "Ruht", "hint": "Taste antippen, um die Funktion zu sehen und auszuführen", "up_": "Lauter", "down_": "Leiser", "mute_": "Stumm", "title": "Titel", "show_numbers": "Zifferntasten anzeigen", "show_list": "Liste anzeigen", "theme": "Aussehen", "entity": "Fernbedienung"}, "nb": {"more": "Flere knapper", "less": "Færre knapper", "links": "Koblinger", "none": "Ingen koblinger ennå", "unset": "Ingen funksjon", "code": "Kodeinntasting – avslutt med OK", "long": "Lang", "double": "Dobbel", "short": "Kort", "on": "Slå på", "off": "Slå av", "toggle": "Veksle", "run": "Kjør", "automation_missing": "Lag en automasjon fra blueprinten for å koble knappene", "choose": "Velg en fjernkontroll i kortinnstillingene", "conn": "Tilkoblet", "sleep": "Hviler", "hint": "Trykk på en knapp for å se og kjøre funksjonen", "up_": "Volum opp", "down_": "Volum ned", "mute_": "Demp", "title": "Overskrift", "show_numbers": "Vis talltaster", "show_list": "Vis listen", "theme": "Utseende", "entity": "Fjernkontroll"}, "da": {"more": "Flere knapper", "less": "Færre knapper", "links": "Koblinger", "none": "Ingen koblinger endnu", "unset": "Ingen funktion", "code": "Kodeindtastning – afslut med OK", "long": "Lang", "double": "Dobbelt", "short": "Kort", "on": "Tænd", "off": "Sluk", "toggle": "Skift", "run": "Kør", "automation_missing": "Opret en automatisering fra blueprintet for at koble knapperne", "choose": "Vælg en fjernbetjening i kortets indstillinger", "conn": "Forbundet", "sleep": "Hviler", "hint": "Tryk på en knap for at se og køre funktionen", "up_": "Skru op", "down_": "Skru ned", "mute_": "Slå lyden fra", "title": "Overskrift", "show_numbers": "Vis taltaster", "show_list": "Vis listen", "theme": "Udseende", "entity": "Fjernbetjening"}, "fi": {"more": "Lisää painikkeita", "less": "Vähemmän painikkeita", "links": "Määritykset", "none": "Ei vielä määrityksiä", "unset": "Ei toimintoa", "code": "Koodin syöttö – päätä OK:lla", "long": "Pitkä", "double": "Kaksois", "short": "Lyhyt", "on": "Kytke päälle", "off": "Kytke pois", "toggle": "Vaihda", "run": "Suorita", "automation_missing": "Luo automaatio blueprintistä määrittääksesi painikkeet", "choose": "Valitse kaukosäädin kortin asetuksista", "conn": "Yhdistetty", "sleep": "Lepotilassa", "hint": "Paina painiketta nähdäksesi ja suorittaaksesi toiminnon", "up_": "Äänenvoimakkuus ylös", "down_": "Äänenvoimakkuus alas", "mute_": "Mykistä", "title": "Otsikko", "show_numbers": "Näytä numeronäppäimet", "show_list": "Näytä luettelo", "theme": "Ulkoasu", "entity": "Kaukosäädin"}};
+const NF_WHY = {"sv": {"card": "Kortets fjärr", "nothing": "Ingen automation för den här fjärren hittades", "error": "Fel", "ok": "hittad", "off": "är avstängd", "layer": "gäller bara läget", "no_actions": "inga åtgärder ifyllda", "unreadable": "åtgärderna kan inte läsas", "other_remote": "har en annan fjärr", "other_blueprint": "bygger inte på knapp-blueprinten"}, "en": {"card": "Card's remote", "nothing": "No automation for this remote was found", "error": "Error", "ok": "found", "off": "is turned off", "layer": "only for layer", "no_actions": "no actions filled in", "unreadable": "actions cannot be read", "other_remote": "uses another remote", "other_blueprint": "not built on the buttons blueprint"}};
+const NF_PAGES = 9;
 
 for (const [l, v] of Object.entries({"sv": ["Kod skickad", "Avbruten", "Avbryt", "Slå koden och tryck OK", "Senaste"], "en": ["Code sent", "Cancelled", "Cancel", "Type the code and press OK", "Last"], "de": ["Code gesendet", "Abgebrochen", "Abbrechen", "Code eingeben und OK drücken", "Zuletzt"], "nb": ["Kode sendt", "Avbrutt", "Avbryt", "Tast koden og trykk OK", "Siste"], "da": ["Kode sendt", "Annulleret", "Annuller", "Tast koden og tryk OK", "Seneste"], "fi": ["Koodi lähetetty", "Peruutettu", "Peruuta", "Syötä koodi ja paina OK", "Viimeisin"]})) Object.assign(NF_UI[l], { sent: v[0], cancelled: v[1], cancel: v[2], typed: v[3], last: v[4] });
 for (const [l, v] of Object.entries({ sv: "Användarguide (PDF)", en: "User guide (PDF)", de: "Anleitung (PDF)", nb: "Brukerveiledning (PDF)", da: "Brugervejledning (PDF)", fi: "Käyttöohje (PDF)" })) NF_UI[l].guide = v;
@@ -86,7 +88,8 @@ svg.fill{fill:currentColor;stroke-width:1.5}
 .listbtn{display:block;margin:6px auto 0;background:none;color:var(--primary-color,#4da3ff);font-weight:600;font-size:.85rem}
 .list{display:none;margin-top:8px;border-top:1px solid var(--divider-color,#ddd)}
 .list.open{display:block}
-.guide{display:block;margin-top:10px;text-align:center;font-size:.75rem;color:var(--secondary-text-color,#666);text-decoration:none}
+.why{display:block;color:var(--secondary-text-color,#666);overflow-wrap:anywhere}
+.guide{display:block;margin:10px auto 0;background:none;text-align:center;font-size:.75rem;color:var(--secondary-text-color,#666);text-decoration:none}
 .row{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-bottom:1px solid var(--divider-color,#ddd);font-size:.85rem;color:var(--primary-text-color,#111)}
 .row span:last-child{text-align:right;color:var(--secondary-text-color,#666)}
 .layers{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}
@@ -178,8 +181,10 @@ class NavetFjarrCard extends HTMLElement {
       const result = await this._hass.callWS({ type: "navet_fjarr/mapping", entity_id: entity });
       if (entity !== this._config.entity) return;
       this._mapping = result;
+      this._error = "";
     } catch (err) {
       this._mapping = null;
+      this._error = err?.message || String(err);
     }
     this._update();
   }
@@ -196,6 +201,7 @@ class NavetFjarrCard extends HTMLElement {
     this._learnedSig = null;
     root.querySelectorAll(".key[data-b]").forEach((el) => this._bind(el));
     root.querySelector(".more")?.addEventListener("click", () => { this._more = !this._more; this._update(); });
+    root.querySelector(".guide")?.addEventListener("click", () => this._openGuide());
     root.querySelector(".listbtn")?.addEventListener("click", () => { this._list = !this._list; this._update(); });
   }
 
@@ -222,7 +228,7 @@ class NavetFjarrCard extends HTMLElement {
       <div class="detail" aria-live="polite"></div>
       <button class="listbtn"></button>
       <div class="list"></div>
-      <a class="guide" href="/navet_fjarr_static/guide.pdf" target="_blank" rel="noopener"></a>`;
+      <button class="guide"></button>`;
   }
 
   _slot(button, press) { return this._mapping?.slots?.[`${button}_${press}`]; }
@@ -424,9 +430,47 @@ class NavetFjarrCard extends HTMLElement {
     if (!rows.length) {
       const row = document.createElement("div");
       row.className = "row"; row.textContent = t.none;
-      rows.push(row);
+      rows.push(row, ...this._why().map((text) => {
+        const line = document.createElement("div");
+        line.className = "row why"; line.textContent = text;
+        return line;
+      }));
     }
     list.replaceChildren(...rows);
+  }
+
+  _why() {
+    const w = NF_WHY[this._lang] || NF_WHY.en;
+    if (this._error) return [`${w.error}: ${this._error}`];
+    const checked = this._mapping?.checked || [];
+    const lines = checked.map((c) => `${c.name}: ${w[c.reason]}${c.detail ? ` (${c.detail})` : ""}`);
+    return [`${w.card}: ${this._config.entity}`, ...(lines.length ? lines : [w.nothing])];
+  }
+
+  _openGuide() {
+    const base = "/navet_fjarr_static/guide";
+    const box = document.createElement("div");
+    box.style.cssText = "position:fixed;inset:0;z-index:9999;background:#0b0d18f2;overflow:auto;padding:56px 8px 24px;touch-action:pan-x pan-y pinch-zoom";
+    const close = document.createElement("button");
+    close.textContent = "✕";
+    close.setAttribute("aria-label", "Close");
+    close.style.cssText = "position:fixed;top:10px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#111;font-size:18px;cursor:pointer";
+    close.addEventListener("click", () => box.remove());
+    box.append(close);
+    for (let i = 1; i <= NF_PAGES; i++) {
+      const img = document.createElement("img");
+      img.src = `${base}/${i}.jpg`;
+      img.alt = `Page ${i}`;
+      img.style.cssText = "display:block;width:100%;max-width:1100px;margin:0 auto 10px;border-radius:8px";
+      box.append(img);
+    }
+    const pdf = document.createElement("a");
+    pdf.href = "/navet_fjarr_static/guide.pdf";
+    pdf.download = "Navet Fjarr User Guide.pdf";
+    pdf.textContent = "⬇ PDF";
+    pdf.style.cssText = "display:block;text-align:center;color:#fff;font-size:16px;padding:12px";
+    box.append(pdf);
+    document.body.append(box);
   }
 }
 

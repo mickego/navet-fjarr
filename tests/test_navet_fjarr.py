@@ -299,7 +299,7 @@ async def test_layers_learning_and_blueprints(hass, socket_enabled, hass_ws_clie
             r = await hass.config_entries.options.async_init(entry.entry_id)
             return await hass.config_entries.options.async_configure(r["flow_id"], {"next_step_id": step})
         r = await flow("guide")
-        assert "guide.pdf" in r["description_placeholders"]["link"]
+        assert "guide/index.html" in r["description_placeholders"]["link"]
         r = await hass.config_entries.options.async_configure(r["flow_id"], {})
         assert r["type"] == "menu"
         r = await flow("learn")
@@ -336,6 +336,7 @@ async def test_layers_learning_and_blueprints(hass, socket_enabled, hass_ws_clie
             return (await ws.receive_json())["result"]
         r = await mapping()
         assert r["layer"] == "Vardagsrum" and r["learned"] == {"learn_240": 'Film "kväll"'}
+        assert {c["name"]: c["reason"] for c in r["checked"]} == {"g": "ok", "v": "ok", "s": "layer"}
         assert [i["service"] for i in r["slots"]["ok_short"]] == ["test.do"]
         await tap(dev, 172); await done()
         assert hass.states.get(layer).state == "Sovrum"
