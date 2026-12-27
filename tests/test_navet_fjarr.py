@@ -452,10 +452,18 @@ async def test_own_buttons(hass, socket_enabled, hass_ws_client, hass_client, tm
         assert r["names"]["key_999"] == "Fläkt" and r["custom"]["exists"] is False
         assert "pad_a" in r["double"]
         assert r["cards"] == ["remote"]
+        hass.config_entries.async_update_entry(entry, options={**entry.options, "double_buttons": ["pad_a", "key_30"]})
         flow = await hass.config_entries.options.async_init(entry.entry_id)
         flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"next_step_id": "settings"})
         served.clear()
-        flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"double_buttons": ["pad_a"], "cards": ["onehand", "buttons"]})
+        flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"double_buttons": ["pad_a", "key_999", "key_30"], "cards": ["remote"]})
+        assert flow["type"] == "create_entry", flow
+        served.clear()
+        await hass.async_block_till_done(); await asyncio.sleep(0.8)
+        flow = await hass.config_entries.options.async_init(entry.entry_id)
+        flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"next_step_id": "settings"})
+        served.clear()  # the reload opens the fake device again
+        flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"double_buttons": ["pad_a", "key_999"], "cards": ["onehand", "buttons"]})
         assert flow["type"] == "create_entry", flow
         await hass.async_block_till_done(); await asyncio.sleep(0.8)
         r = await call("mapping")

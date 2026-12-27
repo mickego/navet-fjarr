@@ -176,7 +176,9 @@
         "onehand": "Yhden käden ohjain (VR)",
         "dpad": "Suuntaristi",
         "keypad": "Numeronäppäimet",
-        "mini": "Minikortti"
+        "mini": "Minikortti",
+        "keyboard": "Näppäimistö, pohjoismainen",
+        "keyboard-en": "Näppäimistö, englanninkielinen"
       }
     }
   }

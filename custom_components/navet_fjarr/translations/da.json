@@ -176,7 +176,9 @@
         "onehand": "Enhåndscontroller (VR)",
         "dpad": "Retningskryds",
         "keypad": "Taltaster",
-        "mini": "Minikort"
+        "mini": "Minikort",
+        "keyboard": "Tastatur, nordisk",
+        "keyboard-en": "Tastatur, engelsk"
       }
     }
   }

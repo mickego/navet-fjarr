@@ -118,6 +118,10 @@ A blue dot means the button has a function, a blue ring that the controlled devi
 Assignments are read from enabled automations that use the buttons blueprint.
 **Anyone who can see the card can run the buttons.**
 
+## Keyboards
+
+`custom:navet-fjarr-keyboard-card` (Nordic) and `custom:navet-fjarr-keyboard-en-card` show a Bluetooth keyboard. To assign keys, use **My buttons**: test the keys you want, save and choose actions. The keyboard card shows a blue dot on assigned keys.
+
 ## Dashboard
 
 The Navet Fjärr dashboard adds a section per controller. Choose its cards under **Configure > Double click, layers and cards**, then reload the page.

@@ -282,7 +282,7 @@ def ws_record(hass, connection, msg) -> None:
                     vol.Optional("double", default=False): bool,
                 }
             ],
-            vol.Length(max=80),
+            vol.Length(max=200),
         ),
     }
 )

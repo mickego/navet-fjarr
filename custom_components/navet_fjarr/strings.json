@@ -176,7 +176,9 @@
         "onehand": "One-hand (VR) controller",
         "dpad": "D-pad",
         "keypad": "Keypad",
-        "mini": "Mini card"
+        "mini": "Mini card",
+        "keyboard": "Keyboard, Nordic",
+        "keyboard-en": "Keyboard, English"
       }
     }
   }

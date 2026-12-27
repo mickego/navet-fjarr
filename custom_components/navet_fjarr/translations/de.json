@@ -176,7 +176,9 @@
         "onehand": "Einhand-Controller (VR)",
         "dpad": "Steuerkreuz",
         "keypad": "Ziffernblock",
-        "mini": "Minikarte"
+        "mini": "Minikarte",
+        "keyboard": "Tastatur, nordisch",
+        "keyboard-en": "Tastatur, englisch"
       }
     }
   }

@@ -190,7 +190,7 @@ class NavetFjarrCard extends HTMLElement {
     const own = this._mapping?.names?.[button] || this._mapping?.learned?.[button];
     if (own) return own;
     const n = NF_NAMES[button];
-    return n ? n[NF_LANGS.indexOf(this._lang)] : PAD_TEXT[button] || button;
+    return n ? n[NF_LANGS.indexOf(this._lang)] : PAD_TEXT[button] || nfKeyLabel(button, this._lang) || button;
   }
 
   async _fetch() {
@@ -872,4 +872,81 @@ if (!customElements.get("navet-fjarr-buttons-card")) {
     type: "navet-fjarr-buttons-card", name: "Navet Fjärr My buttons",
     description: "Test, name and assign every button of any controller", preview: true,
   });
+}
+
+// ---- keyboards. The key codes are the same everywhere, only the print differs ----
+// each key is "code label width", in rows
+const NF_KB_TOP = "1 Esc 1.5|59 F1|60 F2|61 F3|62 F4|63 F5|64 F6|65 F7|66 F8|67 F9|68 F10|87 F11|88 F12|111 Del 1.5";
+const NF_KB_END = "29 Ctrl 1.5|125 ⊞ 1.25|56 Alt 1.25|57 ␣ 6|100 AltGr 1.25|127 ☰ 1.25|97 Ctrl 1.5";
+const NF_KB_NAV = "110 Ins|102 Home|104 PgUp|107 End|109 PgDn|105 ◀|103 ▲|108 ▼|106 ▶";
+const NF_KB_MEDIA = "113 🔇|114 Vol−|115 Vol+|165 ⏮|164 ⏯|163 ⏭";
+const NF_KB_NORDIC = {
+  sv: ["§", "+", "´", "Å", "¨", "Ö", "Ä", "'"],
+  nb: ["|", "+", "\\", "Å", "¨", "Ø", "Æ", "'"],
+  da: ["½", "+", "´", "Å", "¨", "Æ", "Ø", "'"],
+};
+const nfKbRows = (layout, lang) => {
+  const digits = "2 1|3 2|4 3|5 4|6 5|7 6|8 7|9 8|10 9|11 0";
+  const top = "16 Q|17 W|18 E|19 R|20 T|21 Y|22 U|23 I|24 O|25 P";
+  const home = "30 A|31 S|32 D|33 F|34 G|35 H|36 J|37 K|38 L";
+  const low = "44 Z|45 X|46 C|47 V|48 B|49 N|50 M";
+  if (layout === "en") {
+    return [NF_KB_TOP, `41 \`|${digits}|12 -|13 =|14 ⌫ 2`, `15 Tab 1.5|${top}|26 [|27 ]|43 \\ 1.5`,
+      `58 Caps 1.75|${home}|39 ;|40 '|28 Enter 2.25`, `42 Shift 2.25|${low}|51 ,|52 .|53 /|54 Shift 2.75`, NF_KB_END];
+  }
+  const [grave, plus, acute, aa, dots, first, second, star] = NF_KB_NORDIC[lang] || NF_KB_NORDIC.sv;
+  return [NF_KB_TOP, `41 ${grave}|${digits}|12 ${plus}|13 ${acute}|14 ⌫ 2`, `15 Tab 1.5|${top}|26 ${aa}|27 ${dots}|28 Enter 1.5`,
+    `58 Caps 1.75|${home}|39 ${first}|40 ${second}|43 ${star}|28 ↵ 1.25`, `42 Shift 1.25|86 <|${low}|51 ,|52 .|53 -|54 Shift 2.75`, NF_KB_END];
+};
+// the names the integration already uses for some of the codes
+const NF_KB_ID = { 1: "back", 28: "ok", 102: "home", 103: "up", 105: "left", 106: "right", 108: "down",
+  113: "mute", 114: "volume_down", 115: "volume_up", 164: "play_pause",
+  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d, i) => [i + 2, `digit_${d}`])) };
+const nfKbId = (code) => NF_KB_ID[code] || `key_${code}`;
+
+function nfKeyLabel(button, lang) {
+  const code = /^key_(\d+)$/.exec(button)?.[1];
+  if (!code) return "";
+  const rows = [...nfKbRows("nordic", lang), NF_KB_NAV, NF_KB_MEDIA];
+  const found = rows.join("|").split("|").map((k) => k.split(" ")).find((k) => k[0] === code);
+  return found ? found[1] : "";
+}
+
+const NF_KB_CSS = `
+.kbwrap{overflow-x:auto;padding-bottom:4px}
+.remote.kb{width:100%;min-width:600px;border-radius:18px;padding:10px;margin:0}
+.kb .kr{display:flex;gap:4px;margin-bottom:4px}
+.kb .kr .key{flex:var(--w) 1 0;width:auto;min-width:0;height:38px;border-radius:7px;font-size:.75rem;font-weight:600;touch-action:pan-x pan-y}
+.kb .kr .key.unset span{opacity:.75}
+.kb .kr .key.set::after{bottom:3px}
+.kb .nav{margin-top:8px}
+.kb .learned{grid-template-columns:repeat(4,1fr)}
+`;
+
+class NavetFjarrKeyboardCard extends NavetFjarrDpadCard {
+  get _layout() { return "nordic"; }
+  getCardSize() { return 8; }
+  getGridOptions() { return { columns: "full" }; }
+  _template() {
+    const row = (spec, cls = "") => `<div class="kr ${cls}">${spec.split("|").map((k) => {
+      const [code, label, width = 1] = k.split(" ");
+      const text = label.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      return `<button class="key" data-b="${nfKbId(+code)}" style="--w:${width}"><span>${text}</span></button>`;
+    }).join("")}</div>`;
+    return `<style>${NF_KB_CSS}</style><div class="layers"></div><div class="kbwrap"><div class="remote kb ${this._skin}">
+      ${nfKbRows(this._layout, this._lang).map((r) => row(r)).join("")}${row(NF_KB_NAV, "nav")}${row(NF_KB_MEDIA)}
+      <div class="learned"></div></div></div><div class="detail" aria-live="polite"></div>`;
+  }
+}
+
+class NavetFjarrKeyboardEnCard extends NavetFjarrKeyboardCard {
+  get _layout() { return "en"; }
+}
+
+for (const [type, cls, name] of [["navet-fjarr-keyboard-card", NavetFjarrKeyboardCard, "Keyboard, Nordic"],
+  ["navet-fjarr-keyboard-en-card", NavetFjarrKeyboardEnCard, "Keyboard, English"]]) {
+  if (!customElements.get(type)) {
+    customElements.define(type, cls);
+    (window.customCards = window.customCards || []).push({ type, name: `Navet Fjärr ${name}`, preview: true });
+  }
 }

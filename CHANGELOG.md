@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.1
+- Fix: **Configure** refused to save ("value must be one of") when a keyboard key or other unlisted button had double click
+
+## 1.8.0
+- Keyboard cards: Nordic (Swedish, Norwegian, Danish print) and English
+- Keyboard keys get readable names; My buttons takes up to 200 buttons
+
 ## 1.7.0
 - Choose which cards the dashboard shows for each controller, under **Configure**
 

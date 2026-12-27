@@ -13,6 +13,7 @@ from . import bluez
 from .const import (
     BUTTONS,
     CARDS,
+    CONF_BUTTONS,
     CONF_CARDS,
     CONF_DOUBLE,
     CONF_LAYERS,
@@ -126,9 +127,14 @@ class OptionsFlow(OptionsFlowWithReload):
             options[CONF_LAYERS] = list(dict.fromkeys(names))
             options[CONF_LEARNED] = {c: n for c, n in learned.items() if c not in forget}
             return self.async_create_entry(data=options)
-        buttons = [{"value": b, "label": b} for b in BUTTONS] + [
-            {"value": f"learn_{c}", "label": n} for c, n in learned.items()
-        ]
+        # every value already chosen must be in the list, or the form is refused:
+        # keyboard keys and other unknown buttons are not among the fixed ones
+        labels = {b: b for b in BUTTONS}
+        labels |= {f"learn_{c}": n for c, n in learned.items()}
+        for button in options.get(CONF_DOUBLE, DEFAULT_DOUBLE):
+            labels.setdefault(button, button)
+        labels |= {b["id"]: b["name"] for b in options.get(CONF_BUTTONS, [])}
+        buttons = [{"value": value, "label": label} for value, label in labels.items()]
         schema = {
             vol.Optional(
                 CONF_DOUBLE, default=options.get(CONF_DOUBLE, DEFAULT_DOUBLE)

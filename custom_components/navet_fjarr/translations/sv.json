@@ -176,7 +176,9 @@
         "onehand": "Enhandskontroll (VR)",
         "dpad": "Styrkryss",
         "keypad": "Sifferknappar",
-        "mini": "Minikort"
+        "mini": "Minikort",
+        "keyboard": "Tangentbord, nordiskt",
+        "keyboard-en": "Tangentbord, engelskt"
       }
     }
   }
