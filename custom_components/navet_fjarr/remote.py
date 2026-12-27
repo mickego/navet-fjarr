@@ -15,6 +15,7 @@ from .const import (
     KEYS,
     LONG_PRESS,
     MAX_REPEATS,
+    RECORD_TIMEOUT,
     REPEAT_EVERY,
 )
 
@@ -211,14 +212,24 @@ class RemoteListener:
         self._on_connection = on_connection
         self._on_press = on_press
         self.code = CodeEntry(on_code)
+        self.double = set(double)
+        self.recorded: list[str] | None = None  # a list while buttons are tested
+        self._record_timer: asyncio.TimerHandle | None = None
         self._detector = PressDetector(
-            self._press, lambda b: not self.code.active and b in double, learned
+            self._press,
+            lambda b: self.recorded is None and not self.code.active and b in self.double,
+            learned,
         )
         self._readers: dict[str, asyncio.Task] = {}
 
     def _press(self, button: str, press: str, code: int) -> None:
         if code and button.startswith("key_"):
             self.last_unknown = code
+        if self.recorded is not None:
+            # testing buttons: note them and run nothing
+            if code and button not in self.recorded:
+                self.recorded.append(button)
+            return
         if not self.code.active:
             self._on_press(button, press, code)
             return
@@ -227,6 +238,21 @@ class RemoteListener:
         for _ in range(2 if press == "double" else 1):
             if self.code.active:
                 self.code.press(button, press)
+
+    def start_recording(self) -> None:
+        self.stop_recording()
+        self.code.stop()
+        self.recorded = []
+        self._record_timer = asyncio.get_running_loop().call_later(
+            RECORD_TIMEOUT, self.stop_recording
+        )
+
+    def stop_recording(self) -> list[str]:
+        if self._record_timer:
+            self._record_timer.cancel()
+            self._record_timer = None
+        found, self.recorded = self.recorded or [], None
+        return found
 
     def virtual_press(self, button: str, press: str) -> None:
         self._press(button, press, 0)
@@ -251,6 +277,7 @@ class RemoteListener:
             await asyncio.gather(*self._readers.values(), return_exceptions=True)
             self._detector.reset()
             self.code.stop()
+            self.stop_recording()
 
     async def _read(self, device) -> None:
         axes = Axes(self._detector.key, _axis_ranges(device))

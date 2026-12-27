@@ -16,10 +16,11 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.loader import async_get_integration
 
-from . import bluez, mapping
+from . import bluez, custom, mapping
 from .blueprint_writer import install_blueprints
 from .const import (
     BUS_EVENT,
+    CONF_BUTTONS,
     CONF_DOUBLE,
     CONF_LAYERS,
     CONF_LEARNED,
@@ -43,20 +44,30 @@ def signal(entry_id: str, kind: str) -> str:
     return f"{DOMAIN}_{entry_id}_{kind}"
 
 
-async def _write_blueprints(hass: HomeAssistant) -> None:
+async def write_blueprints(hass: HomeAssistant) -> None:
     """(Re)write the blueprints, including fields for learned buttons."""
     learned: dict[str, str] = {}
     for entry in hass.config_entries.async_entries(DOMAIN):
         learned.update(entry.options.get(CONF_LEARNED, {}))
+    own = {
+        custom.blueprint_name(entry.data["address"]): custom.blueprint(
+            entry.data["name"],
+            hass.config.language,
+            entry.options[CONF_BUTTONS],
+            set(entry.options.get(CONF_DOUBLE, DEFAULT_DOUBLE)),
+        )
+        for entry in hass.config_entries.async_entries(DOMAIN)
+        if entry.options.get(CONF_BUTTONS)
+    }
     target = Path(hass.config.path("blueprints/automation/navet_fjarr"))
     await hass.async_add_executor_job(
-        install_blueprints, HERE / "blueprints", target, learned
+        install_blueprints, HERE / "blueprints", target, learned, own
     )
     await async_get_blueprints(hass).async_reset_cache()
 
 
 async def async_setup(hass: HomeAssistant, config) -> bool:
-    await _write_blueprints(hass)
+    await write_blueprints(hass)
 
     version = (await async_get_integration(hass, DOMAIN)).version
     await hass.http.async_register_static_paths(
@@ -70,7 +81,7 @@ async def async_setup(hass: HomeAssistant, config) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     address, name = entry.data["address"], entry.data["name"]
-    await _write_blueprints(hass)
+    await write_blueprints(hass)
     device = dr.async_get(hass).async_get_or_create(
         config_entry_id=entry.entry_id,
         identifiers={(DOMAIN, address)},

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0
+- New card **My buttons**: test every button, name it, and choose actions
+- A blueprint is generated for each controller with exactly your buttons
+- Self-named buttons also show on the remote cards
+
 ## 1.5.0
 - Gamepads: sticks, D-pad and analog triggers are now handled, plus all common buttons
 - New blueprint for gamepads (Swedish and English)

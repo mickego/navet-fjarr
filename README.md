@@ -77,6 +77,17 @@ triggers and buttons become presses with the same gestures.
 - In code entry, **Start** confirms and **Select** deletes.
 - Headset controllers such as Meta Quest do not pair as Bluetooth gamepads and will not work.
 
+## My buttons (any controller)
+
+Add the card `custom:navet-fjarr-buttons-card` (administrators only for setup).
+
+1. Tap **Test buttons** and press every button. No actions run while testing.
+2. Tap **Done**, name the buttons and tick **Double click** where you want it, then **Save**.
+3. Tap **Choose actions**. An automation is created from your own blueprint and opens in the editor. Fill in actions and save.
+
+The blueprint is generated per controller (`navet_fjarr/custom_<address>.yaml`) and updated when you save.
+Names also appear on the other remote cards.
+
 ## Button codes
 1. In the buttons automation, add the action **Start code entry** to a button, e.g. long press Home.
 2. Create an automation from **Navet Remote - button code** with a code such as `1234` or `up up left`.

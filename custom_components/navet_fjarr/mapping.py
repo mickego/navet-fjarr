@@ -12,7 +12,9 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 import voluptuous as vol
 
+from . import custom
 from .const import (
+    CONF_BUTTONS,
     CONF_DOUBLE,
     CONF_LAYERS,
     CONF_LEARNED,
@@ -24,6 +26,14 @@ BUTTON_BLUEPRINTS = tuple(
     f"navet_fjarr/{name}.yaml"
     for name in ("knappar", "buttons_en", "gamepad", "gamepad_en")
 )
+
+
+def is_button_blueprint(path) -> bool:
+    return path in BUTTON_BLUEPRINTS or str(path).startswith(
+        f"navet_fjarr/{custom.PREFIX}"
+    )
+
+
 _SLOT = re.compile(r"^(.+)_(short|double|long|repeat)$")
 
 
@@ -103,7 +113,7 @@ def build_mapping(hass: HomeAssistant, event_entity: str, layer: str = "") -> di
     automations: list[str] = []
     component = hass.data.get(DATA_COMPONENT)
     for automation in component.entities if component else []:
-        if automation.referenced_blueprint not in BUTTON_BLUEPRINTS:
+        if not is_button_blueprint(automation.referenced_blueprint):
             continue
         raw = _raw_inputs(automation)
         inputs = raw.get("use_blueprint", {}).get("input", {})
@@ -148,7 +158,7 @@ def diagnose(hass: HomeAssistant, event_entity: str, layer: str) -> list[dict]:
         raw = _raw_inputs(automation)
         inputs = raw.get("use_blueprint", {}).get("input", {})
         uses = event_entity in automation.referenced_entities
-        if automation.referenced_blueprint not in BUTTON_BLUEPRINTS:
+        if not is_button_blueprint(automation.referenced_blueprint):
             if not uses or str(automation.referenced_blueprint).startswith("navet_fjarr/"):
                 continue
             reason, detail = "other_blueprint", ""
@@ -176,7 +186,25 @@ def diagnose(hass: HomeAssistant, event_entity: str, layer: str) -> list[dict]:
 
 @callback
 def async_register(hass: HomeAssistant) -> None:
-    websocket_api.async_register_command(hass, ws_mapping)
+    for command in (ws_mapping, ws_record, ws_save_buttons):
+        websocket_api.async_register_command(hass, command)
+
+
+def _entry(hass: HomeAssistant, entity_id: str):
+    found = er.async_get(hass).async_get(entity_id)
+    if not found or found.platform != DOMAIN:
+        return None
+    return hass.config_entries.async_get_entry(found.config_entry_id)
+
+
+def _own_automation(hass: HomeAssistant, path: str, event_entity: str):
+    """The automation built on this remote's own blueprint, if there is one."""
+    component = hass.data.get(DATA_COMPONENT)
+    for automation in component.entities if component else []:
+        inputs = _raw_inputs(automation).get("use_blueprint", {}).get("input", {})
+        if automation.referenced_blueprint == path and inputs.get("remote") == event_entity:
+            return automation
+    return None
 
 
 @websocket_api.websocket_command(
@@ -184,12 +212,7 @@ def async_register(hass: HomeAssistant) -> None:
 )
 @callback
 def ws_mapping(hass, connection, msg) -> None:
-    entry_id = er.async_get(hass).async_get(msg["entity_id"])
-    entry = (
-        hass.config_entries.async_get_entry(entry_id.config_entry_id)
-        if entry_id and entry_id.platform == DOMAIN
-        else None
-    )
+    entry = _entry(hass, msg["entity_id"])
     if entry is None:
         connection.send_error(msg["id"], "not_found", "Not a Navet remote")
         return
@@ -202,4 +225,89 @@ def ws_mapping(hass, connection, msg) -> None:
         f"learn_{code}": name for code, name in entry.options.get(CONF_LEARNED, {}).items()
     }
     result["double"] = list(entry.options.get(CONF_DOUBLE, DEFAULT_DOUBLE))
+    buttons = entry.options.get(CONF_BUTTONS, [])
+    result["buttons"] = buttons
+    result["names"] = {b["id"]: b["name"] for b in buttons}
+    result["custom"] = None
+    if buttons:
+        path = f"navet_fjarr/{custom.blueprint_name(entry.data['address'])}"
+        automation = _own_automation(hass, path, msg["entity_id"])
+        state = automation and hass.states.get(automation.entity_id)
+        result["custom"] = {
+            "path": path,
+            "name": entry.title,
+            "exists": automation is not None,
+            "automation_id": state.attributes.get("id") if state else None,
+        }
     connection.send_result(msg["id"], result)
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/record",
+        vol.Required("entity_id"): str,
+        vol.Required("action"): vol.In(("start", "status", "stop")),
+    }
+)
+@callback
+def ws_record(hass, connection, msg) -> None:
+    """Test mode: presses are listed instead of running automations."""
+    entry = _entry(hass, msg["entity_id"])
+    listener = getattr(entry, "runtime_data", None)
+    if listener is None:
+        connection.send_error(msg["id"], "not_found", "Not a loaded Navet remote")
+        return
+    if msg["action"] == "start":
+        listener.start_recording()
+    found = list(listener.recorded or [])
+    recording = listener.recorded is not None
+    if msg["action"] == "stop":
+        found, recording = listener.stop_recording(), False
+    connection.send_result(msg["id"], {"recording": recording, "buttons": found})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/save_buttons",
+        vol.Required("entity_id"): str,
+        vol.Required("buttons"): vol.All(
+            [
+                {
+                    vol.Required("id"): vol.Match(custom.BUTTON_ID),
+                    vol.Required("name"): vol.All(str, vol.Strip, vol.Length(min=1, max=30)),
+                    vol.Optional("double", default=False): bool,
+                }
+            ],
+            vol.Length(max=80),
+        ),
+    }
+)
+@websocket_api.async_response
+async def ws_save_buttons(hass, connection, msg) -> None:
+    from . import write_blueprints  # noqa: PLC0415 - avoids an import cycle
+
+    entry = _entry(hass, msg["entity_id"])
+    if entry is None:
+        connection.send_error(msg["id"], "not_found", "Not a Navet remote")
+        return
+    buttons = list({b["id"]: b for b in msg["buttons"]}.values())
+    ids = {b["id"] for b in buttons}
+    double = set(entry.options.get(CONF_DOUBLE, DEFAULT_DOUBLE)) - ids
+    double |= {b["id"] for b in buttons if b["double"]}
+    hass.config_entries.async_update_entry(
+        entry,
+        options={
+            **entry.options,
+            CONF_BUTTONS: [{"id": b["id"], "name": b["name"]} for b in buttons],
+            CONF_DOUBLE: sorted(double),
+        },
+    )
+    if listener := getattr(entry, "runtime_data", None):
+        listener.double = double
+    await write_blueprints(hass)
+    path = f"navet_fjarr/{custom.blueprint_name(entry.data['address'])}"
+    if _own_automation(hass, path, msg["entity_id"]):
+        await hass.services.async_call("automation", "reload", blocking=True)
+    connection.send_result(msg["id"], {"path": path if buttons else None})

@@ -10,6 +10,8 @@ DOUBLE_WINDOW = 0.35  # max gap between the two clicks of a double click
 CODE_TIMEOUT = 10  # seconds without a press before code entry is cancelled
 CONF_DOUBLE = "double_buttons"
 CONF_LAYERS = "layers"
+CONF_BUTTONS = "buttons"  # [{"id", "name"}] tested on the card
+RECORD_TIMEOUT = 300  # a forgotten test mode ends by itself
 CONF_LEARNED = "learned"  # {key code as str: name given by the user}
 DEFAULT_DOUBLE = ["ok", "home"]
 

@@ -413,3 +413,66 @@ async def test_gamepad_axes_and_blueprint(hass):
         hass.states.async_set("event.pad", f"t{i}", {"event_type": event})
         await hass.async_block_till_done()
     assert sorted(c.data["v"] for c in calls) == ["extra", "extra", "gamepad.yaml", "gamepad_en.yaml"]
+
+
+async def test_own_buttons(hass, socket_enabled, hass_ws_client, hass_client, tmp_path):
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    dev = FakeDev(); served = []
+    def find(a, n):
+        if served: return []
+        served.append(1); return [dev]
+    async def batt(a): return 80
+    assert await async_setup_component(hass, "http", {})
+    hass.config.config_dir = str(tmp_path)
+    (tmp_path / "automations.yaml").write_text("[]")
+    (tmp_path / "configuration.yaml").write_text("automation: !include automations.yaml\n")
+    with patch.object(remote_mod, "find_devices", find), patch.object(bluez, "battery", batt):
+        entry = MockConfigEntry(domain=DOMAIN, unique_id=ADDR, title="VR", data={"address": ADDR, "name": "VR"})
+        entry.add_to_hass(hass)
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done(); await asyncio.sleep(0.8)
+        assert await async_setup_component(hass, "automation", {"automation": []})
+        assert await async_setup_component(hass, "config", {})
+        event = next(s.entity_id for s in hass.states.async_all() if s.entity_id.startswith("event."))
+        ws = await hass_ws_client(hass)
+        async def call(kind, **data):
+            await ws.send_json_auto_id({"type": f"navet_fjarr/{kind}", "entity_id": event, **data})
+            r = await ws.receive_json(); assert r["success"], r
+            return r["result"]
+        before = hass.states.get(event).state
+        await call("record", action="start")
+        for code in (304, 999, 304, 353): await tap(dev, code)
+        assert (await call("record", action="status"))["buttons"] == ["pad_a", "key_999", "ok"]
+        assert (await call("record", action="stop"))["recording"] is False
+        assert hass.states.get(event).state == before  # nothing ran during the test
+        saved = await call("save_buttons", buttons=[
+            {"id": "pad_a", "name": 'Lampa "kök": på', "double": True},
+            {"id": "key_999", "name": "Fläkt"}])
+        r = await call("mapping")
+        assert r["names"]["key_999"] == "Fläkt" and r["custom"]["exists"] is False
+        assert "pad_a" in r["double"]
+        calls = async_mock_service(hass, "test", "do")
+        def act(v): return [{"action": "test.do", "data": {"v": v}}]
+        # the same request the card sends
+        http = await hass_client()
+        resp = await http.post("/api/config/automation/config/123", json={
+            "alias": "mine", "description": "", "use_blueprint": {"path": saved["path"], "input": {
+                "remote": event, "pad_a_short": act("a"), "pad_a_double": act("aa"), "key_999_short": act("f")}}})
+        assert resp.status == 200, await resp.text()
+        await hass.async_block_till_done()
+        assert hass.states.get("automation.mine").state == "on"
+        r = await call("mapping")
+        assert r["custom"]["automation_id"] == "123"
+        assert set(r["slots"]) == {"pad_a_short", "pad_a_double", "key_999_short"}
+        async def done():
+            await asyncio.sleep(0.45); await hass.async_block_till_done()
+            got = [c.data["v"] for c in calls]; calls.clear(); return got
+        await tap(dev, 304); assert await done() == ["a"]
+        await tap(dev, 304); await tap(dev, 304); assert await done() == ["aa"]
+        await tap(dev, 999); assert await done() == ["f"]
+        # renaming keeps the chosen actions
+        await call("save_buttons", buttons=[{"id": "pad_a", "name": "Ny"}, {"id": "key_999", "name": "Fläkt"}])
+        await hass.async_block_till_done()
+        assert hass.states.get("automation.mine").state == "on"
+        await tap(dev, 304); assert await done() == ["a"]
+        await hass.config_entries.async_unload(entry.entry_id)

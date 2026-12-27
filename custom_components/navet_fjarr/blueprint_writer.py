@@ -38,8 +38,12 @@ def add_learned(text: str, language: str, learned: dict[str, str]) -> str:
     return text[:start] + block + text[start:]
 
 
-def install_blueprints(source: Path, target: Path, learned: dict[str, str]) -> None:
+def install_blueprints(
+    source: Path, target: Path, learned: dict[str, str], own: dict[str, str] | None = None
+) -> None:
     target.mkdir(parents=True, exist_ok=True)
+    for name, text in (own or {}).items():
+        (target / name).write_text(text, encoding="utf-8")
     for path in source.glob("*.yaml"):
         text = path.read_text(encoding="utf-8")
         if path.name in LANGUAGE:

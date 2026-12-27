@@ -187,9 +187,10 @@ class NavetFjarrCard extends HTMLElement {
   get _t() { return NF_UI[this._lang]; }
 
   _name(button) {
-    if (this._mapping?.learned?.[button]) return this._mapping.learned[button];
+    const own = this._mapping?.names?.[button] || this._mapping?.learned?.[button];
+    if (own) return own;
     const n = NF_NAMES[button];
-    return n ? n[NF_LANGS.indexOf(this._lang)] : button;
+    return n ? n[NF_LANGS.indexOf(this._lang)] : PAD_TEXT[button] || button;
   }
 
   async _fetch() {
@@ -395,7 +396,11 @@ class NavetFjarrCard extends HTMLElement {
   _renderLearned() {
     const box = this.shadowRoot.querySelector(".learned");
     if (!box) return;
-    const learned = this._mapping?.learned || {};
+    // learned and self-named buttons that have no key of their own on the card
+    const onCard = new Set([...this.shadowRoot.querySelectorAll(".remote .key[data-b]")]
+      .filter((el) => !el.closest(".learned")).map((el) => el.dataset.b));
+    const learned = Object.fromEntries(Object.entries({ ...this._mapping?.learned, ...this._mapping?.names })
+      .filter(([id]) => !onCard.has(id)));
     const sig = JSON.stringify(learned);
     if (this._learnedSig === sig) return;
     this._learnedSig = sig;
@@ -669,4 +674,202 @@ for (const [tag, cls, name] of [["xbox", NavetFjarrXboxCard, "Gamepad, Xbox-styl
 for (const [tag, cls] of [["mini", NavetFjarrMiniCard], ["dpad", NavetFjarrDpadCard], ["keypad", NavetFjarrKeypadCard]]) {
   const name = `navet-fjarr-${tag}-card`;
   if (!customElements.get(name)) customElements.define(name, cls);
+}
+
+// ---- your own buttons: test, name, choose actions ----
+const NF_DYN = {
+  sv: { test: "Testa knappar", names: "Namn", actions: "Välj åtgärder", empty: "Inga knappar än. Tryck på Testa knappar.",
+    testing: "Tryck på alla knappar på kontrollen. Inga åtgärder körs nu.", done: "Klar", cancel: "Avbryt", save: "Spara",
+    double: "Dubbelklick", remove: "Ta bort", found: "hittade", ask: "Testläget är slut. Starta om testet.", saved: "Sparat" },
+  en: { test: "Test buttons", names: "Names", actions: "Choose actions", empty: "No buttons yet. Tap Test buttons.",
+    testing: "Press every button on the controller. No actions run now.", done: "Done", cancel: "Cancel", save: "Save",
+    double: "Double click", remove: "Remove", found: "found", ask: "Test mode ended. Start the test again.", saved: "Saved" },
+};
+const NF_DYN_CSS = `
+.tiles{--accent:var(--primary-color,#4da3ff);display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.tiles .key{width:100%;height:auto;min-height:62px;border-radius:14px;padding:8px 6px 14px;align-content:center;gap:2px;
+  background:var(--secondary-background-color,#eee);color:var(--primary-text-color,#111);box-shadow:none}
+.tiles .key b{font-size:.85rem;overflow-wrap:anywhere}
+.tiles .key small{font-size:.68rem;opacity:.7;overflow-wrap:anywhere}
+.tiles .key.flash{background:var(--primary-color,#4da3ff);color:#fff}
+.tiles .key.active{box-shadow:0 0 0 2px var(--primary-color,#4da3ff)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.act{padding:9px 14px;border-radius:18px;background:var(--secondary-background-color,#eee);color:var(--primary-text-color,#111);font-size:.82rem;font-weight:600}
+.act.main{background:var(--primary-color,#4da3ff);color:var(--text-primary-color,#fff)}
+.msg{text-align:center;font-size:.85rem;color:var(--secondary-text-color,#666);margin:0 0 10px}
+.edit{display:grid;grid-template-columns:1fr auto auto;gap:6px 8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--divider-color,#ddd)}
+.edit input[type=text]{min-width:0;font:inherit;padding:7px 8px;border-radius:8px;border:1px solid var(--divider-color,#ccc);
+  background:var(--card-background-color,#fff);color:var(--primary-text-color,#111)}
+.edit code{grid-column:1/-1;font-size:.68rem;color:var(--secondary-text-color,#666)}
+.edit label{font-size:.72rem;display:flex;gap:4px;align-items:center;color:var(--primary-text-color,#111)}
+.edit .act{padding:6px 10px}
+`;
+const nfEl = (tag, cls, text) => {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text !== undefined) el.textContent = text;
+  return el;
+};
+
+class NavetFjarrButtonsCard extends NavetFjarrSmallCard {
+  getCardSize() { return 6; }
+  get _d() { return NF_DYN[this._lang] || NF_DYN.en; }
+  _template() { return `<style>${NF_DYN_CSS}</style><div class="layers"></div><div class="body"></div>`; }
+  _build() {
+    this._stopPolling();
+    this._mode = "view";
+    this._viewSig = null;
+    super._build();
+  }
+  disconnectedCallback() {
+    // leaving the page must not leave the remote in test mode
+    if (this._mode === "test") {
+      this._record("stop").catch(() => {});
+      this._mode = "view";
+      this._viewSig = null;
+    }
+    this._stopPolling();
+  }
+  connectedCallback() { if (this._built && this._hass) this._update(); }
+  _stopPolling() { clearInterval(this._poll); this._poll = null; }
+  _record(action) {
+    return this._hass.callWS({ type: "navet_fjarr/record", entity_id: this._config.entity, action });
+  }
+  _button(text, click, main) {
+    const el = nfEl("button", main ? "act main" : "act", text);
+    el.addEventListener("click", click);
+    return el;
+  }
+
+  _extra(state) {
+    if (this._mode !== "view") return; // never redraw while testing or typing
+    const body = this.shadowRoot.querySelector(".body");
+    if (!state) return body.replaceChildren(nfEl("p", "msg", this._t.choose));
+    const buttons = this._mapping?.buttons || [];
+    const texts = buttons.map((b) => this._describe(this._slot(b.id, "short") || this._slot(b.id, "long") || this._slot(b.id, "double")));
+    const admin = this._hass.user?.is_admin !== false;
+    const sig = JSON.stringify([this._lang, buttons, texts, admin]);
+    if (sig === this._viewSig) return;
+    this._viewSig = sig;
+    const tiles = nfEl("div", "tiles");
+    buttons.forEach((b, i) => {
+      const key = nfEl("button", "key");
+      key.dataset.b = CSS_ESCAPE(b.id);
+      key.append(nfEl("b", "", b.name), nfEl("small", "", texts[i]));
+      this._bind(key);
+      tiles.append(key);
+    });
+    const parts = [buttons.length ? tiles : nfEl("p", "msg", this._d.empty)];
+    if (admin) {
+      const bar = nfEl("div", "bar");
+      bar.append(this._button(this._d.test, () => this._startTest(), !buttons.length));
+      if (buttons.length) {
+        bar.append(this._button(this._d.names, () => this._edit([])),
+          this._button(this._d.actions, () => this._actions(), true));
+      }
+      parts.push(bar);
+    }
+    body.replaceChildren(...parts);
+    if (buttons.length) queueMicrotask(() => this._update()); // blue dots on the new tiles
+  }
+
+  _view() {
+    this._stopPolling();
+    this._mode = "view";
+    this._viewSig = null;
+    this._update();
+  }
+
+  _fail(err) {
+    this.shadowRoot.querySelector(".body").prepend(nfEl("p", "msg", err?.message || String(err)));
+  }
+
+  async _startTest() {
+    try { await this._record("start"); } catch (err) { return this._fail(err); }
+    this._mode = "test";
+    const msg = nfEl("p", "msg", this._d.testing), count = nfEl("p", "msg", `0 ${this._d.found}`);
+    const tiles = nfEl("div", "tiles"), bar = nfEl("div", "bar");
+    let found = [];
+    bar.append(
+      this._button(this._d.done, async () => {
+        this._stopPolling();
+        try {
+          const result = await this._record("stop");
+          this._edit(result.buttons.length ? result.buttons : found);
+        } catch (err) { this._fail(err); }
+      }, true),
+      this._button(this._d.cancel, async () => { await this._record("stop").catch(() => {}); this._view(); }));
+    this.shadowRoot.querySelector(".body").replaceChildren(msg, count, tiles, bar);
+    this._poll = setInterval(async () => {
+      const result = await this._record("status").catch(() => null);
+      if (!result || this._mode !== "test") return;
+      if (!result.recording) { this._stopPolling(); msg.textContent = this._d.ask; return; }
+      found = result.buttons;
+      count.textContent = `${found.length} ${this._d.found}`;
+      tiles.replaceChildren(...found.map((id) => {
+        const tile = nfEl("button", "key");
+        tile.append(nfEl("b", "", this._name(id)), nfEl("small", "", id));
+        return tile;
+      }));
+    }, 700);
+  }
+
+  _edit(found) {
+    this._stopPolling();
+    this._mode = "edit";
+    const known = this._mapping?.buttons || [];
+    const rows = [...known, ...found.filter((id) => !known.some((b) => b.id === id))
+      .map((id) => ({ id, name: this._name(id) }))];
+    const list = nfEl("div");
+    const inputs = rows.map((b) => {
+      const row = nfEl("div", "edit"), name = nfEl("input"), label = nfEl("label"), box = nfEl("input");
+      name.type = "text"; name.maxLength = 30; name.value = b.name; name.setAttribute("aria-label", b.id);
+      box.type = "checkbox"; box.checked = !!this._mapping?.double?.includes(b.id);
+      label.append(box, document.createTextNode(this._d.double));
+      const entry = { id: b.id, name, box, gone: false };
+      const remove = this._button("✕", () => { entry.gone = true; row.remove(); });
+      remove.setAttribute("aria-label", this._d.remove);
+      row.append(name, label, remove, nfEl("code", "", b.id));
+      list.append(row);
+      return entry;
+    });
+    const bar = nfEl("div", "bar");
+    bar.append(this._button(this._d.save, async () => {
+      const buttons = inputs.filter((i) => !i.gone)
+        .map((i) => ({ id: i.id, name: i.name.value.trim() || i.id, double: i.box.checked }));
+      try {
+        await this._hass.callWS({ type: "navet_fjarr/save_buttons", entity_id: this._config.entity, buttons });
+        await this._fetch();
+        this._view();
+      } catch (err) { this._fail(err); }
+    }, true), this._button(this._d.cancel, () => this._view()));
+    this.shadowRoot.querySelector(".body").replaceChildren(list, bar);
+  }
+
+  async _actions() {
+    await this._fetch(); // the automation may have been created or removed since
+    const own = this._mapping?.custom;
+    if (!own) return;
+    let path = "/config/automation/dashboard";
+    try {
+      if (!own.exists) {
+        const id = String(Date.now());
+        await this._hass.callApi("POST", `config/automation/config/${id}`, {
+          alias: `Navet Fjärr – ${own.name}`, description: "",
+          use_blueprint: { path: own.path, input: { remote: this._config.entity } },
+        });
+        path = `/config/automation/edit/${id}`;
+      } else if (own.automation_id) path = `/config/automation/edit/${own.automation_id}`;
+    } catch (err) { return this._fail(err); }
+    history.pushState(null, "", path);
+    window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
+  }
+}
+
+if (!customElements.get("navet-fjarr-buttons-card")) {
+  customElements.define("navet-fjarr-buttons-card", NavetFjarrButtonsCard);
+  (window.customCards = window.customCards || []).push({
+    type: "navet-fjarr-buttons-card", name: "Navet Fjärr My buttons",
+    description: "Test, name and assign every button of any controller", preview: true,
+  });
 }
