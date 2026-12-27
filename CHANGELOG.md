@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0
+- Gamepads: sticks, D-pad and analog triggers are now handled, plus all common buttons
+- New blueprint for gamepads (Swedish and English)
+- New cards: Xbox-style, PlayStation-style and one-hand controller
+
 ## 1.4.3
 - Fix: assignments and blue dots were missing on Home Assistant 2026.12
 

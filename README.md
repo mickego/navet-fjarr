@@ -67,6 +67,16 @@ The button then appears on the card and as three new fields (short, double, long
 blueprints. Remove it under **Configure > Settings**. Double click for a learned button is
 turned on there as well. If the new fields do not show, reload the browser.
 
+## Gamepads
+Pair a Bluetooth gamepad the same way as a remote (put it in pairing mode first). Sticks, D-pad,
+triggers and buttons become presses with the same gestures.
+
+- Blueprint: **Navet Remote - gamepad**
+- Cards: `custom:navet-fjarr-xbox-card`, `custom:navet-fjarr-playstation-card`, `custom:navet-fjarr-onehand-card`
+- A stick counts as pressed when pushed more than about halfway.
+- In code entry, **Start** confirms and **Select** deletes.
+- Headset controllers such as Meta Quest do not pair as Bluetooth gamepads and will not work.
+
 ## Button codes
 1. In the buttons automation, add the action **Start code entry** to a button, e.g. long press Home.
 2. Create an automation from **Navet Remote - button code** with a code such as `1234` or `up up left`.

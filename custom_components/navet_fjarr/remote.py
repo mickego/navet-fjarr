@@ -7,6 +7,7 @@ from collections.abc import Callable
 from contextlib import suppress
 import logging
 
+from .axes import EV_ABS, EV_REL, Axes
 from .const import (
     CODE_TIMEOUT,
     CODE_WORDS,
@@ -121,6 +122,8 @@ class CodeEntry:
     def press(self, button: str, press: str) -> None:
         if press == "repeat":
             return
+        # gamepads have no OK or Back key: Start confirms, Select deletes
+        button = {"pad_start": "ok", "pad_select": "back"}.get(button, button)
         if button == "back" and press == "long":
             self._finish("code_cancelled")
         elif button == "ok":
@@ -156,6 +159,23 @@ class CodeEntry:
             self._timer = None
 
 
+def _is_sensor(device) -> bool:
+    """Motion sensors and touchpads of a gamepad would flood us with movements."""
+    try:
+        keys = device.capabilities()
+        return 6 in device.input_props() or (330 in keys.get(EV_KEY, []) and EV_ABS in keys)
+    except (AttributeError, OSError):
+        return False
+
+
+def _axis_ranges(device) -> dict[int, tuple[int, int]]:
+    try:
+        found = device.capabilities(absinfo=True).get(EV_ABS, [])
+    except (AttributeError, OSError):
+        return {}
+    return {code: (info.min, info.max) for code, info in found}
+
+
 def find_devices(address: str, name: str) -> list:
     """Open every input node of this remote (blocking; run in executor)."""
     import evdev  # noqa: PLC0415 - Linux only
@@ -167,7 +187,8 @@ def find_devices(address: str, name: str) -> list:
         except OSError:
             continue
         uniq = (device.uniq or "").lower()
-        if uniq == address.lower() or (not uniq and device.name.startswith(name)):
+        mine = uniq == address.lower() or (not uniq and device.name.startswith(name))
+        if mine and not _is_sensor(device):
             found.append(device)
         else:
             device.close()
@@ -232,16 +253,24 @@ class RemoteListener:
             self.code.stop()
 
     async def _read(self, device) -> None:
+        axes = Axes(self._detector.key, _axis_ranges(device))
         try:
             # Grab so the presses do not also reach the host console.
             with suppress(OSError):
                 device.grab()
             async for event in device.async_read_loop():
                 if event.type == EV_KEY:
-                    self._detector.key(event.code, event.value)
+                    # an analog trigger also sends a key; count it once
+                    if not (axes.analog_triggers and event.code in (312, 313)):
+                        self._detector.key(event.code, event.value)
+                elif event.type == EV_ABS:
+                    axes.absolute(event.code, event.value)
+                elif event.type == EV_REL:
+                    axes.relative(event.code, event.value)
         except OSError:
             _LOGGER.debug("%s disconnected", self.name)
         finally:
+            axes.close()
             self._readers.pop(device.path, None)
             with suppress(OSError):
                 device.close()

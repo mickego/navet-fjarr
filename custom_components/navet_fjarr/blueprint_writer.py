@@ -9,7 +9,8 @@ PRESS = {
     "sv": (("short", "kort tryck"), ("double", "dubbelklick"), ("long", "lång tryckning")),
     "en": (("short", "short press"), ("double", "double click"), ("long", "long press")),
 }
-LANGUAGE = {"knappar.yaml": "sv", "buttons_en.yaml": "en"}
+LANGUAGE = {"knappar.yaml": "sv", "buttons_en.yaml": "en",
+            "gamepad.yaml": "sv", "gamepad_en.yaml": "en"}
 
 
 def add_learned(text: str, language: str, learned: dict[str, str]) -> str:

@@ -1,0 +1,875 @@
+blueprint:
+  name: "Navet Remote - gamepad"
+  description: "Choose what the buttons, D-pad and sticks of a gamepad do. The file is overwritten on update, do not edit it by hand."
+  domain: automation
+  input:
+    remote:
+      name: "Gamepad"
+      selector:
+        entity:
+          filter:
+            - integration: navet_fjarr
+              domain: event
+    layer:
+      name: "Layer (optional)"
+      description: "Run only in this layer. Empty = all layers."
+      default: ""
+      selector:
+        text:
+    section_face:
+      name: "A B X Y buttons"
+      collapsed: true
+      input:
+        pad_a_short:
+          name: "A / ✕ – short press"
+          default: []
+          selector:
+            action: {}
+        pad_a_double:
+          name: "A / ✕ – double click"
+          default: []
+          selector:
+            action: {}
+        pad_a_long:
+          name: "A / ✕ – long press"
+          default: []
+          selector:
+            action: {}
+        pad_b_short:
+          name: "B / ○ – short press"
+          default: []
+          selector:
+            action: {}
+        pad_b_double:
+          name: "B / ○ – double click"
+          default: []
+          selector:
+            action: {}
+        pad_b_long:
+          name: "B / ○ – long press"
+          default: []
+          selector:
+            action: {}
+        pad_x_short:
+          name: "X / △ – short press"
+          default: []
+          selector:
+            action: {}
+        pad_x_double:
+          name: "X / △ – double click"
+          default: []
+          selector:
+            action: {}
+        pad_x_long:
+          name: "X / △ – long press"
+          default: []
+          selector:
+            action: {}
+        pad_y_short:
+          name: "Y / □ – short press"
+          default: []
+          selector:
+            action: {}
+        pad_y_double:
+          name: "Y / □ – double click"
+          default: []
+          selector:
+            action: {}
+        pad_y_long:
+          name: "Y / □ – long press"
+          default: []
+          selector:
+            action: {}
+        pad_c_short:
+          name: "C – short press"
+          default: []
+          selector:
+            action: {}
+        pad_c_double:
+          name: "C – double click"
+          default: []
+          selector:
+            action: {}
+        pad_c_long:
+          name: "C – long press"
+          default: []
+          selector:
+            action: {}
+        pad_z_short:
+          name: "Z – short press"
+          default: []
+          selector:
+            action: {}
+        pad_z_double:
+          name: "Z – double click"
+          default: []
+          selector:
+            action: {}
+        pad_z_long:
+          name: "Z – long press"
+          default: []
+          selector:
+            action: {}
+    section_shoulder:
+      name: "Shoulder buttons and triggers"
+      collapsed: true
+      input:
+        pad_lb_short:
+          name: "LB / L1 – short press"
+          default: []
+          selector:
+            action: {}
+        pad_lb_double:
+          name: "LB / L1 – double click"
+          default: []
+          selector:
+            action: {}
+        pad_lb_long:
+          name: "LB / L1 – long press"
+          default: []
+          selector:
+            action: {}
+        pad_rb_short:
+          name: "RB / R1 – short press"
+          default: []
+          selector:
+            action: {}
+        pad_rb_double:
+          name: "RB / R1 – double click"
+          default: []
+          selector:
+            action: {}
+        pad_rb_long:
+          name: "RB / R1 – long press"
+          default: []
+          selector:
+            action: {}
+        pad_lt_short:
+          name: "LT / L2 – short press"
+          default: []
+          selector:
+            action: {}
+        pad_lt_double:
+          name: "LT / L2 – double click"
+          default: []
+          selector:
+            action: {}
+        pad_lt_long:
+          name: "LT / L2 – long press"
+          default: []
+          selector:
+            action: {}
+        pad_lt_repeat:
+          name: "LT / L2 – repeats while held"
+          default: []
+          selector:
+            action: {}
+        pad_rt_short:
+          name: "RT / R2 – short press"
+          default: []
+          selector:
+            action: {}
+        pad_rt_double:
+          name: "RT / R2 – double click"
+          default: []
+          selector:
+            action: {}
+        pad_rt_long:
+          name: "RT / R2 – long press"
+          default: []
+          selector:
+            action: {}
+        pad_rt_repeat:
+          name: "RT / R2 – repeats while held"
+          default: []
+          selector:
+            action: {}
+    section_system:
+      name: "Middle buttons and stick clicks"
+      collapsed: true
+      input:
+        pad_select_short:
+          name: "Select / Share – short press"
+          default: []
+          selector:
+            action: {}
+        pad_select_double:
+          name: "Select / Share – double click"
+          default: []
+          selector:
+            action: {}
+        pad_select_long:
+          name: "Select / Share – long press"
+          default: []
+          selector:
+            action: {}
+        pad_start_short:
+          name: "Start / Options – short press"
+          default: []
+          selector:
+            action: {}
+        pad_start_double:
+          name: "Start / Options – double click"
+          default: []
+          selector:
+            action: {}
+        pad_start_long:
+          name: "Start / Options – long press"
+          default: []
+          selector:
+            action: {}
+        pad_guide_short:
+          name: "Xbox / PS – short press"
+          default: []
+          selector:
+            action: {}
+        pad_guide_double:
+          name: "Xbox / PS – double click"
+          default: []
+          selector:
+            action: {}
+        pad_guide_long:
+          name: "Xbox / PS – long press"
+          default: []
+          selector:
+            action: {}
+        pad_l3_short:
+          name: "Left stick click – short press"
+          default: []
+          selector:
+            action: {}
+        pad_l3_double:
+          name: "Left stick click – double click"
+          default: []
+          selector:
+            action: {}
+        pad_l3_long:
+          name: "Left stick click – long press"
+          default: []
+          selector:
+            action: {}
+        pad_r3_short:
+          name: "Right stick click – short press"
+          default: []
+          selector:
+            action: {}
+        pad_r3_double:
+          name: "Right stick click – double click"
+          default: []
+          selector:
+            action: {}
+        pad_r3_long:
+          name: "Right stick click – long press"
+          default: []
+          selector:
+            action: {}
+        back_short:
+          name: "Back – short press"
+          default: []
+          selector:
+            action: {}
+        back_double:
+          name: "Back – double click"
+          default: []
+          selector:
+            action: {}
+        back_long:
+          name: "Back – long press"
+          default: []
+          selector:
+            action: {}
+        home_short:
+          name: "Home – short press"
+          default: []
+          selector:
+            action: {}
+        home_double:
+          name: "Home – double click"
+          default: []
+          selector:
+            action: {}
+        home_long:
+          name: "Home – long press"
+          default: []
+          selector:
+            action: {}
+    section_dpad:
+      name: "D-pad"
+      collapsed: true
+      input:
+        up_short:
+          name: "D-pad up – short press"
+          default: []
+          selector:
+            action: {}
+        up_double:
+          name: "D-pad up – double click"
+          default: []
+          selector:
+            action: {}
+        up_long:
+          name: "D-pad up – long press"
+          default: []
+          selector:
+            action: {}
+        up_repeat:
+          name: "D-pad up – repeats while held"
+          default: []
+          selector:
+            action: {}
+        down_short:
+          name: "D-pad down – short press"
+          default: []
+          selector:
+            action: {}
+        down_double:
+          name: "D-pad down – double click"
+          default: []
+          selector:
+            action: {}
+        down_long:
+          name: "D-pad down – long press"
+          default: []
+          selector:
+            action: {}
+        down_repeat:
+          name: "D-pad down – repeats while held"
+          default: []
+          selector:
+            action: {}
+        left_short:
+          name: "D-pad left – short press"
+          default: []
+          selector:
+            action: {}
+        left_double:
+          name: "D-pad left – double click"
+          default: []
+          selector:
+            action: {}
+        left_long:
+          name: "D-pad left – long press"
+          default: []
+          selector:
+            action: {}
+        left_repeat:
+          name: "D-pad left – repeats while held"
+          default: []
+          selector:
+            action: {}
+        right_short:
+          name: "D-pad right – short press"
+          default: []
+          selector:
+            action: {}
+        right_double:
+          name: "D-pad right – double click"
+          default: []
+          selector:
+            action: {}
+        right_long:
+          name: "D-pad right – long press"
+          default: []
+          selector:
+            action: {}
+        right_repeat:
+          name: "D-pad right – repeats while held"
+          default: []
+          selector:
+            action: {}
+    section_lstick:
+      name: "Left stick"
+      collapsed: true
+      input:
+        lstick_up_short:
+          name: "Left stick up – short press"
+          default: []
+          selector:
+            action: {}
+        lstick_up_double:
+          name: "Left stick up – double click"
+          default: []
+          selector:
+            action: {}
+        lstick_up_long:
+          name: "Left stick up – long press"
+          default: []
+          selector:
+            action: {}
+        lstick_up_repeat:
+          name: "Left stick up – repeats while held"
+          default: []
+          selector:
+            action: {}
+        lstick_down_short:
+          name: "Left stick down – short press"
+          default: []
+          selector:
+            action: {}
+        lstick_down_double:
+          name: "Left stick down – double click"
+          default: []
+          selector:
+            action: {}
+        lstick_down_long:
+          name: "Left stick down – long press"
+          default: []
+          selector:
+            action: {}
+        lstick_down_repeat:
+          name: "Left stick down – repeats while held"
+          default: []
+          selector:
+            action: {}
+        lstick_left_short:
+          name: "Left stick left – short press"
+          default: []
+          selector:
+            action: {}
+        lstick_left_double:
+          name: "Left stick left – double click"
+          default: []
+          selector:
+            action: {}
+        lstick_left_long:
+          name: "Left stick left – long press"
+          default: []
+          selector:
+            action: {}
+        lstick_left_repeat:
+          name: "Left stick left – repeats while held"
+          default: []
+          selector:
+            action: {}
+        lstick_right_short:
+          name: "Left stick right – short press"
+          default: []
+          selector:
+            action: {}
+        lstick_right_double:
+          name: "Left stick right – double click"
+          default: []
+          selector:
+            action: {}
+        lstick_right_long:
+          name: "Left stick right – long press"
+          default: []
+          selector:
+            action: {}
+        lstick_right_repeat:
+          name: "Left stick right – repeats while held"
+          default: []
+          selector:
+            action: {}
+    section_rstick:
+      name: "Right stick"
+      collapsed: true
+      input:
+        rstick_up_short:
+          name: "Right stick up – short press"
+          default: []
+          selector:
+            action: {}
+        rstick_up_double:
+          name: "Right stick up – double click"
+          default: []
+          selector:
+            action: {}
+        rstick_up_long:
+          name: "Right stick up – long press"
+          default: []
+          selector:
+            action: {}
+        rstick_up_repeat:
+          name: "Right stick up – repeats while held"
+          default: []
+          selector:
+            action: {}
+        rstick_down_short:
+          name: "Right stick down – short press"
+          default: []
+          selector:
+            action: {}
+        rstick_down_double:
+          name: "Right stick down – double click"
+          default: []
+          selector:
+            action: {}
+        rstick_down_long:
+          name: "Right stick down – long press"
+          default: []
+          selector:
+            action: {}
+        rstick_down_repeat:
+          name: "Right stick down – repeats while held"
+          default: []
+          selector:
+            action: {}
+        rstick_left_short:
+          name: "Right stick left – short press"
+          default: []
+          selector:
+            action: {}
+        rstick_left_double:
+          name: "Right stick left – double click"
+          default: []
+          selector:
+            action: {}
+        rstick_left_long:
+          name: "Right stick left – long press"
+          default: []
+          selector:
+            action: {}
+        rstick_left_repeat:
+          name: "Right stick left – repeats while held"
+          default: []
+          selector:
+            action: {}
+        rstick_right_short:
+          name: "Right stick right – short press"
+          default: []
+          selector:
+            action: {}
+        rstick_right_double:
+          name: "Right stick right – double click"
+          default: []
+          selector:
+            action: {}
+        rstick_right_long:
+          name: "Right stick right – long press"
+          default: []
+          selector:
+            action: {}
+        rstick_right_repeat:
+          name: "Right stick right – repeats while held"
+          default: []
+          selector:
+            action: {}
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: state
+    entity_id: !input remote
+
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.from_state is not none and trigger.from_state.state != 'unavailable'
+         and trigger.to_state.state not in ['unknown', 'unavailable']
+         and trigger.from_state.state != trigger.to_state.state
+         and (not (layer | string | trim)
+              or trigger.to_state.attributes.layer | default('') | lower
+                 == layer | string | trim | lower) }}
+
+
+variables:
+  layer: !input layer
+  pressed: "{{ trigger.to_state.attributes.event_type }}"
+
+actions:
+  - choose:
+      - conditions:
+          - "{{ pressed == 'pad_a_short' }}"
+        sequence: !input pad_a_short
+      - conditions:
+          - "{{ pressed == 'pad_a_double' }}"
+        sequence: !input pad_a_double
+      - conditions:
+          - "{{ pressed == 'pad_a_long' }}"
+        sequence: !input pad_a_long
+      - conditions:
+          - "{{ pressed == 'pad_b_short' }}"
+        sequence: !input pad_b_short
+      - conditions:
+          - "{{ pressed == 'pad_b_double' }}"
+        sequence: !input pad_b_double
+      - conditions:
+          - "{{ pressed == 'pad_b_long' }}"
+        sequence: !input pad_b_long
+      - conditions:
+          - "{{ pressed == 'pad_x_short' }}"
+        sequence: !input pad_x_short
+      - conditions:
+          - "{{ pressed == 'pad_x_double' }}"
+        sequence: !input pad_x_double
+      - conditions:
+          - "{{ pressed == 'pad_x_long' }}"
+        sequence: !input pad_x_long
+      - conditions:
+          - "{{ pressed == 'pad_y_short' }}"
+        sequence: !input pad_y_short
+      - conditions:
+          - "{{ pressed == 'pad_y_double' }}"
+        sequence: !input pad_y_double
+      - conditions:
+          - "{{ pressed == 'pad_y_long' }}"
+        sequence: !input pad_y_long
+      - conditions:
+          - "{{ pressed == 'pad_c_short' }}"
+        sequence: !input pad_c_short
+      - conditions:
+          - "{{ pressed == 'pad_c_double' }}"
+        sequence: !input pad_c_double
+      - conditions:
+          - "{{ pressed == 'pad_c_long' }}"
+        sequence: !input pad_c_long
+      - conditions:
+          - "{{ pressed == 'pad_z_short' }}"
+        sequence: !input pad_z_short
+      - conditions:
+          - "{{ pressed == 'pad_z_double' }}"
+        sequence: !input pad_z_double
+      - conditions:
+          - "{{ pressed == 'pad_z_long' }}"
+        sequence: !input pad_z_long
+      - conditions:
+          - "{{ pressed == 'pad_lb_short' }}"
+        sequence: !input pad_lb_short
+      - conditions:
+          - "{{ pressed == 'pad_lb_double' }}"
+        sequence: !input pad_lb_double
+      - conditions:
+          - "{{ pressed == 'pad_lb_long' }}"
+        sequence: !input pad_lb_long
+      - conditions:
+          - "{{ pressed == 'pad_rb_short' }}"
+        sequence: !input pad_rb_short
+      - conditions:
+          - "{{ pressed == 'pad_rb_double' }}"
+        sequence: !input pad_rb_double
+      - conditions:
+          - "{{ pressed == 'pad_rb_long' }}"
+        sequence: !input pad_rb_long
+      - conditions:
+          - "{{ pressed == 'pad_lt_short' }}"
+        sequence: !input pad_lt_short
+      - conditions:
+          - "{{ pressed == 'pad_lt_double' }}"
+        sequence: !input pad_lt_double
+      - conditions:
+          - "{{ pressed == 'pad_lt_long' }}"
+        sequence: !input pad_lt_long
+      - conditions:
+          - "{{ pressed == 'pad_lt_repeat' }}"
+        sequence: !input pad_lt_repeat
+      - conditions:
+          - "{{ pressed == 'pad_rt_short' }}"
+        sequence: !input pad_rt_short
+      - conditions:
+          - "{{ pressed == 'pad_rt_double' }}"
+        sequence: !input pad_rt_double
+      - conditions:
+          - "{{ pressed == 'pad_rt_long' }}"
+        sequence: !input pad_rt_long
+      - conditions:
+          - "{{ pressed == 'pad_rt_repeat' }}"
+        sequence: !input pad_rt_repeat
+      - conditions:
+          - "{{ pressed == 'pad_select_short' }}"
+        sequence: !input pad_select_short
+      - conditions:
+          - "{{ pressed == 'pad_select_double' }}"
+        sequence: !input pad_select_double
+      - conditions:
+          - "{{ pressed == 'pad_select_long' }}"
+        sequence: !input pad_select_long
+      - conditions:
+          - "{{ pressed == 'pad_start_short' }}"
+        sequence: !input pad_start_short
+      - conditions:
+          - "{{ pressed == 'pad_start_double' }}"
+        sequence: !input pad_start_double
+      - conditions:
+          - "{{ pressed == 'pad_start_long' }}"
+        sequence: !input pad_start_long
+      - conditions:
+          - "{{ pressed == 'pad_guide_short' }}"
+        sequence: !input pad_guide_short
+      - conditions:
+          - "{{ pressed == 'pad_guide_double' }}"
+        sequence: !input pad_guide_double
+      - conditions:
+          - "{{ pressed == 'pad_guide_long' }}"
+        sequence: !input pad_guide_long
+      - conditions:
+          - "{{ pressed == 'pad_l3_short' }}"
+        sequence: !input pad_l3_short
+      - conditions:
+          - "{{ pressed == 'pad_l3_double' }}"
+        sequence: !input pad_l3_double
+      - conditions:
+          - "{{ pressed == 'pad_l3_long' }}"
+        sequence: !input pad_l3_long
+      - conditions:
+          - "{{ pressed == 'pad_r3_short' }}"
+        sequence: !input pad_r3_short
+      - conditions:
+          - "{{ pressed == 'pad_r3_double' }}"
+        sequence: !input pad_r3_double
+      - conditions:
+          - "{{ pressed == 'pad_r3_long' }}"
+        sequence: !input pad_r3_long
+      - conditions:
+          - "{{ pressed == 'back_short' }}"
+        sequence: !input back_short
+      - conditions:
+          - "{{ pressed == 'back_double' }}"
+        sequence: !input back_double
+      - conditions:
+          - "{{ pressed == 'back_long' }}"
+        sequence: !input back_long
+      - conditions:
+          - "{{ pressed == 'home_short' }}"
+        sequence: !input home_short
+      - conditions:
+          - "{{ pressed == 'home_double' }}"
+        sequence: !input home_double
+      - conditions:
+          - "{{ pressed == 'home_long' }}"
+        sequence: !input home_long
+      - conditions:
+          - "{{ pressed == 'up_short' }}"
+        sequence: !input up_short
+      - conditions:
+          - "{{ pressed == 'up_double' }}"
+        sequence: !input up_double
+      - conditions:
+          - "{{ pressed == 'up_long' }}"
+        sequence: !input up_long
+      - conditions:
+          - "{{ pressed == 'up_repeat' }}"
+        sequence: !input up_repeat
+      - conditions:
+          - "{{ pressed == 'down_short' }}"
+        sequence: !input down_short
+      - conditions:
+          - "{{ pressed == 'down_double' }}"
+        sequence: !input down_double
+      - conditions:
+          - "{{ pressed == 'down_long' }}"
+        sequence: !input down_long
+      - conditions:
+          - "{{ pressed == 'down_repeat' }}"
+        sequence: !input down_repeat
+      - conditions:
+          - "{{ pressed == 'left_short' }}"
+        sequence: !input left_short
+      - conditions:
+          - "{{ pressed == 'left_double' }}"
+        sequence: !input left_double
+      - conditions:
+          - "{{ pressed == 'left_long' }}"
+        sequence: !input left_long
+      - conditions:
+          - "{{ pressed == 'left_repeat' }}"
+        sequence: !input left_repeat
+      - conditions:
+          - "{{ pressed == 'right_short' }}"
+        sequence: !input right_short
+      - conditions:
+          - "{{ pressed == 'right_double' }}"
+        sequence: !input right_double
+      - conditions:
+          - "{{ pressed == 'right_long' }}"
+        sequence: !input right_long
+      - conditions:
+          - "{{ pressed == 'right_repeat' }}"
+        sequence: !input right_repeat
+      - conditions:
+          - "{{ pressed == 'lstick_up_short' }}"
+        sequence: !input lstick_up_short
+      - conditions:
+          - "{{ pressed == 'lstick_up_double' }}"
+        sequence: !input lstick_up_double
+      - conditions:
+          - "{{ pressed == 'lstick_up_long' }}"
+        sequence: !input lstick_up_long
+      - conditions:
+          - "{{ pressed == 'lstick_up_repeat' }}"
+        sequence: !input lstick_up_repeat
+      - conditions:
+          - "{{ pressed == 'lstick_down_short' }}"
+        sequence: !input lstick_down_short
+      - conditions:
+          - "{{ pressed == 'lstick_down_double' }}"
+        sequence: !input lstick_down_double
+      - conditions:
+          - "{{ pressed == 'lstick_down_long' }}"
+        sequence: !input lstick_down_long
+      - conditions:
+          - "{{ pressed == 'lstick_down_repeat' }}"
+        sequence: !input lstick_down_repeat
+      - conditions:
+          - "{{ pressed == 'lstick_left_short' }}"
+        sequence: !input lstick_left_short
+      - conditions:
+          - "{{ pressed == 'lstick_left_double' }}"
+        sequence: !input lstick_left_double
+      - conditions:
+          - "{{ pressed == 'lstick_left_long' }}"
+        sequence: !input lstick_left_long
+      - conditions:
+          - "{{ pressed == 'lstick_left_repeat' }}"
+        sequence: !input lstick_left_repeat
+      - conditions:
+          - "{{ pressed == 'lstick_right_short' }}"
+        sequence: !input lstick_right_short
+      - conditions:
+          - "{{ pressed == 'lstick_right_double' }}"
+        sequence: !input lstick_right_double
+      - conditions:
+          - "{{ pressed == 'lstick_right_long' }}"
+        sequence: !input lstick_right_long
+      - conditions:
+          - "{{ pressed == 'lstick_right_repeat' }}"
+        sequence: !input lstick_right_repeat
+      - conditions:
+          - "{{ pressed == 'rstick_up_short' }}"
+        sequence: !input rstick_up_short
+      - conditions:
+          - "{{ pressed == 'rstick_up_double' }}"
+        sequence: !input rstick_up_double
+      - conditions:
+          - "{{ pressed == 'rstick_up_long' }}"
+        sequence: !input rstick_up_long
+      - conditions:
+          - "{{ pressed == 'rstick_up_repeat' }}"
+        sequence: !input rstick_up_repeat
+      - conditions:
+          - "{{ pressed == 'rstick_down_short' }}"
+        sequence: !input rstick_down_short
+      - conditions:
+          - "{{ pressed == 'rstick_down_double' }}"
+        sequence: !input rstick_down_double
+      - conditions:
+          - "{{ pressed == 'rstick_down_long' }}"
+        sequence: !input rstick_down_long
+      - conditions:
+          - "{{ pressed == 'rstick_down_repeat' }}"
+        sequence: !input rstick_down_repeat
+      - conditions:
+          - "{{ pressed == 'rstick_left_short' }}"
+        sequence: !input rstick_left_short
+      - conditions:
+          - "{{ pressed == 'rstick_left_double' }}"
+        sequence: !input rstick_left_double
+      - conditions:
+          - "{{ pressed == 'rstick_left_long' }}"
+        sequence: !input rstick_left_long
+      - conditions:
+          - "{{ pressed == 'rstick_left_repeat' }}"
+        sequence: !input rstick_left_repeat
+      - conditions:
+          - "{{ pressed == 'rstick_right_short' }}"
+        sequence: !input rstick_right_short
+      - conditions:
+          - "{{ pressed == 'rstick_right_double' }}"
+        sequence: !input rstick_right_double
+      - conditions:
+          - "{{ pressed == 'rstick_right_long' }}"
+        sequence: !input rstick_right_long
+      - conditions:
+          - "{{ pressed == 'rstick_right_repeat' }}"
+        sequence: !input rstick_right_repeat

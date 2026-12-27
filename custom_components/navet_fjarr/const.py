@@ -21,6 +21,9 @@ CODE_WORDS = {
     "volume_up": "volym+", "volume_down": "volym-", "mute": "tyst",
     "red": "röd", "green": "grön", "yellow": "gul", "blue": "blå",
     **{f"digit_{i}": str(i) for i in range(10)},
+    **{f"pad_{n}": n for n in ("a", "b", "c", "x", "y", "z", "lb", "rb", "lt", "rt", "guide", "l3", "r3")},
+    **{f"{s}stick_{en}": f"{s}s-{sv}" for s in "lr" for en, sv in
+       (("up", "upp"), ("down", "ner"), ("left", "vänster"), ("right", "höger"))},
 }
 
 # Linux evdev key code -> button name
@@ -42,6 +45,16 @@ KEYS = {
     398: "red", 399: "green", 400: "yellow", 401: "blue",
     164: "play_pause", 207: "play", 128: "stop", 168: "rewind", 208: "forward",
     167: "record", 358: "info", 365: "guide", 139: "menu", 388: "text",
+    # gamepads. 307 is X on an Xbox pad and triangle on a PlayStation pad
+    304: "pad_a", 305: "pad_b", 306: "pad_c", 309: "pad_z", 307: "pad_x", 308: "pad_y",
+    310: "pad_lb", 311: "pad_rb", 312: "pad_lt", 313: "pad_rt",
+    314: "pad_select", 315: "pad_start", 316: "pad_guide",
+    317: "pad_l3", 318: "pad_r3",
+    272: "pad_a", 273: "pad_b",  # one-hand controllers in mouse mode
+    # sticks and analog triggers have no key codes of their own
+    **{4096 + i: f"lstick_{d}" for i, d in enumerate(("up", "down", "left", "right"))},
+    **{4100 + i: f"rstick_{d}" for i, d in enumerate(("up", "down", "left", "right"))},
+    4104: "pad_lt", 4105: "pad_rt",
 }
 BUTTONS = list(dict.fromkeys(KEYS.values()))
 PRESSES = ("short", "double", "long", "repeat")

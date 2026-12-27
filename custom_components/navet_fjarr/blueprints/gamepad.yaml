@@ -1,0 +1,875 @@
+blueprint:
+  name: "Navet Fjärr – spelkontroll"
+  description: "Välj vad knappar, styrkryss och styrspakar på en spelkontroll ska göra. Filen skrivs över vid uppdatering, ändra den inte för hand."
+  domain: automation
+  input:
+    remote:
+      name: "Spelkontroll"
+      selector:
+        entity:
+          filter:
+            - integration: navet_fjarr
+              domain: event
+    layer:
+      name: "Läge (valfritt)"
+      description: "Kör bara i detta läge. Tomt = alla lägen."
+      default: ""
+      selector:
+        text:
+    section_face:
+      name: "Knappar A B X Y"
+      collapsed: true
+      input:
+        pad_a_short:
+          name: "A / ✕ – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_a_double:
+          name: "A / ✕ – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_a_long:
+          name: "A / ✕ – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_b_short:
+          name: "B / ○ – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_b_double:
+          name: "B / ○ – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_b_long:
+          name: "B / ○ – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_x_short:
+          name: "X / △ – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_x_double:
+          name: "X / △ – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_x_long:
+          name: "X / △ – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_y_short:
+          name: "Y / □ – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_y_double:
+          name: "Y / □ – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_y_long:
+          name: "Y / □ – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_c_short:
+          name: "C – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_c_double:
+          name: "C – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_c_long:
+          name: "C – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_z_short:
+          name: "Z – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_z_double:
+          name: "Z – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_z_long:
+          name: "Z – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_shoulder:
+      name: "Axelknappar och avtryckare"
+      collapsed: true
+      input:
+        pad_lb_short:
+          name: "LB / L1 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_lb_double:
+          name: "LB / L1 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_lb_long:
+          name: "LB / L1 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_rb_short:
+          name: "RB / R1 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_rb_double:
+          name: "RB / R1 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_rb_long:
+          name: "RB / R1 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_lt_short:
+          name: "LT / L2 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_lt_double:
+          name: "LT / L2 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_lt_long:
+          name: "LT / L2 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_lt_repeat:
+          name: "LT / L2 – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+        pad_rt_short:
+          name: "RT / R2 – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_rt_double:
+          name: "RT / R2 – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_rt_long:
+          name: "RT / R2 – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_rt_repeat:
+          name: "RT / R2 – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+    section_system:
+      name: "Mittknappar och spakklick"
+      collapsed: true
+      input:
+        pad_select_short:
+          name: "Select / Share – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_select_double:
+          name: "Select / Share – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_select_long:
+          name: "Select / Share – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_start_short:
+          name: "Start / Options – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_start_double:
+          name: "Start / Options – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_start_long:
+          name: "Start / Options – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_guide_short:
+          name: "Xbox / PS – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_guide_double:
+          name: "Xbox / PS – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_guide_long:
+          name: "Xbox / PS – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_l3_short:
+          name: "Vänster spakklick – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_l3_double:
+          name: "Vänster spakklick – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_l3_long:
+          name: "Vänster spakklick – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        pad_r3_short:
+          name: "Höger spakklick – kort tryck"
+          default: []
+          selector:
+            action: {}
+        pad_r3_double:
+          name: "Höger spakklick – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        pad_r3_long:
+          name: "Höger spakklick – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        back_short:
+          name: "Bakåt – kort tryck"
+          default: []
+          selector:
+            action: {}
+        back_double:
+          name: "Bakåt – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        back_long:
+          name: "Bakåt – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        home_short:
+          name: "Hem – kort tryck"
+          default: []
+          selector:
+            action: {}
+        home_double:
+          name: "Hem – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        home_long:
+          name: "Hem – lång tryckning"
+          default: []
+          selector:
+            action: {}
+    section_dpad:
+      name: "Styrkryss"
+      collapsed: true
+      input:
+        up_short:
+          name: "Styrkryss upp – kort tryck"
+          default: []
+          selector:
+            action: {}
+        up_double:
+          name: "Styrkryss upp – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        up_long:
+          name: "Styrkryss upp – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        up_repeat:
+          name: "Styrkryss upp – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+        down_short:
+          name: "Styrkryss ner – kort tryck"
+          default: []
+          selector:
+            action: {}
+        down_double:
+          name: "Styrkryss ner – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        down_long:
+          name: "Styrkryss ner – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        down_repeat:
+          name: "Styrkryss ner – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+        left_short:
+          name: "Styrkryss vänster – kort tryck"
+          default: []
+          selector:
+            action: {}
+        left_double:
+          name: "Styrkryss vänster – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        left_long:
+          name: "Styrkryss vänster – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        left_repeat:
+          name: "Styrkryss vänster – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+        right_short:
+          name: "Styrkryss höger – kort tryck"
+          default: []
+          selector:
+            action: {}
+        right_double:
+          name: "Styrkryss höger – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        right_long:
+          name: "Styrkryss höger – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        right_repeat:
+          name: "Styrkryss höger – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+    section_lstick:
+      name: "Vänster styrspak"
+      collapsed: true
+      input:
+        lstick_up_short:
+          name: "Vänster styrspak upp – kort tryck"
+          default: []
+          selector:
+            action: {}
+        lstick_up_double:
+          name: "Vänster styrspak upp – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        lstick_up_long:
+          name: "Vänster styrspak upp – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        lstick_up_repeat:
+          name: "Vänster styrspak upp – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+        lstick_down_short:
+          name: "Vänster styrspak ner – kort tryck"
+          default: []
+          selector:
+            action: {}
+        lstick_down_double:
+          name: "Vänster styrspak ner – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        lstick_down_long:
+          name: "Vänster styrspak ner – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        lstick_down_repeat:
+          name: "Vänster styrspak ner – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+        lstick_left_short:
+          name: "Vänster styrspak vänster – kort tryck"
+          default: []
+          selector:
+            action: {}
+        lstick_left_double:
+          name: "Vänster styrspak vänster – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        lstick_left_long:
+          name: "Vänster styrspak vänster – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        lstick_left_repeat:
+          name: "Vänster styrspak vänster – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+        lstick_right_short:
+          name: "Vänster styrspak höger – kort tryck"
+          default: []
+          selector:
+            action: {}
+        lstick_right_double:
+          name: "Vänster styrspak höger – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        lstick_right_long:
+          name: "Vänster styrspak höger – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        lstick_right_repeat:
+          name: "Vänster styrspak höger – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+    section_rstick:
+      name: "Höger styrspak"
+      collapsed: true
+      input:
+        rstick_up_short:
+          name: "Höger styrspak upp – kort tryck"
+          default: []
+          selector:
+            action: {}
+        rstick_up_double:
+          name: "Höger styrspak upp – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        rstick_up_long:
+          name: "Höger styrspak upp – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        rstick_up_repeat:
+          name: "Höger styrspak upp – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+        rstick_down_short:
+          name: "Höger styrspak ner – kort tryck"
+          default: []
+          selector:
+            action: {}
+        rstick_down_double:
+          name: "Höger styrspak ner – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        rstick_down_long:
+          name: "Höger styrspak ner – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        rstick_down_repeat:
+          name: "Höger styrspak ner – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+        rstick_left_short:
+          name: "Höger styrspak vänster – kort tryck"
+          default: []
+          selector:
+            action: {}
+        rstick_left_double:
+          name: "Höger styrspak vänster – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        rstick_left_long:
+          name: "Höger styrspak vänster – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        rstick_left_repeat:
+          name: "Höger styrspak vänster – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+        rstick_right_short:
+          name: "Höger styrspak höger – kort tryck"
+          default: []
+          selector:
+            action: {}
+        rstick_right_double:
+          name: "Höger styrspak höger – dubbelklick"
+          default: []
+          selector:
+            action: {}
+        rstick_right_long:
+          name: "Höger styrspak höger – lång tryckning"
+          default: []
+          selector:
+            action: {}
+        rstick_right_repeat:
+          name: "Höger styrspak höger – upprepas medan den hålls in"
+          default: []
+          selector:
+            action: {}
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: state
+    entity_id: !input remote
+
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.from_state is not none and trigger.from_state.state != 'unavailable'
+         and trigger.to_state.state not in ['unknown', 'unavailable']
+         and trigger.from_state.state != trigger.to_state.state
+         and (not (layer | string | trim)
+              or trigger.to_state.attributes.layer | default('') | lower
+                 == layer | string | trim | lower) }}
+
+
+variables:
+  layer: !input layer
+  pressed: "{{ trigger.to_state.attributes.event_type }}"
+
+actions:
+  - choose:
+      - conditions:
+          - "{{ pressed == 'pad_a_short' }}"
+        sequence: !input pad_a_short
+      - conditions:
+          - "{{ pressed == 'pad_a_double' }}"
+        sequence: !input pad_a_double
+      - conditions:
+          - "{{ pressed == 'pad_a_long' }}"
+        sequence: !input pad_a_long
+      - conditions:
+          - "{{ pressed == 'pad_b_short' }}"
+        sequence: !input pad_b_short
+      - conditions:
+          - "{{ pressed == 'pad_b_double' }}"
+        sequence: !input pad_b_double
+      - conditions:
+          - "{{ pressed == 'pad_b_long' }}"
+        sequence: !input pad_b_long
+      - conditions:
+          - "{{ pressed == 'pad_x_short' }}"
+        sequence: !input pad_x_short
+      - conditions:
+          - "{{ pressed == 'pad_x_double' }}"
+        sequence: !input pad_x_double
+      - conditions:
+          - "{{ pressed == 'pad_x_long' }}"
+        sequence: !input pad_x_long
+      - conditions:
+          - "{{ pressed == 'pad_y_short' }}"
+        sequence: !input pad_y_short
+      - conditions:
+          - "{{ pressed == 'pad_y_double' }}"
+        sequence: !input pad_y_double
+      - conditions:
+          - "{{ pressed == 'pad_y_long' }}"
+        sequence: !input pad_y_long
+      - conditions:
+          - "{{ pressed == 'pad_c_short' }}"
+        sequence: !input pad_c_short
+      - conditions:
+          - "{{ pressed == 'pad_c_double' }}"
+        sequence: !input pad_c_double
+      - conditions:
+          - "{{ pressed == 'pad_c_long' }}"
+        sequence: !input pad_c_long
+      - conditions:
+          - "{{ pressed == 'pad_z_short' }}"
+        sequence: !input pad_z_short
+      - conditions:
+          - "{{ pressed == 'pad_z_double' }}"
+        sequence: !input pad_z_double
+      - conditions:
+          - "{{ pressed == 'pad_z_long' }}"
+        sequence: !input pad_z_long
+      - conditions:
+          - "{{ pressed == 'pad_lb_short' }}"
+        sequence: !input pad_lb_short
+      - conditions:
+          - "{{ pressed == 'pad_lb_double' }}"
+        sequence: !input pad_lb_double
+      - conditions:
+          - "{{ pressed == 'pad_lb_long' }}"
+        sequence: !input pad_lb_long
+      - conditions:
+          - "{{ pressed == 'pad_rb_short' }}"
+        sequence: !input pad_rb_short
+      - conditions:
+          - "{{ pressed == 'pad_rb_double' }}"
+        sequence: !input pad_rb_double
+      - conditions:
+          - "{{ pressed == 'pad_rb_long' }}"
+        sequence: !input pad_rb_long
+      - conditions:
+          - "{{ pressed == 'pad_lt_short' }}"
+        sequence: !input pad_lt_short
+      - conditions:
+          - "{{ pressed == 'pad_lt_double' }}"
+        sequence: !input pad_lt_double
+      - conditions:
+          - "{{ pressed == 'pad_lt_long' }}"
+        sequence: !input pad_lt_long
+      - conditions:
+          - "{{ pressed == 'pad_lt_repeat' }}"
+        sequence: !input pad_lt_repeat
+      - conditions:
+          - "{{ pressed == 'pad_rt_short' }}"
+        sequence: !input pad_rt_short
+      - conditions:
+          - "{{ pressed == 'pad_rt_double' }}"
+        sequence: !input pad_rt_double
+      - conditions:
+          - "{{ pressed == 'pad_rt_long' }}"
+        sequence: !input pad_rt_long
+      - conditions:
+          - "{{ pressed == 'pad_rt_repeat' }}"
+        sequence: !input pad_rt_repeat
+      - conditions:
+          - "{{ pressed == 'pad_select_short' }}"
+        sequence: !input pad_select_short
+      - conditions:
+          - "{{ pressed == 'pad_select_double' }}"
+        sequence: !input pad_select_double
+      - conditions:
+          - "{{ pressed == 'pad_select_long' }}"
+        sequence: !input pad_select_long
+      - conditions:
+          - "{{ pressed == 'pad_start_short' }}"
+        sequence: !input pad_start_short
+      - conditions:
+          - "{{ pressed == 'pad_start_double' }}"
+        sequence: !input pad_start_double
+      - conditions:
+          - "{{ pressed == 'pad_start_long' }}"
+        sequence: !input pad_start_long
+      - conditions:
+          - "{{ pressed == 'pad_guide_short' }}"
+        sequence: !input pad_guide_short
+      - conditions:
+          - "{{ pressed == 'pad_guide_double' }}"
+        sequence: !input pad_guide_double
+      - conditions:
+          - "{{ pressed == 'pad_guide_long' }}"
+        sequence: !input pad_guide_long
+      - conditions:
+          - "{{ pressed == 'pad_l3_short' }}"
+        sequence: !input pad_l3_short
+      - conditions:
+          - "{{ pressed == 'pad_l3_double' }}"
+        sequence: !input pad_l3_double
+      - conditions:
+          - "{{ pressed == 'pad_l3_long' }}"
+        sequence: !input pad_l3_long
+      - conditions:
+          - "{{ pressed == 'pad_r3_short' }}"
+        sequence: !input pad_r3_short
+      - conditions:
+          - "{{ pressed == 'pad_r3_double' }}"
+        sequence: !input pad_r3_double
+      - conditions:
+          - "{{ pressed == 'pad_r3_long' }}"
+        sequence: !input pad_r3_long
+      - conditions:
+          - "{{ pressed == 'back_short' }}"
+        sequence: !input back_short
+      - conditions:
+          - "{{ pressed == 'back_double' }}"
+        sequence: !input back_double
+      - conditions:
+          - "{{ pressed == 'back_long' }}"
+        sequence: !input back_long
+      - conditions:
+          - "{{ pressed == 'home_short' }}"
+        sequence: !input home_short
+      - conditions:
+          - "{{ pressed == 'home_double' }}"
+        sequence: !input home_double
+      - conditions:
+          - "{{ pressed == 'home_long' }}"
+        sequence: !input home_long
+      - conditions:
+          - "{{ pressed == 'up_short' }}"
+        sequence: !input up_short
+      - conditions:
+          - "{{ pressed == 'up_double' }}"
+        sequence: !input up_double
+      - conditions:
+          - "{{ pressed == 'up_long' }}"
+        sequence: !input up_long
+      - conditions:
+          - "{{ pressed == 'up_repeat' }}"
+        sequence: !input up_repeat
+      - conditions:
+          - "{{ pressed == 'down_short' }}"
+        sequence: !input down_short
+      - conditions:
+          - "{{ pressed == 'down_double' }}"
+        sequence: !input down_double
+      - conditions:
+          - "{{ pressed == 'down_long' }}"
+        sequence: !input down_long
+      - conditions:
+          - "{{ pressed == 'down_repeat' }}"
+        sequence: !input down_repeat
+      - conditions:
+          - "{{ pressed == 'left_short' }}"
+        sequence: !input left_short
+      - conditions:
+          - "{{ pressed == 'left_double' }}"
+        sequence: !input left_double
+      - conditions:
+          - "{{ pressed == 'left_long' }}"
+        sequence: !input left_long
+      - conditions:
+          - "{{ pressed == 'left_repeat' }}"
+        sequence: !input left_repeat
+      - conditions:
+          - "{{ pressed == 'right_short' }}"
+        sequence: !input right_short
+      - conditions:
+          - "{{ pressed == 'right_double' }}"
+        sequence: !input right_double
+      - conditions:
+          - "{{ pressed == 'right_long' }}"
+        sequence: !input right_long
+      - conditions:
+          - "{{ pressed == 'right_repeat' }}"
+        sequence: !input right_repeat
+      - conditions:
+          - "{{ pressed == 'lstick_up_short' }}"
+        sequence: !input lstick_up_short
+      - conditions:
+          - "{{ pressed == 'lstick_up_double' }}"
+        sequence: !input lstick_up_double
+      - conditions:
+          - "{{ pressed == 'lstick_up_long' }}"
+        sequence: !input lstick_up_long
+      - conditions:
+          - "{{ pressed == 'lstick_up_repeat' }}"
+        sequence: !input lstick_up_repeat
+      - conditions:
+          - "{{ pressed == 'lstick_down_short' }}"
+        sequence: !input lstick_down_short
+      - conditions:
+          - "{{ pressed == 'lstick_down_double' }}"
+        sequence: !input lstick_down_double
+      - conditions:
+          - "{{ pressed == 'lstick_down_long' }}"
+        sequence: !input lstick_down_long
+      - conditions:
+          - "{{ pressed == 'lstick_down_repeat' }}"
+        sequence: !input lstick_down_repeat
+      - conditions:
+          - "{{ pressed == 'lstick_left_short' }}"
+        sequence: !input lstick_left_short
+      - conditions:
+          - "{{ pressed == 'lstick_left_double' }}"
+        sequence: !input lstick_left_double
+      - conditions:
+          - "{{ pressed == 'lstick_left_long' }}"
+        sequence: !input lstick_left_long
+      - conditions:
+          - "{{ pressed == 'lstick_left_repeat' }}"
+        sequence: !input lstick_left_repeat
+      - conditions:
+          - "{{ pressed == 'lstick_right_short' }}"
+        sequence: !input lstick_right_short
+      - conditions:
+          - "{{ pressed == 'lstick_right_double' }}"
+        sequence: !input lstick_right_double
+      - conditions:
+          - "{{ pressed == 'lstick_right_long' }}"
+        sequence: !input lstick_right_long
+      - conditions:
+          - "{{ pressed == 'lstick_right_repeat' }}"
+        sequence: !input lstick_right_repeat
+      - conditions:
+          - "{{ pressed == 'rstick_up_short' }}"
+        sequence: !input rstick_up_short
+      - conditions:
+          - "{{ pressed == 'rstick_up_double' }}"
+        sequence: !input rstick_up_double
+      - conditions:
+          - "{{ pressed == 'rstick_up_long' }}"
+        sequence: !input rstick_up_long
+      - conditions:
+          - "{{ pressed == 'rstick_up_repeat' }}"
+        sequence: !input rstick_up_repeat
+      - conditions:
+          - "{{ pressed == 'rstick_down_short' }}"
+        sequence: !input rstick_down_short
+      - conditions:
+          - "{{ pressed == 'rstick_down_double' }}"
+        sequence: !input rstick_down_double
+      - conditions:
+          - "{{ pressed == 'rstick_down_long' }}"
+        sequence: !input rstick_down_long
+      - conditions:
+          - "{{ pressed == 'rstick_down_repeat' }}"
+        sequence: !input rstick_down_repeat
+      - conditions:
+          - "{{ pressed == 'rstick_left_short' }}"
+        sequence: !input rstick_left_short
+      - conditions:
+          - "{{ pressed == 'rstick_left_double' }}"
+        sequence: !input rstick_left_double
+      - conditions:
+          - "{{ pressed == 'rstick_left_long' }}"
+        sequence: !input rstick_left_long
+      - conditions:
+          - "{{ pressed == 'rstick_left_repeat' }}"
+        sequence: !input rstick_left_repeat
+      - conditions:
+          - "{{ pressed == 'rstick_right_short' }}"
+        sequence: !input rstick_right_short
+      - conditions:
+          - "{{ pressed == 'rstick_right_double' }}"
+        sequence: !input rstick_right_double
+      - conditions:
+          - "{{ pressed == 'rstick_right_long' }}"
+        sequence: !input rstick_right_long
+      - conditions:
+          - "{{ pressed == 'rstick_right_repeat' }}"
+        sequence: !input rstick_right_repeat

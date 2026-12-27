@@ -27,8 +27,15 @@ const ICON = {
   stop: svg("M7 7h10v10H7z", true), rewind: svg("M11 6l-7 6 7 6zM20 6l-7 6 7 6z", true),
   forward: svg("M4 6l7 6-7 6zM13 6l7 6-7 6z", true), record: svg("M12 7a5 5 0 110 10 5 5 0 010-10z", true),
 };
-const TEXT = { ok: "OK", youtube: "YouTube", netflix: "Netflix", info: "i", guide: "EPG", menu: "≡", text: "TXT" };
-const REPEATS = ["up", "down", "left", "right", "volume_up", "volume_down"];
+const PAD_TEXT = {
+  pad_a: "A", pad_b: "B", pad_c: "C", pad_z: "Z", pad_x: "X", pad_y: "Y", pad_lb: "LB", pad_rb: "RB", pad_lt: "LT", pad_rt: "RT",
+  pad_select: "⧉", pad_start: "≡", pad_guide: "◉", pad_l3: "L3", pad_r3: "R3",
+  lstick_up: "L▲", lstick_down: "L▼", lstick_left: "L◀", lstick_right: "L▶",
+  rstick_up: "R▲", rstick_down: "R▼", rstick_left: "R◀", rstick_right: "R▶",
+};
+const TEXT = { ...PAD_TEXT, ok: "OK", youtube: "YouTube", netflix: "Netflix", info: "i", guide: "EPG", menu: "≡", text: "TXT" };
+const REPEATS = ["up", "down", "left", "right", "volume_up", "volume_down", "pad_lt", "pad_rt",
+  ...["l", "r"].flatMap((s) => ["up", "down", "left", "right"].map((d) => `${s}stick_${d}`))];
 
 const CSS = `
 :host{display:block}
@@ -67,6 +74,17 @@ svg.fill{fill:currentColor;stroke-width:1.5}
 .pad .up{top:2%;left:35%}.pad .down{bottom:2%;left:35%}.pad .left{left:2%;top:35%}.pad .right{right:2%;top:35%}
 .pad .ok{left:28%;top:28%;width:44%;height:44%;background:var(--body);box-shadow:inset 0 1px 1px #ffffff25,0 0 0 1px #0004;font-weight:700;letter-spacing:.06em}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
+.remote.gamepad{width:min(100%,340px);border-radius:44px;padding:16px 14px 22px}
+.gamepad .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gamepad .pad{margin:8px 0}
+.gamepad .pad .key{font-size:.8rem;font-weight:700}
+.gamepad .pad .ok{font-size:.75rem}
+.gamepad .pad.face .key{background:var(--body);width:32%;height:32%;box-shadow:0 2px 5px #0006;font-size:1rem}
+.gamepad .pad.face .key.set::after{bottom:3px}
+.gamepad .pad.face .key.flash{background:var(--accent)}
+.gamepad .pad.face .up{left:34%}.gamepad .pad.face .down{left:34%}.gamepad .pad.face .left{top:34%}.gamepad .pad.face .right{top:34%}
+.gamepad .prow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:6px 0}
+.gamepad .prow .key{width:100%;height:36px;border-radius:18px;font-size:.8rem;font-weight:700}
 .pill{width:100%;height:40px;border-radius:22px;font-size:.82rem;font-weight:700}
 .apps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .apps .key{width:100%;height:40px;border-radius:22px;font-size:.85rem;font-weight:700}
@@ -589,6 +607,62 @@ class NavetFjarrKeypadCard extends NavetFjarrSmallCard {
       : attr.event_type === "code_entered" && !active ? t.sent
       : attr.event_type === "code_cancelled" && !active ? t.cancelled : t.typed;
     this.shadowRoot.querySelector(".cancel").textContent = t.cancel;
+  }
+}
+
+// ---- gamepads: generic layouts, any controller sends the same button names ----
+class NavetFjarrGamepadCard extends NavetFjarrDpadCard {
+  getCardSize() { return 8; }
+  _pk(button, place = "", label = PAD_TEXT[button] || ICON[button]) {
+    return `<button class="key ${place}" data-b="${button}" aria-label="${button}"><span>${label}</span></button>`;
+  }
+  _cross(prefix, centre) { // a D-pad (prefix "") or a stick with its click in the middle
+    const arrows = { up: "▲", left: "◀", right: "▶", down: "▼" };
+    return `<div class="pad">${Object.entries(arrows).map(([d, a]) => this._pk(prefix + d, d, a)).join("")}${centre ? this._pk(centre, "ok") : ""}</div>`;
+  }
+  _face([top, right, bottom, left]) {
+    return `<div class="pad face">${this._pk(top[0], "up", top[1])}${this._pk(left[0], "left", left[1])}${this._pk(right[0], "right", right[1])}${this._pk(bottom[0], "down", bottom[1])}</div>`;
+  }
+  _row(...buttons) { return `<div class="prow">${buttons.map((b) => this._pk(b)).join("")}</div>`; }
+  _shell(body) {
+    return `<div class="layers"></div><div class="remote gamepad ${this._skin}">${body}<div class="learned"></div></div>
+      <div class="detail" aria-live="polite"></div>`;
+  }
+}
+
+class NavetFjarrXboxCard extends NavetFjarrGamepadCard {
+  _template() {
+    return this._shell(`${this._row("pad_lt", "pad_lb", "pad_rb", "pad_rt")}
+      <div class="two">${this._cross("lstick_", "pad_l3")}${this._face([["pad_y", "Y"], ["pad_b", "B"], ["pad_a", "A"], ["pad_x", "X"]])}</div>
+      ${this._row("pad_select", "pad_guide", "pad_start")}${this._row("back", "home")}
+      <div class="two">${this._cross("")}${this._cross("rstick_", "pad_r3")}</div>`);
+  }
+}
+
+class NavetFjarrPlaystationCard extends NavetFjarrGamepadCard {
+  _template() {
+    // the kernel reports triangle as 307 (pad_x) and square as 308 (pad_y)
+    return this._shell(`${this._row("pad_lt", "pad_lb", "pad_rb", "pad_rt")}
+      <div class="two">${this._cross("")}${this._face([["pad_x", "△"], ["pad_b", "○"], ["pad_a", "✕"], ["pad_y", "□"]])}</div>
+      ${this._row("pad_select", "pad_guide", "pad_start")}
+      <div class="two">${this._cross("lstick_", "pad_l3")}${this._cross("rstick_", "pad_r3")}</div>`);
+  }
+}
+
+class NavetFjarrOnehandCard extends NavetFjarrGamepadCard {
+  _template() {
+    return this._shell(`${this._row("pad_lt", "pad_rt")}${this._cross("lstick_", "pad_l3")}
+      ${this._row("pad_a", "pad_b")}${this._row("pad_c", "pad_x")}${this._row("pad_y", "back")}${this._row("pad_select", "pad_start")}`);
+  }
+}
+
+for (const [tag, cls, name] of [["xbox", NavetFjarrXboxCard, "Gamepad, Xbox-style"],
+  ["playstation", NavetFjarrPlaystationCard, "Gamepad, PlayStation-style"],
+  ["onehand", NavetFjarrOnehandCard, "One-hand (VR) controller"]]) {
+  const type = `navet-fjarr-${tag}-card`;
+  if (!customElements.get(type)) {
+    customElements.define(type, cls);
+    (window.customCards = window.customCards || []).push({ type, name: `Navet Fjärr ${name}`, preview: true });
   }
 }
 

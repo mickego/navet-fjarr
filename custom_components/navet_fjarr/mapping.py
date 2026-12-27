@@ -20,7 +20,10 @@ from .const import (
     DOMAIN,
 )
 
-BUTTON_BLUEPRINTS = ("navet_fjarr/knappar.yaml", "navet_fjarr/buttons_en.yaml")
+BUTTON_BLUEPRINTS = tuple(
+    f"navet_fjarr/{name}.yaml"
+    for name in ("knappar", "buttons_en", "gamepad", "gamepad_en")
+)
 _SLOT = re.compile(r"^(.+)_(short|double|long|repeat)$")
 
 

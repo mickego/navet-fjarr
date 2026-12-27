@@ -356,3 +356,60 @@ async def test_layers_learning_and_blueprints(hass, socket_enabled, hass_ws_clie
         await hass.async_block_till_done()
         assert hass.states.get(layer) is None and entry.options["learned"] == {}
         await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_gamepad_axes_and_blueprint(hass):
+    from custom_components.navet_fjarr.blueprint_writer import install_blueprints
+    from custom_components.navet_fjarr.axes import Axes
+    from custom_components.navet_fjarr.remote import CodeEntry, PressDetector
+
+    seen = []
+    detector = PressDetector(lambda b, p, c: seen.append(f"{b}_{p}"))
+    # generic Bluetooth pad (Xbox): right stick on Z/RZ, triggers on brake/gas
+    pad = Axes(detector.key, {0: (0, 65535), 1: (0, 65535), 2: (0, 65535), 5: (0, 65535),
+                              9: (0, 1023), 10: (0, 1023), 16: (-1, 1), 17: (-1, 1)})
+    for axis, push, rest in ((0, 0, 32768), (1, 65535, 32768), (2, 65535, 32768), (10, 1023, 0),
+                             (16, -1, 0), (17, -1, 0)):
+        pad.absolute(axis, push)
+        await asyncio.sleep(0)
+        pad.absolute(axis, rest)
+    assert seen == ["lstick_left_short", "lstick_down_short", "rstick_right_short",
+                    "pad_lt_short", "left_short", "up_short"]
+    assert pad.analog_triggers
+    seen.clear()
+    pad.absolute(0, 40000)  # small drift does nothing
+    assert seen == []
+    # PlayStation: right stick on RX/RY, triggers on Z/RZ
+    ps = Axes(detector.key, {a: (0, 255) for a in range(6)})
+    for axis in (3, 5):
+        ps.absolute(axis, 255)
+        await asyncio.sleep(0)
+        ps.absolute(axis, 127 if axis == 3 else 0)
+    assert seen == ["rstick_right_short", "pad_rt_short"]
+    seen.clear()
+    pad.relative(0, 40)  # mouse mode
+    await asyncio.sleep(0.3)
+    assert seen == ["lstick_right_short"]
+
+    done = []
+    code = CodeEntry(lambda event, value: done.append((event, value)))
+    code.start()
+    for button in ("pad_a", "pad_y", "pad_select", "lstick_up", "pad_start"):
+        code.press(button, "short")
+    assert done[-1] == ("code_entered", "a ls-upp")
+
+    calls = async_mock_service(hass, "test", "do")
+    hass.states.async_set("event.pad", "unknown")
+    source = Path("custom_components/navet_fjarr/blueprints")
+    target = Path(hass.config.path("blueprints/automation/navet_fjarr"))
+    await hass.async_add_executor_job(install_blueprints, source, target, {"700": "Extra"})
+    assert await async_setup_component(hass, "automation", {"automation": [
+        {"alias": f"pad{n}", "use_blueprint": {"path": f"navet_fjarr/{n}", "input": {
+            "remote": "event.pad", "lstick_up_short": [{"action": "test.do", "data": {"v": n}}],
+            "learn_700_short": [{"action": "test.do", "data": {"v": "extra"}}]}}}
+        for n in ("gamepad.yaml", "gamepad_en.yaml")]})
+    await hass.async_block_till_done()
+    for i, event in enumerate(("lstick_up_short", "learn_700_short")):
+        hass.states.async_set("event.pad", f"t{i}", {"event_type": event})
+        await hass.async_block_till_done()
+    assert sorted(c.data["v"] for c in calls) == ["extra", "extra", "gamepad.yaml", "gamepad_en.yaml"]
