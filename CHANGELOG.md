@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.0
+- Choose which cards the dashboard shows for each controller, under **Configure**
+
 ## 1.6.0
 - New card **My buttons**: test every button, name it, and choose actions
 - A blueprint is generated for each controller with exactly your buttons

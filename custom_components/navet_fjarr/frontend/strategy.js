@@ -17,20 +17,26 @@ class NavetFjarrStrategy extends HTMLElement {
     const byDevice = {};
     for (const e of mine) (byDevice[e.device_id] ||= []).push(e.entity_id);
 
-    const sections = Object.entries(byDevice).map(([deviceId, ids]) => {
+    const sections = await Promise.all(Object.entries(byDevice).map(async ([deviceId, ids]) => {
       const device = hass.devices[deviceId] || {};
       const button = ids.find((id) => id.startsWith("event."));
       const cards = [
         { type: "heading", heading: device.name_by_user || device.name || remote, icon: "mdi:remote" },
       ];
       if (button) {
-        cards.push({ type: "custom:navet-fjarr-card", entity: button });
+        // chosen under Configure; the Google TV remote if nothing else is said
+        const chosen = await hass.callWS({ type: "navet_fjarr/mapping", entity_id: button })
+          .then((result) => result.cards, () => null);
+        for (const card of chosen?.length ? chosen : ["remote"]) {
+          const type = card === "remote" ? "custom:navet-fjarr-card" : `custom:navet-fjarr-${card}-card`;
+          cards.push({ type, entity: button });
+        }
         cards.push({ type: "tile", entity: button, name: last, state_content: ["event_type", "last_changed"], grid_options: { columns: "full" } });
       }
       for (const id of ids.filter((i) => i !== button)) cards.push({ type: "tile", entity: id });
       if (button) cards.push({ type: "logbook", entities: [button], hours_to_show: 24 });
       return { type: "grid", cards };
-    });
+    }));
 
     const link = (name, icon, path) => ({
       type: "button", name, icon, tap_action: { action: "navigate", navigation_path: path },

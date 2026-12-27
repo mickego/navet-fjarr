@@ -53,21 +53,23 @@
       "init": {
         "title": "Inställningar för fjärrkontrollen",
         "menu_options": {
-          "settings": "Dubbelklick och lägen",
+          "settings": "Dubbelklick, lägen och kort",
           "learn": "Lär in en knapp",
           "guide": "Användarguide (PDF)"
         }
       },
       "settings": {
-        "title": "Dubbelklick och lägen",
+        "title": "Dubbelklick, lägen och kort",
         "description": "Valda knappar väntar 0,35 s vid kort tryck för att kunna känna igen dubbelklick.",
         "data": {
           "double_buttons": "Knappar med dubbelklick",
           "layers": "Lägen",
-          "forget": "Glöm inlärda knappar"
+          "forget": "Glöm inlärda knappar",
+          "cards": "Kort på dashboarden"
         },
         "data_description": {
-          "layers": "Ett namn per rad, t.ex. Vardagsrum, Sovrum. Tomt = inga lägen."
+          "layers": "Ett namn per rad, t.ex. Vardagsrum, Sovrum. Tomt = inga lägen.",
+          "cards": "Visas på Navet Fjärr-dashboarden. Ladda om sidan efter ändring."
         }
       },
       "learn": {
@@ -163,6 +165,18 @@
         "guide": "TV-guide",
         "menu": "Meny",
         "text": "Text-TV"
+      }
+    },
+    "card": {
+      "options": {
+        "remote": "Google TV-fjärr",
+        "buttons": "Mina knappar",
+        "xbox": "Spelkontroll, Xbox",
+        "playstation": "Spelkontroll, PlayStation",
+        "onehand": "Enhandskontroll (VR)",
+        "dpad": "Styrkryss",
+        "keypad": "Sifferknappar",
+        "mini": "Minikort"
       }
     }
   }

@@ -53,21 +53,23 @@
       "init": {
         "title": "Innstillinger for fjernkontrollen",
         "menu_options": {
-          "settings": "Dobbeltklikk og moduser",
+          "settings": "Dobbeltklikk, lag og kort",
           "learn": "Lær inn en knapp",
           "guide": "Brukerveiledning (PDF)"
         }
       },
       "settings": {
-        "title": "Dobbeltklikk og moduser",
+        "title": "Dobbeltklikk, lag og kort",
         "description": "Valgte knapper venter 0,35 s for å oppdage dobbeltklikk.",
         "data": {
           "double_buttons": "Knapper med dobbeltklikk",
           "layers": "Moduser",
-          "forget": "Glem innlærte knapper"
+          "forget": "Glem innlærte knapper",
+          "cards": "Kort på dashbordet"
         },
         "data_description": {
-          "layers": "Ett navn per rad, f.eks. Stue, Soverom. Tomt = ingen moduser."
+          "layers": "Ett navn per rad, f.eks. Stue, Soverom. Tomt = ingen moduser.",
+          "cards": "Vises på Navet Fjärr-dashbordet. Last siden på nytt etter endring."
         }
       },
       "learn": {
@@ -163,6 +165,18 @@
         "guide": "TV-guide",
         "menu": "Meny",
         "text": "Tekst-TV"
+      }
+    },
+    "card": {
+      "options": {
+        "remote": "Google TV-fjernkontroll",
+        "buttons": "Mine knapper",
+        "xbox": "Spillkontroll, Xbox",
+        "playstation": "Spillkontroll, PlayStation",
+        "onehand": "Enhåndskontroll (VR)",
+        "dpad": "Styrekryss",
+        "keypad": "Talltaster",
+        "mini": "Minikort"
       }
     }
   }

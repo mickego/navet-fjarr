@@ -118,6 +118,10 @@ A blue dot means the button has a function, a blue ring that the controlled devi
 Assignments are read from enabled automations that use the buttons blueprint.
 **Anyone who can see the card can run the buttons.**
 
+## Dashboard
+
+The Navet Fjärr dashboard adds a section per controller. Choose its cards under **Configure > Double click, layers and cards**, then reload the page.
+
 ## Actions and events
 - `navet_fjarr.press` (`button`, `press`): simulate a press
 - `navet_fjarr.start_code` (`timeout`): start code entry

@@ -15,6 +15,7 @@ import voluptuous as vol
 from . import custom
 from .const import (
     CONF_BUTTONS,
+    CONF_CARDS,
     CONF_DOUBLE,
     CONF_LAYERS,
     CONF_LEARNED,
@@ -227,6 +228,7 @@ def ws_mapping(hass, connection, msg) -> None:
     result["double"] = list(entry.options.get(CONF_DOUBLE, DEFAULT_DOUBLE))
     buttons = entry.options.get(CONF_BUTTONS, [])
     result["buttons"] = buttons
+    result["cards"] = entry.options.get(CONF_CARDS) or ["remote"]
     result["names"] = {b["id"]: b["name"] for b in buttons}
     result["custom"] = None
     if buttons:

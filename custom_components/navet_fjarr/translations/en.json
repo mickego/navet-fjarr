@@ -53,21 +53,23 @@
       "init": {
         "title": "Remote settings",
         "menu_options": {
-          "settings": "Double click and layers",
+          "settings": "Double click, layers and cards",
           "learn": "Learn a button",
           "guide": "User guide (PDF)"
         }
       },
       "settings": {
-        "title": "Double click and layers",
+        "title": "Double click, layers and cards",
         "description": "Selected buttons wait 0.35 s on a short press to detect double clicks.",
         "data": {
           "double_buttons": "Buttons with double click",
           "layers": "Layers",
-          "forget": "Forget learned buttons"
+          "forget": "Forget learned buttons",
+          "cards": "Cards on the dashboard"
         },
         "data_description": {
-          "layers": "One name per row, e.g. Living room, Bedroom. Empty = no layers."
+          "layers": "One name per row, e.g. Living room, Bedroom. Empty = no layers.",
+          "cards": "Shown on the Navet Fjärr dashboard. Reload the page after a change."
         }
       },
       "learn": {
@@ -163,6 +165,18 @@
         "guide": "TV guide",
         "menu": "Menu",
         "text": "Teletext"
+      }
+    },
+    "card": {
+      "options": {
+        "remote": "Google TV remote",
+        "buttons": "My buttons",
+        "xbox": "Gamepad, Xbox",
+        "playstation": "Gamepad, PlayStation",
+        "onehand": "One-hand (VR) controller",
+        "dpad": "D-pad",
+        "keypad": "Keypad",
+        "mini": "Mini card"
       }
     }
   }

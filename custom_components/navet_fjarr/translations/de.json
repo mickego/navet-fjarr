@@ -53,21 +53,23 @@
       "init": {
         "title": "Einstellungen der Fernbedienung",
         "menu_options": {
-          "settings": "Doppelklick und Ebenen",
+          "settings": "Doppelklick, Ebenen und Karten",
           "learn": "Taste anlernen",
           "guide": "Anleitung (PDF)"
         }
       },
       "settings": {
-        "title": "Doppelklick und Ebenen",
+        "title": "Doppelklick, Ebenen und Karten",
         "description": "Ausgewählte Tasten warten 0,35 s, um Doppelklicks zu erkennen.",
         "data": {
           "double_buttons": "Tasten mit Doppelklick",
           "layers": "Ebenen",
-          "forget": "Angelernte Tasten vergessen"
+          "forget": "Angelernte Tasten vergessen",
+          "cards": "Karten im Dashboard"
         },
         "data_description": {
-          "layers": "Ein Name pro Zeile, z. B. Wohnzimmer, Schlafzimmer. Leer = keine Ebenen."
+          "layers": "Ein Name pro Zeile, z. B. Wohnzimmer, Schlafzimmer. Leer = keine Ebenen.",
+          "cards": "Werden im Navet-Fjärr-Dashboard angezeigt. Seite nach Änderung neu laden."
         }
       },
       "learn": {
@@ -163,6 +165,18 @@
         "guide": "Programmführer",
         "menu": "Menü",
         "text": "Videotext"
+      }
+    },
+    "card": {
+      "options": {
+        "remote": "Google-TV-Fernbedienung",
+        "buttons": "Meine Tasten",
+        "xbox": "Gamepad, Xbox",
+        "playstation": "Gamepad, PlayStation",
+        "onehand": "Einhand-Controller (VR)",
+        "dpad": "Steuerkreuz",
+        "keypad": "Ziffernblock",
+        "mini": "Minikarte"
       }
     }
   }

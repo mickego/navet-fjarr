@@ -53,21 +53,23 @@
       "init": {
         "title": "Kaukosäätimen asetukset",
         "menu_options": {
-          "settings": "Kaksoisnapsautus ja tilat",
+          "settings": "Kaksoisnapsautus, tasot ja kortit",
           "learn": "Opeta painike",
           "guide": "Käyttöohje (PDF)"
         }
       },
       "settings": {
-        "title": "Kaksoisnapsautus ja tilat",
+        "title": "Kaksoisnapsautus, tasot ja kortit",
         "description": "Valitut painikkeet odottavat 0,35 s kaksoisnapsautuksen tunnistamiseksi.",
         "data": {
           "double_buttons": "Kaksoisnapsautuspainikkeet",
           "layers": "Tilat",
-          "forget": "Unohda opetetut painikkeet"
+          "forget": "Unohda opetetut painikkeet",
+          "cards": "Kortit koontinäytöllä"
         },
         "data_description": {
-          "layers": "Yksi nimi riviä kohden, esim. Olohuone, Makuuhuone. Tyhjä = ei tiloja."
+          "layers": "Yksi nimi riviä kohden, esim. Olohuone, Makuuhuone. Tyhjä = ei tiloja.",
+          "cards": "Näytetään Navet Fjärr -koontinäytöllä. Lataa sivu uudelleen muutoksen jälkeen."
         }
       },
       "learn": {
@@ -163,6 +165,18 @@
         "guide": "Ohjelmaopas",
         "menu": "Valikko",
         "text": "Teksti-TV"
+      }
+    },
+    "card": {
+      "options": {
+        "remote": "Google TV -kaukosäädin",
+        "buttons": "Omat painikkeet",
+        "xbox": "Peliohjain, Xbox",
+        "playstation": "Peliohjain, PlayStation",
+        "onehand": "Yhden käden ohjain (VR)",
+        "dpad": "Suuntaristi",
+        "keypad": "Numeronäppäimet",
+        "mini": "Minikortti"
       }
     }
   }

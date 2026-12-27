@@ -12,6 +12,8 @@ import voluptuous as vol
 from . import bluez
 from .const import (
     BUTTONS,
+    CARDS,
+    CONF_CARDS,
     CONF_DOUBLE,
     CONF_LAYERS,
     CONF_LEARNED,
@@ -140,6 +142,14 @@ class OptionsFlow(OptionsFlowWithReload):
                 CONF_LAYERS, description={"suggested_value": options.get(CONF_LAYERS, [])}
             ): selector.TextSelector(selector.TextSelectorConfig(multiple=True)),
         }
+        schema[
+            vol.Optional(CONF_CARDS, default=options.get(CONF_CARDS, ["remote"]))
+        ] = selector.SelectSelector(
+            selector.SelectSelectorConfig(
+                options=CARDS, multiple=True, translation_key="card",
+                mode=selector.SelectSelectorMode.LIST,
+            )
+        )
         if learned:
             schema[vol.Optional("forget", default=[])] = selector.SelectSelector(
                 selector.SelectSelectorConfig(
